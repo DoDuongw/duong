@@ -1,0 +1,206 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad66b9f7eea3c1786499351"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "code_hash": "5d1f0b7b4d62b29306b8892e21c792ec5e23d2f9c804a923383c118ef76ace2f",
+    "expires_at": {
+      "$date": "2026-10-19T19:27:31.023Z"
+    },
+    "status": "revoked",
+    "createdAt": {
+      "$date": "2026-10-19T19:12:31.025Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675b17eea3c178649a77c"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "code_hash": "723ea32eae3402b220435057b8cd1b627baaa693524bf06524447041b2d8385e",
+    "expires_at": {
+      "$date": "2026-10-19T20:10:29.011Z"
+    },
+    "status": "accepted",
+    "createdAt": {
+      "$date": "2026-10-19T19:55:29.013Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef4a7f1029d70b9dfa8498"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "code_hash": "aceff206f7088b896090d0974c7cf4c213bb4fed1805ca861ee16d979caa3903",
+    "expires_at": {
+      "$date": "2026-11-07T16:12:51.277Z"
+    },
+    "status": "revoked",
+    "createdAt": {
+      "$date": "2026-11-07T15:57:51.280Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef50c0a7d18a5d6c6422e0"
+    },
+    "owner_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "code_hash": "358d727fc4fbcb9816b6d46b5fa08d9b903f61c4846b91330f0285f9c5f3c6e5",
+    "expires_at": {
+      "$date": "2026-11-07T16:39:32.681Z"
+    },
+    "status": "revoked",
+    "createdAt": {
+      "$date": "2026-11-07T16:24:32.683Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef53198b61e7a4bbf2c8c1"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "code_hash": "20835deabf80e854d9d05c0856d49a536dc3dd6dda8270a4d1f21f9015952e94",
+    "expires_at": {
+      "$date": "2026-11-07T16:49:33.166Z"
+    },
+    "status": "accepted",
+    "createdAt": {
+      "$date": "2026-11-07T16:34:33.168Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a38ea3715f2e33035f0"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "code_hash": "dc43433500f09109abd39066085c407c99f87fd5f665c88ce94f7cdc1a7265b5",
+    "expires_at": {
+      "$date": "2026-11-07T17:19:56.303Z"
+    },
+    "status": "accepted",
+    "createdAt": {
+      "$date": "2026-11-07T17:04:56.305Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a3eea3715f2e3303678"
+    },
+    "owner_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "code_hash": "de1a15a5c606bad08bac708c57b126373c7c149805c66c09be65c3777be304b5",
+    "expires_at": {
+      "$date": "2026-11-07T17:20:02.833Z"
+    },
+    "status": "revoked",
+    "createdAt": {
+      "$date": "2026-11-07T17:05:02.834Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5d9ba67e7e08697cc56b"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "code_hash": "0b259bc3b6d058cfdf047b99132de191f443329c08244c051929de32a22efbfe",
+    "expires_at": {
+      "$date": "2026-11-07T17:34:23.320Z"
+    },
+    "status": "accepted",
+    "createdAt": {
+      "$date": "2026-11-07T17:19:23.322Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af041531d168b2c4fe7a3b4"
+    },
+    "owner_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "code_hash": "e342a3b7a20ba8ab7563742e763ce3384af8821ba0348f0c5579644b5060ada1",
+    "expires_at": {
+      "$date": "2026-11-08T09:45:59.268Z"
+    },
+    "status": "revoked",
+    "createdAt": {
+      "$date": "2026-11-08T09:30:59.270Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45228932405e698e1735f"
+    },
+    "owner_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "code_hash": "18f25c0af72bb2cb2c2e034e13a25860c14448618bf08957f0d740a13d6e8ca4",
+    "expires_at": {
+      "$date": "2026-11-11T11:46:52.683Z"
+    },
+    "status": "accepted",
+    "createdAt": {
+      "$date": "2026-11-11T11:31:52.685Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49f7ae113fb367fc7e637"
+    },
+    "owner_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "code_hash": "52281098f1edfbfb514d2dd9c9297fd3d8a6b9d548e36bf5f0de1b76e5cb215d",
+    "expires_at": {
+      "$date": "2026-11-11T17:16:46.692Z"
+    },
+    "status": "pending",
+    "createdAt": {
+      "$date": "2026-11-11T17:01:46.695Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd3839ebd19adc05aabf"
+    },
+    "owner_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "code_hash": "6ac91418b77abec5b5b43f2e6f2278027d8b52439d99aa71c82f30dac2f21a44",
+    "expires_at": {
+      "$date": "2026-11-16T10:53:48.871Z"
+    },
+    "status": "accepted",
+    "createdAt": {
+      "$date": "2026-11-16T10:38:48.873Z"
+    },
+    "__v": 0
+  }
+]

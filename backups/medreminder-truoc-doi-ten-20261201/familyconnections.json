@@ -1,0 +1,190 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "relative_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "invite_id": {
+      "$oid": "6ad675b17eea3c178649a77c"
+    },
+    "status": "active",
+    "permissions": {
+      "view_schedule": true,
+      "manage_medication": false,
+      "relative_alerts": true
+    },
+    "connected_at": {
+      "$date": "2026-10-19T19:55:33.202Z"
+    },
+    "revoked_at": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:55:33.206Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T11:40:43.643Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "relative_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "invite_id": {
+      "$oid": "6aef53198b61e7a4bbf2c8c1"
+    },
+    "status": "active",
+    "permissions": {
+      "view_schedule": true,
+      "manage_medication": false,
+      "relative_alerts": true
+    },
+    "connected_at": {
+      "$date": "2026-11-07T16:34:47.535Z"
+    },
+    "revoked_at": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:34:47.537Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T11:40:44.324Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "relative_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "invite_id": {
+      "$oid": "6aef5a38ea3715f2e33035f0"
+    },
+    "status": "revoked",
+    "permissions": {
+      "view_schedule": false,
+      "manage_medication": false,
+      "relative_alerts": false
+    },
+    "connected_at": {
+      "$date": "2026-11-07T17:05:11.537Z"
+    },
+    "revoked_at": {
+      "$date": "2026-11-07T17:19:15.250Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:05:11.538Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T17:19:15.251Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "owner_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "relative_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "invite_id": {
+      "$oid": "6aef5d9ba67e7e08697cc56b"
+    },
+    "status": "active",
+    "permissions": {
+      "view_schedule": true,
+      "manage_medication": false,
+      "relative_alerts": true
+    },
+    "connected_at": {
+      "$date": "2026-11-07T17:19:29.034Z"
+    },
+    "revoked_at": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:19:29.035Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T11:40:45.190Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4523d932405e698e173fa"
+    },
+    "owner_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "relative_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "invite_id": {
+      "$oid": "6af45228932405e698e1735f"
+    },
+    "status": "active",
+    "permissions": {
+      "view_schedule": true,
+      "manage_medication": false,
+      "relative_alerts": true
+    },
+    "connected_at": {
+      "$date": "2026-11-11T11:32:13.093Z"
+    },
+    "revoked_at": null,
+    "createdAt": {
+      "$date": "2026-11-11T11:32:13.095Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T11:33:15.255Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd7c39ebd19adc05ad9f"
+    },
+    "owner_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "relative_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "invite_id": {
+      "$oid": "6afadd3839ebd19adc05aabf"
+    },
+    "status": "active",
+    "permissions": {
+      "view_schedule": true,
+      "manage_medication": false,
+      "relative_alerts": true
+    },
+    "connected_at": {
+      "$date": "2026-11-16T10:39:56.520Z"
+    },
+    "revoked_at": null,
+    "createdAt": {
+      "$date": "2026-11-16T10:39:56.521Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:39:56.521Z"
+    },
+    "__v": 0
+  }
+]

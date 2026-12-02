@@ -3,11 +3,13 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "ts-node-dev --respawn --transpile-only src/may_chu.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js",
-    "admin:grant": "ts-node src/scripts/grantAdmin.ts",
-    "role:set": "ts-node src/scripts/grantAdmin.ts",
+    "start": "node dist/may_chu.js",
+    "admin:grant": "ts-node src/scripts/cap_quyen_admin.ts",
+    "role:set": "ts-node src/scripts/cap_quyen_admin.ts",
+    "db:backup": "node scripts/sao_luu_mongo.js",
+    "db:sync-indexes": "npm run build && node dist/scripts/dong_bo_index.js",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

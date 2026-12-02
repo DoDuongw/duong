@@ -1,0 +1,232 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad7014cab92ea9ee1e8b20f"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "fcm_token": "eo-SkR5iYCYKBBs0vjn9YX:APA91bGN6MUoJmXlgTc-uyV_18xbk8NGeOwpeZw-hc4cSCvNIp7v1qKv7tYLvYtquUzvXroI86Onv_j0aIw7wFQFd_A7s-FuhGCKmPmHL7lo0pXThLRo3gQ",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-10-20T05:51:08.333Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-10-20T05:51:08.334Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-20T05:51:08.334Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c668"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "fcm_token": "12c65d1567fdaa9c356a2906ef23b1a34c6a05b593c60201bf9c7e7bf95670ba",
+    "platform": "ios",
+    "user_agent": null,
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-11T17:06:28.190Z"
+    },
+    "status": "invalid",
+    "createdAt": {
+      "$date": "2026-11-07T16:33:04.999Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T17:07:00.593Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af54ca6ae1f9c4cfd699ac0"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "fcm_token": "ExponentPushToken[yrS7lHF6RlfAXwvsXfCJ52]",
+    "platform": "android",
+    "user_agent": null,
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-29T16:26:19.323Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-11-12T05:20:38.147Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T16:26:19.323Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57edef972f8920f5443df"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "fcm_token": "ExponentPushToken[VXLsBuEGQM424mXGVqISF6]",
+    "platform": "ios",
+    "user_agent": null,
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-22T04:07:07.510Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-11-12T08:54:54.505Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-22T04:07:07.510Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af682b6377328f175e3c9ec"
+    },
+    "user_id": {
+      "$oid": "6af5425404fa80be58b366c5"
+    },
+    "fcm_token": "d-QF-HumV388xdE_1OPGAu:APA91bGnYIxwkmiIoFW4lRzWeBN4CuGDS04HSk-af1UkdCK059W8oY6R_VRnB8nUUwMm-8-Dmk5W0B3zeA9ymGAkAeMgOvumzynMCgtg2x91aLd8h1hT794",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-13T03:28:34.664Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-11-13T03:23:34.050Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T03:28:34.664Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af695db6d85c36c379b8d6e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "fcm_token": "f_prrFGoGqonle6zVacsSt:APA91bHoO4R93VUbXaEYtcuphZv_11MFsciY__8OKNIsVB4Cp7Fn_STTfXWZRxW1jHOy-4sAOdByjJlppgqZlwJYlrVZBHw3Sps_GFMjOA_TrNsfRDNMlcI",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-21T07:48:44.296Z"
+    },
+    "status": "invalid",
+    "createdAt": {
+      "$date": "2026-11-13T04:45:15.807Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-21T08:15:01.506Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae177a2ca4d7c61155b9c"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "fcm_token": "dA-sxUVWUacoCDd6P56m0-:APA91bGNKdlGKn0ITsk2xNX9cgUlkfDGgQlMuyFYqR-SO8rV_oPI4EaTUVGDnovuDbAgU_Fp1W0OFywQ72S6j7oaiQ_jH0Ei7DNHP_5nfupYU-8-XoGDi08",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-16T10:56:55.787Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-11-16T10:56:55.788Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:56:55.788Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc148d990c5546362b3ab6"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "fcm_token": "cHdhLN3Lsry-G1xzOGurMj:APA91bErMDqSMfcVzKka_38RkTqHnYtRnjVPnrmo4bgBHtH5dKuze-4WxzzImwuirnpyh8fGEX3FQL5_eHoEqO9-3nPKtYZadppzxlt5yh3v-nep46-2O94",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0.1 Mobile/15E148 Safari/604.1",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-17T09:23:34.653Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-11-17T08:47:09.961Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T09:23:34.653Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b014f23b21e5295f53839c4"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "fcm_token": "f_prrFGoGqonle6zVacsSt:APA91bGwlo9gfYDWNJGMQdXuL7CYSDPJxKwD3KwNcyJ1e9KXK8jCAJyCoWt_umiOjAKaYvFx1NpL4AIpBewzd-0lhRqp98vdoG2k0wR5539wCfViu0uo9jE",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-21T07:58:27.202Z"
+    },
+    "status": "invalid",
+    "createdAt": {
+      "$date": "2026-11-21T07:58:27.202Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-21T08:15:01.506Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b014f24b21e5295f53839c8"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "fcm_token": "f_prrFGoGqonle6zVacsSt:APA91bF72bd95vVan622IYWqM9jy5pjb_t1YCk0WeqACFU8GUMlx6gQxKCTe5uxQFf9MmbuUJXvMlT5rfRL6aXyolS8x9trLCpZ0Bc9RumDVrIdQVU8YgDk",
+    "platform": "web",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+    "notifications_enabled": true,
+    "last_seen_at": {
+      "$date": "2026-11-21T08:26:46.615Z"
+    },
+    "status": "active",
+    "createdAt": {
+      "$date": "2026-11-21T07:58:28.194Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-21T08:26:46.616Z"
+    },
+    "__v": 0
+  }
+]

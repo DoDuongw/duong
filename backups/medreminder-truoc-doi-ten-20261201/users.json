@@ -1,0 +1,238 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "firebase_uid": "UVaWq2kqjLeuoWNqqtHEB8GoWeu1",
+    "phone": "0375526086",
+    "display_name": "DO TUNG DUONG",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": {
+      "snoozeMinutes": 5,
+      "snoozeMax": 3
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:32:04.514Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T16:53:32.336Z"
+    },
+    "__v": 0,
+    "role": "admin",
+    "address": "Ha noi",
+    "date_of_birth": {
+      "$date": "2005-04-16T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-07T16:08:54.370Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "firebase_uid": "pK2jP7T4dCUvIH0X5nam8vFlLtt1",
+    "phone": null,
+    "display_name": "duong",
+    "timezone": "Asia/Bangkok",
+    "preferences": {
+      "snoozeMinutes": 5,
+      "snoozeMax": 3
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:55:09.839Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-27T07:14:07.954Z"
+    },
+    "__v": 0,
+    "role": "manager"
+  },
+  {
+    "_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "firebase_uid": "1yc5RUrrPdPRYTRLpAI1Qc78Tnl1",
+    "phone": null,
+    "display_name": "dukngwww",
+    "address": null,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": {
+      "snoozeMinutes": 5,
+      "snoozeMax": 3
+    },
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "1970-01-01T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-07T16:23:37.927Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:23:37.772Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T11:37:08.654Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "firebase_uid": "F87csFJBUyMZTKUnUZrjfcfA3zF2",
+    "phone": "0375526086",
+    "display_name": "túngduong",
+    "address": null,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": null,
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "1995-02-04T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-07T16:33:25.882Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:33:04.937Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T16:33:25.885Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5425404fa80be58b366c5"
+    },
+    "firebase_uid": "XApA2zNzQdez4m3AkR16Sxb3zGJ2",
+    "phone": null,
+    "display_name": "Emulator Relative",
+    "address": null,
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": null,
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "1970-01-01T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-12T04:36:36.303Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T04:36:36.229Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T04:36:36.304Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "firebase_uid": "BhUjUQgwAAYjz9HBfiSRI0soZnr1",
+    "phone": "0967496084",
+    "display_name": "Đỗ Tất Tùng",
+    "address": "Hà nội",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": {
+      "snoozeMinutes": 5,
+      "snoozeMax": 3
+    },
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "1998-04-15T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-16T10:36:56.669Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:36:10.867Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:37:03.703Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "firebase_uid": "l9elLnaMuubnw4Bju31samZfGPx1",
+    "phone": "0867740773",
+    "display_name": "Nguyen Duy",
+    "address": "svsv",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": null,
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "2005-02-01T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-17T07:44:10.886Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T07:43:09.758Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T07:44:10.888Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "firebase_uid": "peOHagb5ixOrQZWrlMVIlxTN9Vn1",
+    "phone": "0582976167",
+    "display_name": "Nguyễn",
+    "address": "Dhnsnan",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": null,
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "1996-01-01T00:00:00Z"
+    },
+    "email_verified_at": {
+      "$date": "2026-11-17T08:46:52.491Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:45:13.117Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T08:46:52.492Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b005131d9c70d5c5957b642"
+    },
+    "firebase_uid": "8Cy0Q6KrGqYLfSM1eAnbHrBa6sO2",
+    "phone": "0375526086",
+    "display_name": "Do duong",
+    "address": "Ha noi",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "preferences": null,
+    "health_info": null,
+    "role": "user",
+    "disabled_at": null,
+    "date_of_birth": {
+      "$date": "2005-04-16T00:00:00Z"
+    },
+    "email_verified_at": null,
+    "createdAt": {
+      "$date": "2026-11-20T13:54:57.482Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-20T13:54:57.606Z"
+    },
+    "__v": 0
+  }
+]

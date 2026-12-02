@@ -1,0 +1,4524 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad667847eea3c1786498ff5"
+    },
+    "dose_id": {
+      "$oid": "6ad666aa7eea3c1786498e6c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T18:55:00.574Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad668747eea3c178649908f"
+    },
+    "dose_id": {
+      "$oid": "6ad666b97eea3c1786498f2b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T18:59:00.136Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d9c7eea3c1786499672"
+    },
+    "dose_id": {
+      "$oid": "6ad66d2a7eea3c1786499549"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T19:21:00.224Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d9c7eea3c178649967b"
+    },
+    "dose_id": {
+      "$oid": "6ad66d2f7eea3c1786499600"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T19:21:00.450Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66e8d7eea3c178649999a"
+    },
+    "dose_id": {
+      "$oid": "6ad66e5f7eea3c1786499910"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T19:25:00.942Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66ec87eea3c1786499b24"
+    },
+    "dose_id": {
+      "$oid": "6ad66ec27eea3c1786499abc"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T19:26:00.394Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6715c7eea3c1786499e68"
+    },
+    "dose_id": {
+      "$oid": "6ad66ec27eea3c1786499abc"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-10-19T19:37:00.608Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad673787eea3c178649a369"
+    },
+    "dose_id": {
+      "$oid": "6ad671b17eea3c178649a038"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T19:46:00.162Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6760d7eea3c178649a94a"
+    },
+    "dose_id": {
+      "$oid": "6ad675787eea3c178649a55a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T19:57:00.890Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad677387eea3c178649af3b"
+    },
+    "dose_id": {
+      "$oid": "6ad676da7eea3c178649ad0e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T20:02:00.230Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad677ec7eea3c178649b688"
+    },
+    "dose_id": {
+      "$oid": "6ad677dc7eea3c178649b602"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T20:05:00.898Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad678287eea3c178649b7c3"
+    },
+    "dose_id": {
+      "$oid": "6ad677dc7eea3c178649b602"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T20:06:00.395Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad678647eea3c178649b802"
+    },
+    "dose_id": {
+      "$oid": "6ad677dc7eea3c178649b602"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-19T20:07:00.809Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbe0ab92ea9ee1e8aaba"
+    },
+    "dose_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa07"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-20T05:28:00.566Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad70180ab92ea9ee1e8b3ac"
+    },
+    "dose_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa07"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-10-20T05:52:00.045Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0366028b7d34487d58a3f"
+    },
+    "dose_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa15"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-27T05:28:00.710Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae03c3c4b34f703027643d6"
+    },
+    "dose_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa15"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-10-27T05:53:00.689Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae03d684b34f703027645b8"
+    },
+    "dose_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa15"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-10-27T05:58:00.576Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b1e487199242d3a8566f"
+    },
+    "dose_id": {
+      "$oid": "6ae0b19c87199242d3a852c1"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-27T14:15:00.583Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2d960c811ae56747ccb89"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-29T05:28:00.267Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2d99cc811ae56747ccb9a"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-29T05:29:00.613Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2d9d8c811ae56747ccbab"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-10-29T05:30:00.984Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2dce4c811ae56747ccc77"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-10-29T05:43:00.183Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2e068c811ae56747ccd92"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-10-29T05:58:00.518Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2e0a4c811ae56747ccda7"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-10-29T05:59:00.993Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae2e0e0c811ae56747ccdbc"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f12"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-10-29T06:00:00.372Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae820c82b51b53a6953ff88"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-02T05:34:00.509Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae821052b51b53a6953ff99"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-02T05:35:01.018Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae821402b51b53a6953ffaa"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-02T05:36:00.624Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae826a4096b00f2b59cb673"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-02T05:59:00.324Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae826a4096b00f2b59cb67c"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-02T05:59:00.366Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae826e0096b00f2b59cb68d"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-02T06:00:00.934Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae827d02745adf624127eea"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1a"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-02T06:04:00.164Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae970e0d672880a4f1d63c4"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-03T05:28:00.061Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae9711cd672880a4f1d63d5"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-03T05:29:00.548Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae97158d672880a4f1d63e6"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-03T05:30:00.135Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae97464d672880a4f1d64b2"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-03T05:43:00.554Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae97824d672880a4f1d65d6"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-03T05:59:00.795Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae97860d672880a4f1d65eb"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-03T06:00:00.164Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae9789cd672880a4f1d6600"
+    },
+    "dose_id": {
+      "$oid": "6ae011c1d6499349e4bc2f1c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-03T06:01:00.514Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aeacd282bc73ce01ff1bc73"
+    },
+    "dose_id": {
+      "$oid": "6ae0d89087199242d3a86791"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-04T06:14:00.432Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aeacd642bc73ce01ff1bc84"
+    },
+    "dose_id": {
+      "$oid": "6ae0d89087199242d3a86791"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-04T06:15:00.775Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aeacda02bc73ce01ff1bc95"
+    },
+    "dose_id": {
+      "$oid": "6ae0d89087199242d3a86791"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-04T06:16:00.278Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3f48ca9636d1ac055a2d"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T15:10:00.868Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3f84ca9636d1ac055a6d"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T15:11:00.378Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3fc0ca9636d1ac055a92"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T15:12:00.957Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef46505d1de229eadbbe5a"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-07T15:40:00.823Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef468c5d1de229eadbbe71"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-07T15:41:00.467Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef46c85d1de229eadbbe88"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-07T15:42:00.068Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef4bb41029d70b9dfa85bf"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-07T16:03:00.323Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef4bf01029d70b9dfa868c"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-07T16:04:00.919Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef4c2c1029d70b9dfa86f6"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-07T16:05:00.557Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef53348b61e7a4bbf2c951"
+    },
+    "dose_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-07T16:35:00.390Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef549c8b61e7a4bbf2d083"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf15"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T16:41:00.040Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef549c8b61e7a4bbf2d08b"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf25"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T16:41:00.046Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef549c8b61e7a4bbf2d093"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf35"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T16:41:00.051Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54d88b61e7a4bbf2d2ed"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf25"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T16:42:00.578Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54d88b61e7a4bbf2d2f5"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf35"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T16:42:00.585Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef55148b61e7a4bbf2d49b"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf35"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-07T16:43:00.166Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5dffa67e7e08697cc95e"
+    },
+    "dose_id": {
+      "$oid": "6aef5deaa67e7e08697cc827"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-07T17:21:02.758Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60cd4065434e1a547fd9"
+    },
+    "dose_id": {
+      "$oid": "6aef60ba4065434e1a547ebd"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-07T17:33:01.172Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af040dc1d168b2c4fe79e81"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79da9"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-08T09:29:00.563Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af044611d168b2c4fe7a72a"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79da9"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-08T09:44:00.167Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af047e41d168b2c4fe7a954"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79da9"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-08T09:59:00.613Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af048201d168b2c4fe7a969"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79da9"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-08T10:00:00.042Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af0485c1d168b2c4fe7a97e"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79da9"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-08T10:01:00.399Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af091401d168b2c4fe7b763"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-08T15:12:00.217Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af0917c1d168b2c4fe7b776"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-08T15:13:00.625Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af091b81d168b2c4fe7b785"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-08T15:14:00.053Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af094c51d168b2c4fe7b855"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-08T15:27:00.674Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af098841d168b2c4fe7b97d"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-08T15:43:00.626Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af098c01d168b2c4fe7b990"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-08T15:44:00.070Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af098fc1d168b2c4fe7b9a7"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c33e"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-08T15:45:00.476Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af19838d03c24043272c6c4"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-09T09:54:00.445Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af19838d03c24043272c6cf"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-09T09:54:00.473Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af19874d03c24043272c6e0"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-09T09:55:00.678Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af198b0d03c24043272c7b8"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-09T09:56:00.084Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af19964df5adb566b5d838b"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-09T09:59:00.421Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af199a0df5adb566b5d83a0"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-09T10:00:00.900Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af199dcdf5adb566b5d83b5"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79dad"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-09T10:01:00.367Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c6ddfd1fdfdd402b46ca"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:13:01.008Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c6ddfd1fdfdd402b46d3"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf29"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:13:01.025Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c6ddfd1fdfdd402b46dc"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c340"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:13:01.032Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c718fd1fdfdd402b4828"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:14:00.528Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c718fd1fdfdd402b4831"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf29"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:14:00.538Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c718fd1fdfdd402b483a"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c340"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:14:00.547Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c754fd1fdfdd402b484d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:15:00.950Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c754fd1fdfdd402b4856"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf29"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:15:00.959Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c754fd1fdfdd402b485f"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c340"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-09T13:15:00.969Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42404ddc82097a9282e29"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T08:15:00.491Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42440ddc82097a9282eaa"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T08:16:00.070Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4247cddc82097a9282f2b"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T08:17:00.544Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af425e4ddc82097a928322c"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79db5"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T08:23:00.371Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42620ddc82097a92832b4"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79db5"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T08:24:00.799Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4265cddc82097a928333c"
+    },
+    "dose_id": {
+      "$oid": "6af040781d168b2c4fe79db5"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T08:25:00.296Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42800ddc82097a9283808"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T08:32:00.730Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4283cddc82097a9283889"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T08:33:00.120Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42878ddc82097a928390c"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T08:34:00.729Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42b84237105e950fae59f"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T08:47:00.550Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44858932405e698e151bb"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T10:50:00.700Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44894932405e698e152a8"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T10:51:00.194Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af448d0932405e698e15395"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T10:52:00.669Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44bdc932405e698e15f84"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:05:00.601Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44f9c932405e698e16bda"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T11:21:00.664Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44fd8932405e698e16c5e"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T11:22:00.130Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45014932405e698e16ce2"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T11:23:00.660Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af452e4932405e698e17a7d"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172ab"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T11:35:00.430Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4544f932405e698e18730"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c344"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:41:02.993Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45483932405e698e188cc"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172ab"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:41:55.958Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4566846727f5e734da6cb"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T11:50:00.303Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af456a446727f5e734da760"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T11:51:00.935Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af456e046727f5e734da7f5"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T11:52:00.547Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed4e113fb367fc7e25a"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T16:59:00.287Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed4e113fb367fc7e264"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T16:59:00.319Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed4e113fb367fc7e26e"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T16:59:00.343Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed4e113fb367fc7e27b"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T16:59:00.689Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49f11e113fb367fc7e524"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:00:00.912Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49f11e113fb367fc7e531"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:00:01.109Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49f4ce113fb367fc7e5bb"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:01:00.361Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a0b4e113fb367fc7eb28"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea1b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T17:07:00.422Z"
+    },
+    "status": "expired",
+    "error": "messaging/invalid-argument",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1a4e113fb367fc7eda5"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T17:11:00.356Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1a4e113fb367fc7edaf"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T17:11:00.364Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a294e113fb367fc7f14b"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T17:15:00.286Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a438e113fb367fc7f70f"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea1b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:22:00.751Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a618e113fb367fc7fd91"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:30:00.765Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a654e113fb367fc7fe65"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:31:00.327Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a8ace113fb367fc80b7c"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea1b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T17:41:00.320Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a8e8e113fb367fc80c91"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T17:42:00.752Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af542a804fa80be58b36719"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T04:38:00.186Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af545f004fa80be58b3680e"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T04:52:00.730Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5497404fa80be58b3699e"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T05:07:00.813Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af54cefae1f9c4cfd699aed"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:21:51.140Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af54d34ae1f9c4cfd699b12"
+    },
+    "dose_id": {
+      "$oid": "6af54d18d4f491f3ee48ae6c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T05:23:00.403Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af54d34ae1f9c4cfd699b1c"
+    },
+    "dose_id": {
+      "$oid": "6af54d18d4f491f3ee48ae6c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:23:00.414Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af54e60ae1f9c4cfd699ba6"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T05:28:00.509Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af550b8ae1f9c4cfd699d24"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:38:00.641Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af550f4ae1f9c4cfd699d56"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:39:00.225Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af551e4ae1f9c4cfd699df9"
+    },
+    "dose_id": {
+      "$oid": "6af54d18d4f491f3ee48ae6c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T05:43:00.632Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55568ae1f9c4cfd69a080"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T05:58:00.865Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af55c34ae1f9c4cfd69a5aa"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T06:27:00.276Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af56a80f972f8920f541ff7"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T07:28:00.260Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57458f972f8920f543818"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437a3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T08:10:00.544Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57584f972f8920f5438df"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T08:15:00.492Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57648f972f8920f543a1e"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:18:15.429Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5765af972f8920f543a96"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437a3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:18:34.972Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af577dcf972f8920f543c5f"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:25:00.628Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57efdf972f8920f5446df"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:55:25.274Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57f0bf972f8920f5447d4"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172af"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:55:39.059Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af69fe16d85c36c379ba2a0"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T05:28:00.381Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a2396d85c36c379ba7b6"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T05:38:00.934Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a2746d85c36c379ba845"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T05:39:00.402Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a7616d85c36c379bb4ac"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T06:00:00.290Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8506d85c36c379bb686"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T06:04:00.237Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8c76d85c36c379bb88c"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437a7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:05:59.122Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8e26d85c36c379bba28"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:06:24.936Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a9b86d85c36c379bbdca"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:10:00.219Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6aaed6d85c36c379bc2cb"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172b3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:15:08.947Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6ab046d85c36c379bc362"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7d"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:15:31.693Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740a9ef831cf5328ca5b4"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:00.915Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740a9ef831cf5328ca5bf"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.298Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740a9ef831cf5328ca5ca"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.563Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740aaef831cf5328ca5d6"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.816Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740abef831cf5328ca5e3"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:02.522Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740e4ef831cf5328ca8c9"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:55:00.449Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af740e4ef831cf5328ca8d4"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:55:00.460Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af741caef831cf5328cac0e"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:58:50.232Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7424cef831cf5328cb1c7"
+    },
+    "dose_id": {
+      "$oid": "6af5426904fa80be58b366f2"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T17:01:00.024Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af742a7ef831cf5328cb2bf"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea23"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T17:02:30.943Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af744a4ef831cf5328cbb59"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-13T17:11:00.152Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af744a5ef831cf5328cbb65"
+    },
+    "dose_id": {
+      "$oid": "6af5426904fa80be58b366f2"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T17:11:00.836Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af744a5ef831cf5328cbb79"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:11:01.313Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7451cef831cf5328cbea4"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437ab"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:13:00.299Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af74595ef831cf5328cc057"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee34"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T17:15:00.514Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af74828ef831cf5328cc793"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee34"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:26:00.112Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af749549a920f029bdda13f"
+    },
+    "dose_id": {
+      "$oid": "6af5426904fa80be58b366f2"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-13T17:31:00.785Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af74e411e6146011ed55e93"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172b7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:52:00.345Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af74fe41e6146011ed562ec"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055760"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:59:00.096Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afac59933f873b546657f65"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d83"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T08:58:01.015Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afac59a33f873b546657f72"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T08:58:01.955Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afac5d433f873b546657f89"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d83"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T08:59:00.280Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afad9d639ebd19adc05a439"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d15"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T10:24:21.254Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd8039ebd19adc05aec5"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa90"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T10:40:00.068Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadda739ebd19adc05b024"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa90"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T10:40:38.639Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae104a2ca4d7c61155929"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T10:55:00.985Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae17da2ca4d7c61155baf"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T10:57:00.886Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae230a2ca4d7c61155ee0"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d15"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T11:00:00.060Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae35da2ca4d7c611561de"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T11:05:00.375Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae488a2ca4d7c61156572"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-16T11:10:00.225Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afaea64a2ca4d7c6115743c"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172bf"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T11:35:00.263Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afaecbca2ca4d7c611579d3"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172bf"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T11:45:00.209Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afaede8a2ca4d7c61157cbf"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172bf"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-16T11:50:00.152Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0728990c5546362b28f3"
+    },
+    "dose_id": {
+      "$oid": "6afc0600990c5546362b2854"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T07:50:00.061Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0ae8990c5546362b2f35"
+    },
+    "dose_id": {
+      "$oid": "6afc0600990c5546362b2854"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T08:06:00.675Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0bd8990c5546362b2f92"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:10:00.466Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0d05990c5546362b3024"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:15:00.882Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0e31990c5546362b30da"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T08:20:00.736Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f5d990c5546362b3170"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T08:25:00.957Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f5d990c5546362b317c"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T08:25:01.322Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f98990c5546362b31a8"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T08:26:00.401Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc1089990c5546362b323a"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T08:30:00.940Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc1539990c5546362b3d3f"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:50:00.512Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc17cd990c5546362b42eb"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-17T09:01:00.664Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc2f00eae0028ce258eef9"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa93"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T10:40:00.147Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3158eae0028ce258ef9f"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T10:50:00.033Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3159eae0028ce258efb0"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa93"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T10:50:00.751Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3285eae0028ce258f416"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155556"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T10:55:00.644Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3285eae0028ce258f421"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa93"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T10:55:01.022Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc33b0eae0028ce258f4c8"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:00:00.639Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc33eceae0028ce258f4f5"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:01:00.039Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc34ddeae0028ce258f58b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T11:05:00.647Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc34ddeae0028ce258f59c"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155556"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:05:01.302Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3609eae0028ce258f678"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155556"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T11:10:00.994Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3771eae0028ce258f8f3"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:16:00.792Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3be5eae0028ce258fc0a"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T11:35:00.890Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3e3deae0028ce258fd5b"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:45:00.948Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc3f68eae0028ce258fe0d"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c3"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T11:50:00.463Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd37611512af647a60020f"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T05:28:00.168Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd39b91512af647a6002bb"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T05:38:00.128Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd39f41512af647a6002d9"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T05:39:00.517Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd3ae41512af647a60033b"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T05:43:00.436Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd3ee11512af647a6004e0"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T06:00:00.253Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd41381512af647a6005e6"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T06:10:00.218Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd41b0eea3473eb673bba5"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T06:12:00.747Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd4265eea3473eb673bc09"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T06:15:00.189Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd5d58eea3473eb673c322"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437bb"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T08:10:00.487Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd5e85eea3473eb673c378"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T08:15:00.953Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd5fb1eea3473eb673c3f2"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437bb"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T08:20:00.540Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd60ddeea3473eb673c477"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437bb"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T08:25:00.882Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd60ddeea3473eb673c483"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T08:25:01.249Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd6118eea3473eb673c4ab"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T08:26:00.317Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd6209eea3473eb673c530"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T08:30:00.902Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd66b9eea3473eb673c7a7"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba5"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T08:50:00.976Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd6a3ceea3473eb673c986"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba5"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T09:05:00.153Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8081eea3473eb673cf08"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa96"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T10:40:00.667Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd82d9eea3473eb673cfae"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T10:50:00.540Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd82d9eea3473eb673cfbf"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa96"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T10:50:01.380Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8405eea3473eb673d044"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155558"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T10:55:00.819Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8405eea3473eb673d04f"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa96"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T10:55:01.238Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8531eea3473eb673d0f6"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:00:00.397Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd856ceea3473eb673d123"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:01:00.945Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd865deea3473eb673d1b9"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T11:05:00.853Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd865feea3473eb673d1ca"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155558"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:05:01.836Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8788eea3473eb673d2a9"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155558"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T11:10:00.183Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8d65eea3473eb673d615"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T11:35:00.973Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd8fbceea3473eb673d766"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:45:00.114Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afd90e8eea3473eb673d815"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c7"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T11:50:00.578Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0151d8b21e5295f5383bd8"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf81"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-21T08:10:00.062Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b015305b21e5295f5383c2f"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-21T08:15:00.728Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b015431b21e5295f5383ca9"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf81"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:20:00.622Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b01555cb21e5295f5383d2e"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf81"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-21T08:25:00.177Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b01555db21e5295f5383d3a"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:25:00.592Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b015598b21e5295f5383d62"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:26:00.759Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b015689b21e5295f5383ee7"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-21T08:30:00.562Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07e9588bf5751486ae5b19"
+    },
+    "dose_id": {
+      "$oid": "6b0269c93e1594c75148e87c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-26T08:10:00.265Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07ea858bf5751486ae5b6f"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-26T08:15:00.624Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07ebb08bf5751486ae5be9"
+    },
+    "dose_id": {
+      "$oid": "6b0269c93e1594c75148e87c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T08:20:00.051Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07ecdc8bf5751486ae5c6e"
+    },
+    "dose_id": {
+      "$oid": "6b0269c93e1594c75148e87c"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-26T08:25:00.183Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07ecdd8bf5751486ae5c7a"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T08:25:00.543Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07ed188bf5751486ae5ca2"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T08:26:00.691Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b07ee098bf5751486ae5d27"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-26T08:30:00.559Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c40c264bff32fbe5361e3"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-29T15:12:01.147Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c431964bff32fbe53628f"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-29T15:22:00.858Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c435464bff32fbe5362ad"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-29T15:23:00.221Z"
+    },
+    "status": "failed",
+    "error": "no_active_device",
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c448164bff32fbe536323"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-29T15:28:00.509Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c559d88cb845aa6198cf5"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6c4"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-29T16:41:00.307Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c559d88cb845aa6198d00"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6e4"
+    },
+    "device_id": null,
+    "channel": "fcm",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-29T16:41:01.142Z"
+    },
+    "status": "sent",
+    "error": null,
+    "__v": 0
+  }
+]

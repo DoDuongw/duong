@@ -1,5 +1,5 @@
 import { Redirect } from "expo-router";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../hooks/useXacThuc";
 import { ActivityIndicator, View, StyleSheet } from "react-native";
 import { colors } from "../theme";
 
@@ -15,7 +15,7 @@ export default function Index() {
   }
 
   if (!user) {
-    return <Redirect href="/welcome" />;
+    return <Redirect href="/chao_mung" />;
   }
 
   return <Redirect href="/(tabs)" />;

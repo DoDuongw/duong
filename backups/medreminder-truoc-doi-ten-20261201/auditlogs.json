@@ -1,0 +1,4966 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad65e24d3edfda6f1646bc4"
+    },
+    "user_id": {
+      "$oid": "6ad65e24d3edfda6f1646bbd"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6ad65e24d3edfda6f1646bc2"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-10-19T18:30:00.888Z"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:15:00.891Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6665c7eea3c1786498d54"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T18:50:04.775Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666767eea3c1786498db7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db1"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T18:50:30.933Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666aa7eea3c1786498e61"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db1"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T18:51:22.770Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666aa7eea3c1786498e7c"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:51:22.812Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666b97eea3c1786498f20"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T18:51:37.956Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666b97eea3c1786498f3b"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:51:37.987Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad668287eea3c1786499034"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad666aa7eea3c1786498e6c"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:57:44.736Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66b877eea3c1786499236"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad666b97eea3c1786498f2b"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:12:07.622Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66b9f7eea3c1786499353"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6ad66b9f7eea3c1786499351"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-10-19T19:27:31.023Z"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:12:31.027Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d2a7eea3c178649953e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db1"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:19:06.050Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d2a7eea3c1786499559"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 3,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:19:06.079Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d2f7eea3c17864995f5"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:19:11.264Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d2f7eea3c1786499610"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 3,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:19:11.294Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66e267eea3c1786499752"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad66d2a7eea3c1786499549"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:23:18.109Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66e277eea3c1786499799"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad66d2f7eea3c1786499600"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:23:19.752Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66e5f7eea3c1786499905"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db1"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:24:15.781Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66e5f7eea3c1786499920"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 4,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:24:15.817Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66eb57eea3c17864999f4"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad66e5f7eea3c1786499910"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:25:41.010Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66eb87eea3c1786499a1c"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:25:44.909Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66ec27eea3c1786499ab1"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:25:54.805Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66ec27eea3c1786499acc"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 4,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:25:54.836Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad671797eea3c1786499ef2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad66ec27eea3c1786499abc"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:37:29.710Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad671b17eea3c178649a011"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:38:25.561Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6756b7eea3c178649a513"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a038"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:54:19.366Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675787eea3c178649a54f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:54:32.886Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675787eea3c178649a56a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:54:32.918Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675b17eea3c178649a77e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6ad675b17eea3c178649a77c"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-10-19T20:10:29.011Z"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:55:29.013Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675b57eea3c178649a786"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T19:55:33.209Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675dc7eea3c178649a7ff"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:56:12.934Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675dd7eea3c178649a804"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:56:13.349Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad676c87eea3c178649ac63"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad675787eea3c178649a55a"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:00:08.600Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad676da7eea3c178649ad03"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T20:00:26.220Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad676da7eea3c178649ad1e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 3,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:00:26.442Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad677ce7eea3c178649b55a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad676da7eea3c178649ad0e"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:04:30.724Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad677dc7eea3c178649b5f7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T20:04:44.753Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad677dc7eea3c178649b612"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 4,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:04:44.977Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad679cf7eea3c178649bf73"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad677dc7eea3c178649b602"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:13:03.513Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad679e07eea3c178649c077"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T20:13:20.977Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad679e17eea3c178649c090"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 5,
+      "regeneratedDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:13:21.193Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad68329a5c3dfa45b9be2f6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:52:57.167Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad68329a5c3dfa45b9be2fe"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:52:57.402Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad68358a5c3dfa45b9be4d9"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T20:53:44.839Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad68358a5c3dfa45b9be4f4"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 6,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:53:44.883Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad683bda5c3dfa45b9be9fd"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad683bda5c3dfa45b9be9f7"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-19T20:55:25.462Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad683f1a5c3dfa45b9bed90"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:56:17.747Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad683f2a5c3dfa45b9bed98"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:56:18.231Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6faa1ab92ea9ee1e89ea6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-20T05:22:41.172Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6faa1ab92ea9ee1e89ebf"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 7,
+      "regeneratedDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:22:41.216Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fb4dab92ea9ee1e8a4b4"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-20T05:25:33.224Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fb4dab92ea9ee1e8a4cd"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 8,
+      "regeneratedDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:25:33.252Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fb53ab92ea9ee1e8a553"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad666767eea3c1786498db1"
+    },
+    "action": "discontinue",
+    "details": {
+      "removedFutureDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:25:39.757Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fb56ab92ea9ee1e8a55c"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "action": "discontinue",
+    "details": {
+      "removedFutureDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:25:42.967Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbc1ab92ea9ee1e8a94f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-20T05:27:29.927Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbc1ab92ea9ee1e8a968"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 9,
+      "regeneratedDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:27:29.955Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8a9fc"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-20T05:27:38.275Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa17"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 10,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:27:38.303Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad701bdab92ea9ee1e8b580"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa07"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-20T05:53:01.764Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae04a254b34f70302765068"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa15"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-27T06:52:21.143Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae04f3f4b34f703027655c8"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "action": "admin_set_role",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4",
+      "from": "user",
+      "to": "manager"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T07:14:07.956Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b19c87199242d3a8529a"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6ae0b19c87199242d3a85294"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-27T14:13:48.696Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b1cf87199242d3a85516"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6ae0b1cf87199242d3a85514"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-10-27T14:29:39.216Z"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:14:39.222Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b1d487199242d3a8551e"
+    },
+    "user_id": {
+      "$oid": "6ae0b1ca87199242d3a853e3"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ae0b1d487199242d3a8551b"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-10-27T14:14:44.122Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b21b87199242d3a856a4"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ae0b19c87199242d3a852c1"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:15:55.798Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b23c87199242d3a8583f"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "action": "admin_lock",
+    "details": {
+      "admin_id": "6ad6759d7eea3c178649a5dd",
+      "admin_role": "manager"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:16:28.110Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b25087199242d3a8588a"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "action": "admin_unlock",
+    "details": {
+      "admin_id": "6ad6759d7eea3c178649a5dd",
+      "admin_role": "manager"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:16:48.864Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b27d87199242d3a8590a"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "action": "admin_lock",
+    "details": {
+      "admin_id": "6ad6759d7eea3c178649a5dd",
+      "admin_role": "manager"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:17:33.560Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b29987199242d3a8592f"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "action": "admin_unlock",
+    "details": {
+      "admin_id": "6ad6759d7eea3c178649a5dd",
+      "admin_role": "manager"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:18:01.837Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae9526091ff18b4709a22c8"
+    },
+    "user_id": {
+      "$oid": "6ae30483df509533602d7d24"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae30483df509533602d7d24"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-03T03:17:52.666Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae9528391ff18b4709a22f1"
+    },
+    "user_id": {
+      "$oid": "6ae2d879c811ae56747cca85"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae2d879c811ae56747cca85"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-03T03:18:27.678Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae95a2491ff18b4709a2906"
+    },
+    "user_id": {
+      "$oid": "6ae0b1ca87199242d3a853e3"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae0b1ca87199242d3a853e3"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-03T03:51:00.074Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae95cfa91ff18b4709a29f3"
+    },
+    "user_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-03T04:03:06.497Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae961ea91ff18b4709a2b0e"
+    },
+    "user_id": {
+      "$oid": "6ad661e1d3edfda6f1646c70"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ad661e1d3edfda6f1646c70"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-03T04:24:10.655Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae9662d91ff18b4709a2ca9"
+    },
+    "user_id": {
+      "$oid": "6ae011c1d6499349e4bc2f09"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6ae011c1d6499349e4bc2f09"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-03T04:42:21.892Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3de2ca9636d1ac055795"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T15:04:02.963Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3e74ca9636d1ac055855"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef3e74ca9636d1ac05584f"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T15:06:28.094Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef4a7f1029d70b9dfa849a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6aef4a7f1029d70b9dfa8498"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-07T16:12:51.277Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T15:57:51.285Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef50c0a7d18a5d6c6422e2"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6aef50c0a7d18a5d6c6422e0"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-07T16:39:32.681Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:24:32.684Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef53198b61e7a4bbf2c8c3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6aef53198b61e7a4bbf2c8c1"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-07T16:49:33.166Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:34:33.169Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8d1"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:34:47.541Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef53478b61e7a4bbf2c9eb"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef3e75ca9636d1ac05588d"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:35:19.464Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54608b61e7a4bbf2ced4"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef54608b61e7a4bbf2cece"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:40:00.976Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54628b61e7a4bbf2cedd"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef54628b61e7a4bbf2ced7"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:40:02.349Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee0"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:40:02.500Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54ca8b61e7a4bbf2d1be"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf15"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:41:46.271Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54ec8b61e7a4bbf2d35e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:42:20.532Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54fa8b61e7a4bbf2d473"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf25"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:42:34.650Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5891ea3715f2e3302b76"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:57:53.973Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5892ea3715f2e3302b7e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:57:54.640Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef58a0ea3715f2e3302ca8"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf35"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:58:08.876Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59a7ea3715f2e33030c5"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf17"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:02:31.173Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59a8ea3715f2e33030d2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf27"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:02:32.532Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59a9ea3715f2e33030df"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef3e75ca9636d1ac055891"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:02:33.986Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59abea3715f2e33030ec"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf37"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:02:35.418Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59acea3715f2e33030f9"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6ae82e93c2b16016bb98c777"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:02:36.918Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59bfea3715f2e330317f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef59bfea3715f2e3303179"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:02:55.239Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a38ea3715f2e33035f2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6aef5a38ea3715f2e33035f0"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-07T17:19:56.303Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:04:56.306Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a3eea3715f2e330367a"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6aef5a3eea3715f2e3303678"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-07T17:20:02.833Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:05:02.835Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a47ea3715f2e3303682"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:05:11.541Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a55ea3715f2e3303698"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:05:25.884Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5a56ea3715f2e33036a0"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:05:26.967Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5b15ea3715f2e3303f1c"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef59c1ea3715f2e33031e4"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:08:37.997Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5d8ca67e7e08697cc54e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:08.595Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5d8da67e7e08697cc553"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:09.292Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5d93a67e7e08697cc55e"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5a47ea3715f2e330367f"
+    },
+    "action": "revoke",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:19:15.257Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5d9ba67e7e08697cc56d"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6aef5d9ba67e7e08697cc56b"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-07T17:34:23.320Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:23.323Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5da1a67e7e08697cc575"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:19:29.037Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5da9a67e7e08697cc588"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:37.538Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5da9a67e7e08697cc590"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:37.792Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5daea67e7e08697cc59b"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:42.493Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5daea67e7e08697cc5a3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:19:42.815Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5de8a67e7e08697cc7b2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef5de8a67e7e08697cc7ac"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:20:40.657Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5dfea67e7e08697cc951"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef5deaa67e7e08697cc827"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:21:02.737Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60b04065434e1a547e2a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef5de8a67e7e08697cc7ac"
+    },
+    "action": "discontinue",
+    "details": {
+      "removedFutureDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:32:32.442Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60b24065434e1a547ea8"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef59bfea3715f2e3303179"
+    },
+    "action": "discontinue",
+    "details": {
+      "removedFutureDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:32:34.384Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60ba4065434e1a547eb2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee0"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:32:42.593Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60ba4065434e1a547ecd"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee2"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:32:42.648Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60cd4065434e1a547fcc"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef60ba4065434e1a547ebd"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T17:33:01.154Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60d74065434e1a547fe1"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:11.949Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60d84065434e1a547fe6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:12.406Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60d84065434e1a547feb"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:12.840Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60d94065434e1a547ff0"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:13.031Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60d94065434e1a547ff5"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:13.688Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60da4065434e1a547ffa"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:14.065Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60da4065434e1a547fff"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:14.858Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60db4065434e1a548004"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:15.075Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60f14065434e1a54802a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:37.030Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef61014065434e1a54816b"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:53.564Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef61024065434e1a548173"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:33:54.178Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610c4065434e1a548187"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:04.863Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610d4065434e1a54818f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:05.356Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610d4065434e1a548197"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:05.816Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610e4065434e1a54819f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:06.331Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610e4065434e1a5481a7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:06.537Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610e4065434e1a5481af"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:06.817Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef610f4065434e1a5481b7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:07.399Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef61114065434e1a5481bf"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:09.201Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef61114065434e1a5481c7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:09.525Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef61164065434e1a5481cf"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:14.505Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef61174065434e1a5481d7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:34:15.513Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef64262f904145bb12b4b5"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:18.885Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef64272f904145bb12b4ba"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:19.467Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef64282f904145bb12b4bf"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:20.896Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef64352f904145bb12b4cd"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:33.923Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef64362f904145bb12b4d2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:34.775Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef643a2f904145bb12b5a4"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:38.366Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef643f2f904145bb12b5a9"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:43.421Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef64402f904145bb12b5ae"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:47:44.387Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d81d52c4d2b58b9c174"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:29.666Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d82d52c4d2b58b9c179"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:30.104Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d84d52c4d2b58b9c181"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": false,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:32.863Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d85d52c4d2b58b9c186"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:33.234Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d94d52c4d2b58b9c329"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee0"
+    },
+    "action": "discontinue",
+    "details": {
+      "removedFutureDoses": 7
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:48.818Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c333"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6aef3e74ca9636d1ac05584f"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-07T19:35:58.136Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c34e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6aef3e74ca9636d1ac055851"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:58.186Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af040781d168b2c4fe79d19"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af040781d168b2c4fe79d13"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-08T09:27:20.520Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af041531d168b2c4fe7a3b6"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6af041531d168b2c4fe7a3b4"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-08T09:45:59.268Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-08T09:30:59.271Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c477bfe65af5e19d40cf"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c340"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-09T13:02:47.508Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c479bfe65af5e19d4132"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf19"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-09T13:02:49.242Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af1c479bfe65af5e19d4195"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf29"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-09T13:02:49.746Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af42384ddc82097a9282a3a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af040781d168b2c4fe79db5"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-11T08:12:52.238Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af423cbddc82097a9282d18"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af423cbddc82097a9282d12"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T08:14:03.311Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4420f932405e698e13bcc"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:23:11.559Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4420f932405e698e13bd1"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:23:11.831Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44210932405e698e13bd6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:23:12.080Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44217932405e698e13bde"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:23:19.962Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44218932405e698e13be3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:23:20.652Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af44219932405e698e13be8"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:23:21.990Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af447f6932405e698e14d00"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af040781d168b2c4fe79d13"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T10:48:22.220Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af447f6932405e698e14d1b"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6af040781d168b2c4fe79d15"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:48:22.267Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45222932405e698e171db"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af45222932405e698e171d5"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T11:31:46.260Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45228932405e698e17361"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6af45228932405e698e1735f"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-11T11:46:52.683Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:31:52.689Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4523d932405e698e173fd"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6af4523d932405e698e173fa"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T11:32:13.098Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4524b932405e698e17508"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:27.469Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4524b932405e698e1750d"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:27.683Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4524b932405e698e17512"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:27.874Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45251932405e698e1751f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:33.439Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45252932405e698e17524"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:34.278Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45253932405e698e17529"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:35.719Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45264932405e698e17636"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6af4523d932405e698e173fa"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:32:52.259Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4527b932405e698e177d1"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6af4523d932405e698e173fa"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:33:15.257Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af453a2932405e698e17fc6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:38:10.079Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af453ad932405e698e1804e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:38:21.308Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af453f7932405e698e18261"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:39:35.431Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45437932405e698e185f2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:40:39.284Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45437932405e698e185f7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:40:39.491Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45437932405e698e185fc"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": false
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:40:39.708Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4543b932405e698e18609"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6ad675b57eea3c178649a783"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:40:43.644Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4543c932405e698e1860e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef53278b61e7a4bbf2c8ce"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:40:44.325Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4543d932405e698e18613"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6aef5da1a67e7e08697cc572"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:40:45.191Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4544e932405e698e18722"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c344"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T11:41:02.981Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45483932405e698e188c3"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af45222932405e698e172ab"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T11:41:55.950Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af49f7ae113fb367fc7e639"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6af49f7ae113fb367fc7e637"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-11T17:16:46.692Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T17:01:46.700Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a08ee113fb367fc7ea01"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af4a08ee113fb367fc7e9fb"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T17:06:22.051Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1abe113fb367fc7edcb"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af4a1abe113fb367fc7edc5"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-11T17:11:07.559Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5425404fa80be58b366d0"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6af5425404fa80be58b366ce"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-12T04:51:36.294Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T04:36:36.298Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5425404fa80be58b366d9"
+    },
+    "user_id": {
+      "$oid": "6af5425404fa80be58b366c5"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6af5425404fa80be58b366d6"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T04:36:36.316Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5425404fa80be58b366df"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6af5425404fa80be58b366d6"
+    },
+    "action": "update_permissions",
+    "details": {
+      "permissions": {
+        "view_schedule": true,
+        "manage_medication": false,
+        "relative_alerts": true
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-12T04:36:36.326Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5426904fa80be58b366eb"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af5426904fa80be58b366e5"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T04:36:57.944Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af54cefae1f9c4cfd699ae4"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T05:21:51.128Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af573eaf972f8920f543761"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af573eaf972f8920f54375b"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T08:08:10.188Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57647f972f8920f543a12"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T08:18:15.420Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5765af972f8920f543a8b"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af573eaf972f8920f5437a3"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T08:18:34.957Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57efdf972f8920f5446d3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af447f6932405e698e14d0d"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T08:55:25.267Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af57f0bf972f8920f5447c8"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af45222932405e698e172af"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-12T08:55:39.051Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a5cd6d85c36c379bb048"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-11-13T05:53:17.402Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a72a6d85c36c379bb1f3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af6a72a6d85c36c379bb1ed"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T05:59:06.630Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a7506d85c36c379bb37c"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6af6a72a6d85c36c379bb1ed"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T05:59:44.330Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a7506d85c36c379bb397"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6af6a72a6d85c36c379bb1ef"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 8
+    },
+    "createdAt": {
+      "$date": "2026-11-13T05:59:44.384Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8c76d85c36c379bb880"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af573eaf972f8920f5437a7"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T06:05:59.115Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8e06d85c36c379bba1c"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T06:06:24.925Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6aaec6d85c36c379bc2bf"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af45222932405e698e172b3"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T06:15:08.939Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6ab036d85c36c379bc356"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af423cdddc82097a9282d7d"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T06:15:31.683Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af741caef831cf5328cac02"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T16:58:50.216Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af7423bef831cf5328cb005"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-13T17:00:43.241Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af742a6ef831cf5328cb2b3"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af4a08ee113fb367fc7ea23"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-13T17:02:30.936Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af742afef831cf5328cb32f"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af573eaf972f8920f5437ab"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-13T17:02:39.850Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af745aeef831cf5328cc0b8"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af4a1ace113fb367fc7ee34"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-11-13T17:15:26.183Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af74bdc1e6146011ed55129"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af45222932405e698e172b7"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-13T17:41:48.135Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af74d6b1e6146011ed55aaf"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6aef3dd4ca9636d1ac055760"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": false
+    },
+    "createdAt": {
+      "$date": "2026-11-13T17:48:27.330Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afad227139386d84a3ffe1c"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6afad227139386d84a3ffe16"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-16T09:51:35.702Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afad9d539ebd19adc05a42d"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6af447f6932405e698e14d15"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-16T10:24:21.234Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadb8a39ebd19adc05a648"
+    },
+    "user_id": {
+      "$oid": "6afadaa639ebd19adc05a4e1"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6afadaa639ebd19adc05a4e1"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:31:38.380Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadc4639ebd19adc05a82d"
+    },
+    "user_id": {
+      "$oid": "6afadbf539ebd19adc05a773"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6afadbf539ebd19adc05a773"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:34:46.883Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd3239ebd19adc05aa8b"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6afadd3239ebd19adc05aa85"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-16T10:38:42.735Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd3839ebd19adc05aac1"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "entity": "invite",
+    "entity_id": {
+      "$oid": "6afadd3839ebd19adc05aabf"
+    },
+    "action": "create",
+    "details": {
+      "expires_at": "2026-11-16T10:53:48.871Z"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:38:48.878Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd7c39ebd19adc05ada2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "connection",
+    "entity_id": {
+      "$oid": "6afadd7c39ebd19adc05ad9f"
+    },
+    "action": "accept_invite",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-16T10:39:56.525Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadda639ebd19adc05b018"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6afadd3439ebd19adc05aa90"
+    },
+    "action": "cannot_take",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-16T10:40:38.632Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae062a2ca4d7c61155548"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6afadd3239ebd19adc05aa85"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-16T10:52:18.833Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae063a2ca4d7c61155564"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6afae063a2ca4d7c6115554e"
+    },
+    "action": "create",
+    "details": {
+      "medicationId": {
+        "$oid": "6afadd3239ebd19adc05aa85"
+      }
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:52:19.021Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc046d990c5546362b22e9"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "action": "admin_lock",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4",
+      "admin_role": "admin"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T07:38:21.543Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc0483990c5546362b2302"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "action": "admin_unlock",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4",
+      "admin_role": "admin"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T07:38:43.210Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc04a1990c5546362b23ab"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T07:39:13.720Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc05fe990c5546362b284f"
+    },
+    "user_id": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6afc05fe990c5546362b2849"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-17T07:45:02.803Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc13e7990c5546362b3615"
+    },
+    "user_id": {
+      "$oid": "6afc137b990c5546362b349d"
+    },
+    "entity": "user",
+    "entity_id": {
+      "$oid": "6afc137b990c5546362b349d"
+    },
+    "action": "admin_delete_user",
+    "details": {
+      "admin_id": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:44:23.559Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc14bf990c5546362b3ac2"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6afc14bf990c5546362b3abc"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-17T08:47:59.689Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc14ff990c5546362b3b98"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6afc14bf990c5546362b3abc"
+    },
+    "action": "update",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-17T08:49:03.197Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc14ff990c5546362b3ba7"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "entity": "schedule",
+    "entity_id": {
+      "$oid": "6afc14bf990c5546362b3abe"
+    },
+    "action": "update_version",
+    "details": {
+      "version": 2,
+      "regeneratedDoses": 2
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:49:03.392Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc1560990c5546362b3dda"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "entity": "dose",
+    "entity_id": {
+      "$oid": "6afc14ff990c5546362b3ba3"
+    },
+    "action": "confirm",
+    "details": {
+      "is_late": true
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:50:40.287Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c524d88cb845aa6198894"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "entity": "medication",
+    "entity_id": {
+      "$oid": "6b0c524d88cb845aa619888e"
+    },
+    "action": "create",
+    "details": null,
+    "createdAt": {
+      "$date": "2026-11-29T16:26:53.299Z"
+    },
+    "__v": 0
+  }
+]

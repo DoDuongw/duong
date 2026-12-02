@@ -3,10 +3,10 @@ import { Platform } from "react-native";
 import { Slot, router } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
-import { AuthProvider } from "../store/auth";
-import { FontScaleProvider } from "../store/fontScale";
-import { configureNotifications } from "../services/notifications";
-import { parseWellnessAction } from "../utils/wellness";
+import { AuthProvider } from "../store/xac_thuc";
+import { FontScaleProvider } from "../store/co_chu";
+import { configureNotifications } from "../services/thong_bao";
+import { parseWellnessAction } from "../utils/suc_khoe";
 
 const handledResponses = new Set<string>();
 
@@ -31,16 +31,17 @@ function navigateFromNotification(response: Notifications.NotificationResponse) 
       params.push(`logId=${encodeURIComponent(healthLogId)}`);
     }
     if (wellnessAnswer) params.push(`answer=${wellnessAnswer}`);
-    const path = `/health-journal${params.length > 0 ? `?${params.join('&')}` : ''}`;
+    const path = `/nhat_ky_suc_khoe${params.length > 0 ? `?${params.join('&')}` : ''}`;
     try {
       router.push(path as any);
       return;
     } catch {}
   }
 
-  if (typeof data.url === 'string' && data.url.startsWith('/health-journal')) {
+  if (typeof data.url === 'string' && (data.url.startsWith('/nhat_ky_suc_khoe') || data.url.startsWith('/health-journal'))) {
     try {
-      router.push(data.url as any);
+      const url = data.url.replace(/^\/health-journal/, '/nhat_ky_suc_khoe');
+      router.push(url as any);
       return;
     } catch {}
   }
@@ -48,17 +49,17 @@ function navigateFromNotification(response: Notifications.NotificationResponse) 
   const doseId = data.doseId || data.dose_id || data.id;
   const action = data.action || data.click_action;
   if (typeof doseId === 'string' && doseId) {
-    const path = action ? `/dose/${doseId}?action=${encodeURIComponent(String(action))}` : `/dose/${doseId}`;
+    const path = action ? `/lan_uong/${doseId}?action=${encodeURIComponent(String(action))}` : `/lan_uong/${doseId}`;
     try {
       router.push(path as any);
       return;
     } catch {}
   }
   if (typeof data.url === 'string') {
-    const m = data.url.match(/\/dose\/([^/?#]+)/);
+    const m = data.url.match(/\/(?:dose|lan_uong)\/([^/?#]+)/);
     if (m?.[1]) {
       try {
-        router.push(`/dose/${m[1]}` as any);
+        router.push(`/lan_uong/${m[1]}` as any);
         return;
       } catch {}
     }

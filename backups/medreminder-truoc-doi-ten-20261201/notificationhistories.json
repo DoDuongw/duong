@@ -1,0 +1,5457 @@
+[
+  {
+    "_id": {
+      "$oid": "6af42b844daeceafe7c2547b"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d79",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d79",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d79",
+      "url": "/dose/6af423cdddc82097a9282d79"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T08:47:00.550Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af42b844daeceafe7c2547c"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d79",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d79",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d79",
+      "url": "/dose/6af423cdddc82097a9282d79"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T08:47:00.550Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af42b844daeceafe7c2547d"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d79",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d79",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d79",
+      "url": "/dose/6af423cdddc82097a9282d79"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d79"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T08:47:00.550Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af448584daeceafe7c2547e"
+    },
+    "event_key": "dose-6af447f6932405e698e14d0b",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "d — 17:50 — d (d)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af447f6932405e698e14d0b",
+      "title": "Đến giờ uống thuốc",
+      "body": "d — 17:50 — d",
+      "tag": "dose-6af447f6932405e698e14d0b",
+      "url": "/dose/6af447f6932405e698e14d0b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T10:52:00.669Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af44bdc4daeceafe7c2547f"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d0b",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d0b",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d0b",
+      "url": "/dose/6af447f6932405e698e14d0b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:05:00.601Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af44bdc4daeceafe7c25480"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d0b",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d0b",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d0b",
+      "url": "/dose/6af447f6932405e698e14d0b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "error": "messaging/invalid-argument",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:05:00.601Z"
+    },
+    "status": "expired",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af44bdc4daeceafe7c25481"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d0b",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d0b",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d0b",
+      "url": "/dose/6af447f6932405e698e14d0b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:05:00.601Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af44f9c4daeceafe7c25482"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6af447f6932405e698e14d0b",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống d.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af447f6932405e698e14d0b",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống d.",
+      "tag": "dose-overdue-6af447f6932405e698e14d0b",
+      "url": "/dose/6af447f6932405e698e14d0b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T11:23:00.660Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af452e44daeceafe7c25483"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-6af45222932405e698e172ab",
+    "__v": 0,
+    "body": "thuốc dau bung — 18:35 — 2 vien (uống trước khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af45222932405e698e172ab",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc dau bung — 18:35 — 2 vien",
+      "tag": "dose-6af45222932405e698e172ab",
+      "url": "/dose/6af45222932405e698e172ab"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172ab"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T11:35:00.430Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4544f4daeceafe7c25484"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6aef7d9ed52c4d2b58b9c344",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống cs lúc 22:12. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef7d9ed52c4d2b58b9c344",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống cs lúc 22:12. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6aef7d9ed52c4d2b58b9c344",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c344"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c344"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:41:02.993Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4544f4daeceafe7c25485"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6aef7d9ed52c4d2b58b9c344",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống cs lúc 22:12. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef7d9ed52c4d2b58b9c344",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống cs lúc 22:12. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6aef7d9ed52c4d2b58b9c344",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c344"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c344"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:41:02.993Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4544f4daeceafe7c25486"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6aef7d9ed52c4d2b58b9c344",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống cs lúc 22:12. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef7d9ed52c4d2b58b9c344",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống cs lúc 22:12. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6aef7d9ed52c4d2b58b9c344",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c344"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c344"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:41:02.993Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af454834daeceafe7c25487"
+    },
+    "event_key": "dose-relative-6af45222932405e698e172ab",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww báo không thể uống thuốc dau bung lúc 18:35. Lý do: đau dạ dày",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af45222932405e698e172ab",
+      "title": "Người thân không thể uống thuốc",
+      "body": "dukngwww báo không thể uống thuốc dau bung lúc 18:35. Lý do: đau dạ dày",
+      "tag": "dose-relative-6af45222932405e698e172ab",
+      "url": "/dose/6af45222932405e698e172ab"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172ab"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T11:41:55.958Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af456684daeceafe7c25489"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-wellness-6af447f6932405e698e14d0b",
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống d? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6af447f6932405e698e14d0b",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống d? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6af447f6932405e698e14d0b",
+      "url": "/dose/6af447f6932405e698e14d0b"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0b"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-11T11:52:00.547Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589df"
+    },
+    "event_key": "dose-6aef54648b61e7a4bbf2cf1d",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "12 — 23:41 — 212 (213)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6aef54648b61e7a4bbf2cf1d",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 23:41 — 212",
+      "tag": "dose-6aef54648b61e7a4bbf2cf1d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf1d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T17:10:00.782Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e0"
+    },
+    "event_key": "dose-6aef54648b61e7a4bbf2cf2d",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "12 — 23:41 — 212 (213)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6aef54648b61e7a4bbf2cf2d",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 23:41 — 212",
+      "tag": "dose-6aef54648b61e7a4bbf2cf2d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf2d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T17:10:00.789Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e1"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf1d",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf1d",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf1d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf1d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T16:59:00.343Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e2"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf1d",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf1d",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf1d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf1d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:25:00.300Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e3"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf1d",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf1d",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf1d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf1d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:25:00.300Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e4"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf2d",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf2d",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf2d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf2d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T16:59:00.689Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e5"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf2d",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf2d",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf2d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf2d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:25:00.310Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af49ed49e838960c19589e6"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf2d",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf2d",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf2d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf2d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:25:00.310Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a0b49e838960c19589e7"
+    },
+    "event_key": "dose-6af4a08ee113fb367fc7ea1b",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "12 — 00:07 — 13 (á)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af4a08ee113fb367fc7ea1b",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 00:07 — 13",
+      "tag": "dose-6af4a08ee113fb367fc7ea1b",
+      "url": "/dose/6af4a08ee113fb367fc7ea1b"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea1b"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T17:07:00.422Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1a49e838960c19589e8"
+    },
+    "event_key": "dose-overdue-6aef54648b61e7a4bbf2cf1d",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 12.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6aef54648b61e7a4bbf2cf1d",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 12.",
+      "tag": "dose-overdue-6aef54648b61e7a4bbf2cf1d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf1d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf1d"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T17:43:00.253Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1a49e838960c19589e9"
+    },
+    "event_key": "dose-overdue-6aef54648b61e7a4bbf2cf2d",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 12.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6aef54648b61e7a4bbf2cf2d",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 12.",
+      "tag": "dose-overdue-6aef54648b61e7a4bbf2cf2d",
+      "url": "/dose/6aef54648b61e7a4bbf2cf2d"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf2d"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-11T17:43:00.259Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a2949e838960c19589ea"
+    },
+    "event_key": "dose-6af4a1ace113fb367fc7ee30",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "12222222 — 00:15 — 12 (1111111)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af4a1ace113fb367fc7ee30",
+      "title": "Đến giờ uống thuốc",
+      "body": "12222222 — 00:15 — 12",
+      "tag": "dose-6af4a1ace113fb367fc7ee30",
+      "url": "/dose/6af4a1ace113fb367fc7ee30"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-11T17:35:00.292Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a4389e838960c19589eb"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6af4a08ee113fb367fc7ea1b",
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc 12 lúc 00:07.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af4a08ee113fb367fc7ea1b",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc 12 lúc 00:07.",
+      "tag": "dose-relative-6af4a08ee113fb367fc7ea1b",
+      "url": "/dose/6af4a08ee113fb367fc7ea1b"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea1b"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:35:00.316Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a6189e838960c19589ec"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af4a1ace113fb367fc7ee30",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12222222 lúc 00:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af4a1ace113fb367fc7ee30",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12222222 lúc 00:15.",
+      "tag": "dose-relative-6af4a1ace113fb367fc7ee30",
+      "url": "/dose/6af4a1ace113fb367fc7ee30"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:30:00.765Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a6189e838960c19589ed"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af4a1ace113fb367fc7ee30",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12222222 lúc 00:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af4a1ace113fb367fc7ee30",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12222222 lúc 00:15.",
+      "tag": "dose-relative-6af4a1ace113fb367fc7ee30",
+      "url": "/dose/6af4a1ace113fb367fc7ee30"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:35:00.332Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a6189e838960c19589ee"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af4a1ace113fb367fc7ee30",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc 12222222 lúc 00:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af4a1ace113fb367fc7ee30",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc 12222222 lúc 00:15.",
+      "tag": "dose-relative-6af4a1ace113fb367fc7ee30",
+      "url": "/dose/6af4a1ace113fb367fc7ee30"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-11T17:35:00.332Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a8ac9e838960c19589ef"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-snooze-6af4a08ee113fb367fc7ea1b",
+    "__v": 0,
+    "body": "Đến giờ uống lại 12.",
+    "data": {
+      "type": "dose_snooze",
+      "doseId": "6af4a08ee113fb367fc7ea1b",
+      "title": "Nhắc lại: uống thuốc",
+      "body": "Đến giờ uống lại 12.",
+      "tag": "dose-snooze-6af4a08ee113fb367fc7ea1b",
+      "url": "/dose/6af4a08ee113fb367fc7ea1b"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea1b"
+    },
+    "error": "no_active_device",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T17:43:00.239Z"
+    },
+    "status": "failed",
+    "title": "Nhắc lại: uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af4a8e89e838960c19589f0"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-snooze-6af4a1ace113fb367fc7ee30",
+    "__v": 0,
+    "body": "Đến giờ uống lại 12222222.",
+    "data": {
+      "type": "dose_snooze",
+      "doseId": "6af4a1ace113fb367fc7ee30",
+      "title": "Nhắc lại: uống thuốc",
+      "body": "Đến giờ uống lại 12222222.",
+      "tag": "dose-snooze-6af4a1ace113fb367fc7ee30",
+      "url": "/dose/6af4a1ace113fb367fc7ee30"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee30"
+    },
+    "error": "no_active_device",
+    "kind": "snooze",
+    "sent_at": {
+      "$date": "2026-11-11T17:43:00.246Z"
+    },
+    "status": "failed",
+    "title": "Nhắc lại: uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af542a89e838960c19589f1"
+    },
+    "event_key": "dose-6af5427da60d48cbd4030090",
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "__v": 0,
+    "body": "Test thu?c ng??i th?n — 11:36 — 1 vi?n",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af5427da60d48cbd4030090",
+      "title": "Đến giờ uống thuốc",
+      "body": "Test thu?c ng??i th?n — 11:36 — 1 vi?n",
+      "tag": "dose-6af5427da60d48cbd4030090",
+      "url": "/dose/6af5427da60d48cbd4030090"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T05:06:00.220Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af545f09e838960c19589f2"
+    },
+    "user_id": {
+      "$oid": "6af5425404fa80be58b366c5"
+    },
+    "event_key": "dose-relative-6af5427da60d48cbd4030090",
+    "__v": 0,
+    "body": "Emulator Patient báo không thể uống Test thu?c ng??i th?n lúc 11:36. Lý do: Dang b?n, chua u?ng du?c",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af5427da60d48cbd4030090",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Emulator Patient báo không thể uống Test thu?c ng??i th?n lúc 11:36. Lý do: Dang b?n, chua u?ng du?c",
+      "tag": "dose-relative-6af5427da60d48cbd4030090",
+      "url": "/dose/6af5427da60d48cbd4030090"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:21:51.140Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af549749e838960c19589f3"
+    },
+    "event_key": "dose-overdue-6af5427da60d48cbd4030090",
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống Test thu?c ng??i th?n.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af5427da60d48cbd4030090",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống Test thu?c ng??i th?n.",
+      "tag": "dose-overdue-6af5427da60d48cbd4030090",
+      "url": "/dose/6af5427da60d48cbd4030090"
+    },
+    "dose_id": {
+      "$oid": "6af5427da60d48cbd4030090"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T05:21:00.199Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af54d349e838960c19589f4"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "event_key": "dose-6af54d18d4f491f3ee48ae6c",
+    "__v": 0,
+    "body": "Test thu?c ng??i th?n — 12:11 — 1 vi?n",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af54d18d4f491f3ee48ae6c",
+      "title": "Đến giờ uống thuốc",
+      "body": "Test thu?c ng??i th?n — 12:11 — 1 vi?n",
+      "tag": "dose-6af54d18d4f491f3ee48ae6c",
+      "url": "/dose/6af54d18d4f491f3ee48ae6c"
+    },
+    "dose_id": {
+      "$oid": "6af54d18d4f491f3ee48ae6c"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T05:41:00.429Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af54d349e838960c19589f5"
+    },
+    "user_id": {
+      "$oid": "6af5425404fa80be58b366c5"
+    },
+    "event_key": "dose-relative-6af54d18d4f491f3ee48ae6c",
+    "__v": 0,
+    "body": "Emulator Patient chưa uống thuốc Test thu?c ng??i th?n lúc 12:11.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af54d18d4f491f3ee48ae6c",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Emulator Patient chưa uống thuốc Test thu?c ng??i th?n lúc 12:11.",
+      "tag": "dose-relative-6af54d18d4f491f3ee48ae6c",
+      "url": "/dose/6af54d18d4f491f3ee48ae6c"
+    },
+    "dose_id": {
+      "$oid": "6af54d18d4f491f3ee48ae6c"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:23:00.414Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af54e609e838960c19589f6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6aef3dd4ca9636d1ac055758",
+    "__v": 0,
+    "body": "ádasádasdsa — 12:28 — 1 (uống thuốc sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6aef3dd4ca9636d1ac055758",
+      "title": "Đến giờ uống thuốc",
+      "body": "ádasádasdsa — 12:28 — 1",
+      "tag": "dose-6aef3dd4ca9636d1ac055758",
+      "url": "/dose/6aef3dd4ca9636d1ac055758"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T05:57:00.225Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af550b89e838960c19589f7"
+    },
+    "event_key": "dose-relative-6aef3dd4ca9636d1ac055758",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef3dd4ca9636d1ac055758",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6aef3dd4ca9636d1ac055758",
+      "url": "/dose/6aef3dd4ca9636d1ac055758"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T05:38:00.641Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af550b89e838960c19589f8"
+    },
+    "event_key": "dose-relative-6aef3dd4ca9636d1ac055758",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef3dd4ca9636d1ac055758",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6aef3dd4ca9636d1ac055758",
+      "url": "/dose/6aef3dd4ca9636d1ac055758"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T07:28:00.260Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af550b89e838960c19589f9"
+    },
+    "event_key": "dose-relative-6aef3dd4ca9636d1ac055758",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef3dd4ca9636d1ac055758",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6aef3dd4ca9636d1ac055758",
+      "url": "/dose/6aef3dd4ca9636d1ac055758"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T07:57:00.691Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af551e49e838960c19589fa"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "event_key": "dose-overdue-6af54d18d4f491f3ee48ae6c",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống Test thu?c ng??i th?n.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af54d18d4f491f3ee48ae6c",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống Test thu?c ng??i th?n.",
+      "tag": "dose-overdue-6af54d18d4f491f3ee48ae6c",
+      "url": "/dose/6af54d18d4f491f3ee48ae6c"
+    },
+    "dose_id": {
+      "$oid": "6af54d18d4f491f3ee48ae6c"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T07:11:00.140Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af555689e838960c19589fb"
+    },
+    "event_key": "dose-overdue-6aef3dd4ca9636d1ac055758",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống ádasádasdsa.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6aef3dd4ca9636d1ac055758",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống ádasádasdsa.",
+      "tag": "dose-overdue-6aef3dd4ca9636d1ac055758",
+      "url": "/dose/6aef3dd4ca9636d1ac055758"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055758"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-12T06:27:00.276Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af574589e838960c19589fc"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-6af573eaf972f8920f5437a3",
+    "__v": 0,
+    "body": "buis — 15:10 — 12 (122)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af573eaf972f8920f5437a3",
+      "title": "Đến giờ uống thuốc",
+      "body": "buis — 15:10 — 12",
+      "tag": "dose-6af573eaf972f8920f5437a3",
+      "url": "/dose/6af573eaf972f8920f5437a3"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437a3"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T08:10:00.544Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af575849e838960c19589fd"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6af423cdddc82097a9282d7b",
+    "__v": 0,
+    "body": "123 — 15:15 — 123 (123)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af423cdddc82097a9282d7b",
+      "title": "Đến giờ uống thuốc",
+      "body": "123 — 15:15 — 123",
+      "tag": "dose-6af423cdddc82097a9282d7b",
+      "url": "/dose/6af423cdddc82097a9282d7b"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-12T08:18:00.396Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af576489e838960c19589fe"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d7b",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d7b",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af423cdddc82097a9282d7b",
+      "url": "/dose/6af423cdddc82097a9282d7b"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:18:15.429Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af576489e838960c19589ff"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d7b",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d7b",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af423cdddc82097a9282d7b",
+      "url": "/dose/6af423cdddc82097a9282d7b"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:18:15.429Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af576489e838960c1958a00"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d7b",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d7b",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af423cdddc82097a9282d7b",
+      "url": "/dose/6af423cdddc82097a9282d7b"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7b"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:54:00.705Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af5765a9e838960c1958a01"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6af573eaf972f8920f5437a3",
+    "__v": 0,
+    "body": "dukngwww báo không thể uống buis lúc 15:10. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af573eaf972f8920f5437a3",
+      "title": "Người thân không thể uống thuốc",
+      "body": "dukngwww báo không thể uống buis lúc 15:10. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af573eaf972f8920f5437a3",
+      "url": "/dose/6af573eaf972f8920f5437a3"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437a3"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:49:00.788Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af57efd9e838960c1958a02"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d0d",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d0d",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af447f6932405e698e14d0d",
+      "url": "/dose/6af447f6932405e698e14d0d"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0d"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:55:25.274Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af57efd9e838960c1958a03"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d0d",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d0d",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af447f6932405e698e14d0d",
+      "url": "/dose/6af447f6932405e698e14d0d"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0d"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:55:25.274Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af57efd9e838960c1958a04"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d0d",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d0d",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af447f6932405e698e14d0d",
+      "url": "/dose/6af447f6932405e698e14d0d"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d0d"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:55:25.274Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af57f0b9e838960c1958a05"
+    },
+    "event_key": "dose-relative-6af45222932405e698e172af",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww báo không thể uống thuốc dau bung lúc 18:35. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af45222932405e698e172af",
+      "title": "Người thân không thể uống thuốc",
+      "body": "dukngwww báo không thể uống thuốc dau bung lúc 18:35. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af45222932405e698e172af",
+      "url": "/dose/6af45222932405e698e172af"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172af"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-12T08:55:39.059Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af69fe1561102bfeed42c04"
+    },
+    "event_key": "dose-6aef3dd4ca9636d1ac05575c",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "ádasádasdsa — 12:28 — 1 (uống thuốc sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6aef3dd4ca9636d1ac05575c",
+      "title": "Đến giờ uống thuốc",
+      "body": "ádasádasdsa — 12:28 — 1",
+      "tag": "dose-6aef3dd4ca9636d1ac05575c",
+      "url": "/dose/6aef3dd4ca9636d1ac05575c"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T05:28:00.381Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a239561102bfeed42c05"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6aef3dd4ca9636d1ac05575c",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef3dd4ca9636d1ac05575c",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6aef3dd4ca9636d1ac05575c",
+      "url": "/dose/6aef3dd4ca9636d1ac05575c"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T05:38:00.934Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a239561102bfeed42c06"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6aef3dd4ca9636d1ac05575c",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef3dd4ca9636d1ac05575c",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6aef3dd4ca9636d1ac05575c",
+      "url": "/dose/6aef3dd4ca9636d1ac05575c"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T05:38:00.934Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a239561102bfeed42c07"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6aef3dd4ca9636d1ac05575c",
+    "__v": 0,
+    "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef3dd4ca9636d1ac05575c",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Do Tung Duong chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6aef3dd4ca9636d1ac05575c",
+      "url": "/dose/6aef3dd4ca9636d1ac05575c"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T05:53:00.975Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a761561102bfeed42c08"
+    },
+    "event_key": "dose-6af6a7506d85c36c379bb387",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "uong dau mat — 13:00 — 1 (12)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af6a7506d85c36c379bb387",
+      "title": "Đến giờ uống thuốc",
+      "body": "uong dau mat — 13:00 — 1",
+      "tag": "dose-6af6a7506d85c36c379bb387",
+      "url": "/dose/6af6a7506d85c36c379bb387"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T06:00:00.290Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a850561102bfeed42c0a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-wellness-6aef3dd4ca9636d1ac05575c",
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống ádasádasdsa? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6aef3dd4ca9636d1ac05575c",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống ádasádasdsa? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6aef3dd4ca9636d1ac05575c",
+      "url": "/dose/6aef3dd4ca9636d1ac05575c"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac05575c"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T06:04:00.237Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8c7561102bfeed42c0b"
+    },
+    "event_key": "dose-relative-6af573eaf972f8920f5437a7",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww báo không thể uống buis lúc 15:10. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af573eaf972f8920f5437a7",
+      "title": "Người thân không thể uống thuốc",
+      "body": "dukngwww báo không thể uống buis lúc 15:10. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af573eaf972f8920f5437a7",
+      "url": "/dose/6af573eaf972f8920f5437a7"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437a7"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:05:59.122Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8e2561102bfeed42c0c"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af6a7506d85c36c379bb387",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống uong dau mat lúc 13:00. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af6a7506d85c36c379bb387",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống uong dau mat lúc 13:00. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af6a7506d85c36c379bb387",
+      "url": "/dose/6af6a7506d85c36c379bb387"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:06:24.936Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8e2561102bfeed42c0d"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af6a7506d85c36c379bb387",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống uong dau mat lúc 13:00. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af6a7506d85c36c379bb387",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống uong dau mat lúc 13:00. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af6a7506d85c36c379bb387",
+      "url": "/dose/6af6a7506d85c36c379bb387"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:06:24.936Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6a8e2561102bfeed42c0e"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af6a7506d85c36c379bb387",
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống uong dau mat lúc 13:00. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af6a7506d85c36c379bb387",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống uong dau mat lúc 13:00. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af6a7506d85c36c379bb387",
+      "url": "/dose/6af6a7506d85c36c379bb387"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb387"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:39:00.957Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6aaed561102bfeed42c0f"
+    },
+    "event_key": "dose-relative-6af45222932405e698e172b3",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww báo không thể uống thuốc dau bung lúc 18:35. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af45222932405e698e172b3",
+      "title": "Người thân không thể uống thuốc",
+      "body": "dukngwww báo không thể uống thuốc dau bung lúc 18:35. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af45222932405e698e172b3",
+      "url": "/dose/6af45222932405e698e172b3"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172b3"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:15:08.947Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6ab04561102bfeed42c10"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d7d",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d7d",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af423cdddc82097a9282d7d",
+      "url": "/dose/6af423cdddc82097a9282d7d"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7d"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:15:31.693Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6ab04561102bfeed42c11"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d7d",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d7d",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af423cdddc82097a9282d7d",
+      "url": "/dose/6af423cdddc82097a9282d7d"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7d"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:15:31.693Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af6ab04561102bfeed42c12"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d7d",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Quên mang thuốc",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d7d",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Do Tung Duong báo không thể uống 123 lúc 15:15. Lý do: Quên mang thuốc",
+      "tag": "dose-relative-6af423cdddc82097a9282d7d",
+      "url": "/dose/6af423cdddc82097a9282d7d"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d7d"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T06:15:31.693Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740a9561102bfeed42c13"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6aef54648b61e7a4bbf2cf21",
+    "__v": 0,
+    "body": "12 — 23:41 — 212 (213)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6aef54648b61e7a4bbf2cf21",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 23:41 — 212",
+      "tag": "dose-6aef54648b61e7a4bbf2cf21",
+      "url": "/dose/6aef54648b61e7a4bbf2cf21"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:00.915Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740a9561102bfeed42c14"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6aef54648b61e7a4bbf2cf31",
+    "__v": 0,
+    "body": "12 — 23:41 — 212 (213)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6aef54648b61e7a4bbf2cf31",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 23:41 — 212",
+      "tag": "dose-6aef54648b61e7a4bbf2cf31",
+      "url": "/dose/6aef54648b61e7a4bbf2cf31"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.298Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740a9561102bfeed42c15"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6aef7d9ed52c4d2b58b9c348",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống cs.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6aef7d9ed52c4d2b58b9c348",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống cs.",
+      "tag": "dose-overdue-6aef7d9ed52c4d2b58b9c348",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c348"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.563Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740aa561102bfeed42c16"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf21",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf21",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf21",
+      "url": "/dose/6aef54648b61e7a4bbf2cf21"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.816Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740aa561102bfeed42c17"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf21",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf21",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf21",
+      "url": "/dose/6aef54648b61e7a4bbf2cf21"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:01.816Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740aa561102bfeed42c18"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf21",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf21",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf21",
+      "url": "/dose/6aef54648b61e7a4bbf2cf21"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T17:00:00.457Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740ab561102bfeed42c19"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf31",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf31",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf31",
+      "url": "/dose/6aef54648b61e7a4bbf2cf31"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:02.522Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740ab561102bfeed42c1a"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf31",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf31",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf31",
+      "url": "/dose/6aef54648b61e7a4bbf2cf31"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:54:02.522Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af740ab561102bfeed42c1b"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6aef54648b61e7a4bbf2cf31",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef54648b61e7a4bbf2cf31",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 12 lúc 23:41.",
+      "tag": "dose-relative-6aef54648b61e7a4bbf2cf31",
+      "url": "/dose/6aef54648b61e7a4bbf2cf31"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T17:20:00.515Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af741ca561102bfeed42c1c"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6aef7d9ed52c4d2b58b9c348",
+    "__v": 0,
+    "body": "DO TUNG DUONG báo không thể uống cs lúc 22:12. Lý do: Đang bận, chưa uống được",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef7d9ed52c4d2b58b9c348",
+      "title": "Người thân không thể uống thuốc",
+      "body": "DO TUNG DUONG báo không thể uống cs lúc 22:12. Lý do: Đang bận, chưa uống được",
+      "tag": "dose-relative-6aef7d9ed52c4d2b58b9c348",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c348"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:58:50.232Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af741ca561102bfeed42c1d"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6aef7d9ed52c4d2b58b9c348",
+    "__v": 0,
+    "body": "DO TUNG DUONG báo không thể uống cs lúc 22:12. Lý do: Đang bận, chưa uống được",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef7d9ed52c4d2b58b9c348",
+      "title": "Người thân không thể uống thuốc",
+      "body": "DO TUNG DUONG báo không thể uống cs lúc 22:12. Lý do: Đang bận, chưa uống được",
+      "tag": "dose-relative-6aef7d9ed52c4d2b58b9c348",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c348"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:58:50.232Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af741ca561102bfeed42c1e"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6aef7d9ed52c4d2b58b9c348",
+    "__v": 0,
+    "body": "DO TUNG DUONG báo không thể uống cs lúc 22:12. Lý do: Đang bận, chưa uống được",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6aef7d9ed52c4d2b58b9c348",
+      "title": "Người thân không thể uống thuốc",
+      "body": "DO TUNG DUONG báo không thể uống cs lúc 22:12. Lý do: Đang bận, chưa uống được",
+      "tag": "dose-relative-6aef7d9ed52c4d2b58b9c348",
+      "url": "/dose/6aef7d9ed52c4d2b58b9c348"
+    },
+    "dose_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c348"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T16:58:50.232Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af7424c561102bfeed42c1f"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "event_key": "dose-6af5426904fa80be58b366f2",
+    "__v": 0,
+    "body": "Test thu?c ng??i th?n — 00:01 — 1 vi?n",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af5426904fa80be58b366f2",
+      "title": "Đến giờ uống thuốc",
+      "body": "Test thu?c ng??i th?n — 00:01 — 1 vi?n",
+      "tag": "dose-6af5426904fa80be58b366f2",
+      "url": "/dose/6af5426904fa80be58b366f2"
+    },
+    "dose_id": {
+      "$oid": "6af5426904fa80be58b366f2"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T17:30:00.183Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af742a7561102bfeed42c20"
+    },
+    "event_key": "dose-relative-6af4a08ee113fb367fc7ea23",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww báo không thể uống 12 lúc 00:07. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af4a08ee113fb367fc7ea23",
+      "title": "Người thân không thể uống thuốc",
+      "body": "dukngwww báo không thể uống 12 lúc 00:07. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af4a08ee113fb367fc7ea23",
+      "url": "/dose/6af4a08ee113fb367fc7ea23"
+    },
+    "dose_id": {
+      "$oid": "6af4a08ee113fb367fc7ea23"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T17:02:30.943Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af744a4561102bfeed42c21"
+    },
+    "event_key": "dose-overdue-6aef54648b61e7a4bbf2cf31",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 12.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6aef54648b61e7a4bbf2cf31",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 12.",
+      "tag": "dose-overdue-6aef54648b61e7a4bbf2cf31",
+      "url": "/dose/6aef54648b61e7a4bbf2cf31"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf31"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-13T17:11:00.152Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af744a5561102bfeed42c22"
+    },
+    "event_key": "dose-relative-6af5426904fa80be58b366f2",
+    "user_id": {
+      "$oid": "6af5425404fa80be58b366c5"
+    },
+    "__v": 0,
+    "body": "Emulator Patient chưa uống thuốc Test thu?c ng??i th?n lúc 00:01.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af5426904fa80be58b366f2",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Emulator Patient chưa uống thuốc Test thu?c ng??i th?n lúc 00:01.",
+      "tag": "dose-relative-6af5426904fa80be58b366f2",
+      "url": "/dose/6af5426904fa80be58b366f2"
+    },
+    "dose_id": {
+      "$oid": "6af5426904fa80be58b366f2"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-13T17:11:00.836Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af744a5561102bfeed42c24"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-wellness-6aef54648b61e7a4bbf2cf21",
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống 12? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6aef54648b61e7a4bbf2cf21",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống 12? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6aef54648b61e7a4bbf2cf21",
+      "url": "/dose/6aef54648b61e7a4bbf2cf21"
+    },
+    "dose_id": {
+      "$oid": "6aef54648b61e7a4bbf2cf21"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:11:01.313Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6af7451c561102bfeed42c26"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-wellness-6af573eaf972f8920f5437ab",
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống buis? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6af573eaf972f8920f5437ab",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống buis? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6af573eaf972f8920f5437ab",
+      "url": "/dose/6af573eaf972f8920f5437ab"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437ab"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:13:00.299Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6af74595561102bfeed42c27"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6af4a1ace113fb367fc7ee34",
+    "__v": 0,
+    "body": "12222222 — 00:15 — 12 (1111111)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af4a1ace113fb367fc7ee34",
+      "title": "Đến giờ uống thuốc",
+      "body": "12222222 — 00:15 — 12",
+      "tag": "dose-6af4a1ace113fb367fc7ee34",
+      "url": "/dose/6af4a1ace113fb367fc7ee34"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee34"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-13T17:15:00.514Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af74828561102bfeed42c29"
+    },
+    "event_key": "dose-wellness-6af4a1ace113fb367fc7ee34",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống 12222222? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6af4a1ace113fb367fc7ee34",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống 12222222? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6af4a1ace113fb367fc7ee34",
+      "url": "/dose/6af4a1ace113fb367fc7ee34"
+    },
+    "dose_id": {
+      "$oid": "6af4a1ace113fb367fc7ee34"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:26:00.112Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6af74954561102bfeed42c2a"
+    },
+    "user_id": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "event_key": "dose-overdue-6af5426904fa80be58b366f2",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống Test thu?c ng??i th?n.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af5426904fa80be58b366f2",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống Test thu?c ng??i th?n.",
+      "tag": "dose-overdue-6af5426904fa80be58b366f2",
+      "url": "/dose/6af5426904fa80be58b366f2"
+    },
+    "dose_id": {
+      "$oid": "6af5426904fa80be58b366f2"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-13T18:35:00.279Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6af74e41561102bfeed42c2c"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-wellness-6af45222932405e698e172b7",
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống thuốc dau bung? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6af45222932405e698e172b7",
+      "healthLogId": "6af74e40561102bfeed42c2b",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống thuốc dau bung? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6af45222932405e698e172b7",
+      "url": "/health-journal?logId=6af74e40561102bfeed42c2b"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172b7"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:52:00.345Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6af74fe4561102bfeed42c2e"
+    },
+    "event_key": "dose-wellness-6aef3dd4ca9636d1ac055760",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống ádasádasdsa? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6aef3dd4ca9636d1ac055760",
+      "healthLogId": "6af74fe4561102bfeed42c2d",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống ádasádasdsa? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6aef3dd4ca9636d1ac055760",
+      "url": "/health-journal?logId=6af74fe4561102bfeed42c2d"
+    },
+    "dose_id": {
+      "$oid": "6aef3dd4ca9636d1ac055760"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-13T17:59:00.096Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6afac5994e8a0033d8d1bca9"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d83",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d83",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d83",
+      "url": "/dose/6af423cdddc82097a9282d83"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d83"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T08:58:01.015Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afac5994e8a0033d8d1bcaa"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d83",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d83",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d83",
+      "url": "/dose/6af423cdddc82097a9282d83"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d83"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T08:58:01.015Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afac5994e8a0033d8d1bcab"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d83",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d83",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d83",
+      "url": "/dose/6af423cdddc82097a9282d83"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d83"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T09:10:00.118Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afac59a4e8a0033d8d1bcac"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6af573eaf972f8920f5437b3",
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af573eaf972f8920f5437b3",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+      "tag": "dose-relative-6af573eaf972f8920f5437b3",
+      "url": "/dose/6af573eaf972f8920f5437b3"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b3"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T08:58:01.955Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afad9d64e8a0033d8d1bcad"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d15",
+    "__v": 0,
+    "body": "DO TUNG DUONG báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d15",
+      "title": "Người thân không thể uống thuốc",
+      "body": "DO TUNG DUONG báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af447f6932405e698e14d15",
+      "url": "/dose/6af447f6932405e698e14d15"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d15"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T10:24:21.254Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afad9d64e8a0033d8d1bcae"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d15",
+    "__v": 0,
+    "body": "DO TUNG DUONG báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d15",
+      "title": "Người thân không thể uống thuốc",
+      "body": "DO TUNG DUONG báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af447f6932405e698e14d15",
+      "url": "/dose/6af447f6932405e698e14d15"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d15"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T11:29:00.388Z"
+    },
+    "status": "failed",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afad9d64e8a0033d8d1bcaf"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d15",
+    "__v": 0,
+    "body": "DO TUNG DUONG báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d15",
+      "title": "Người thân không thể uống thuốc",
+      "body": "DO TUNG DUONG báo không thể uống d lúc 17:50. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6af447f6932405e698e14d15",
+      "url": "/dose/6af447f6932405e698e14d15"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d15"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T10:24:21.254Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afadd804e8a0033d8d1bcb0"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "event_key": "dose-6afadd3439ebd19adc05aa90",
+    "__v": 0,
+    "body": "thuốc tiểu đường — 17:40 — 3 viên (Sử dụng sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afadd3439ebd19adc05aa90",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc tiểu đường — 17:40 — 3 viên",
+      "tag": "dose-6afadd3439ebd19adc05aa90",
+      "url": "/dose/6afadd3439ebd19adc05aa90"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa90"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T10:40:00.068Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afadda74e8a0033d8d1bcb1"
+    },
+    "event_key": "dose-relative-6afadd3439ebd19adc05aa90",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Đỗ Tất Tùng báo không thể uống thuốc tiểu đường lúc 17:40. Lý do: Cảm thấy không khỏe",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6afadd3439ebd19adc05aa90",
+      "title": "Người thân không thể uống thuốc",
+      "body": "Đỗ Tất Tùng báo không thể uống thuốc tiểu đường lúc 17:40. Lý do: Cảm thấy không khỏe",
+      "tag": "dose-relative-6afadd3439ebd19adc05aa90",
+      "url": "/dose/6afadd3439ebd19adc05aa90"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa90"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T10:40:38.639Z"
+    },
+    "status": "sent",
+    "title": "Người thân không thể uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afae1044e8a0033d8d1bcb2"
+    },
+    "event_key": "dose-6afae063a2ca4d7c61155554",
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "__v": 0,
+    "body": "thuốc tiểu đường — 17:55 — 3 viên (Sử dụng sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afae063a2ca4d7c61155554",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc tiểu đường — 17:55 — 3 viên",
+      "tag": "dose-6afae063a2ca4d7c61155554",
+      "url": "/dose/6afae063a2ca4d7c61155554"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T10:57:00.886Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afae35d4e8a0033d8d1bcb3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6afae063a2ca4d7c61155554",
+    "__v": 0,
+    "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:55.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6afae063a2ca4d7c61155554",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:55.",
+      "tag": "dose-relative-6afae063a2ca4d7c61155554",
+      "url": "/dose/6afae063a2ca4d7c61155554"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T11:05:00.375Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afae4884e8a0033d8d1bcb4"
+    },
+    "event_key": "dose-overdue-6afae063a2ca4d7c61155554",
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afae063a2ca4d7c61155554",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+      "tag": "dose-overdue-6afae063a2ca4d7c61155554",
+      "url": "/dose/6afae063a2ca4d7c61155554"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155554"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-16T11:10:00.225Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afaea644e8a0033d8d1bcb5"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-6af45222932405e698e172bf",
+    "__v": 0,
+    "body": "thuốc dau bung — 18:35 — 2 vien (uống trước khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af45222932405e698e172bf",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc dau bung — 18:35 — 2 vien",
+      "tag": "dose-6af45222932405e698e172bf",
+      "url": "/dose/6af45222932405e698e172bf"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172bf"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-16T11:35:00.263Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afaecbc4e8a0033d8d1bcb6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6af45222932405e698e172bf",
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc thuốc dau bung lúc 18:35.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af45222932405e698e172bf",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc thuốc dau bung lúc 18:35.",
+      "tag": "dose-relative-6af45222932405e698e172bf",
+      "url": "/dose/6af45222932405e698e172bf"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172bf"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-16T11:45:00.209Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afaede84e8a0033d8d1bcb7"
+    },
+    "event_key": "dose-overdue-6af45222932405e698e172bf",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc dau bung.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af45222932405e698e172bf",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc dau bung.",
+      "tag": "dose-overdue-6af45222932405e698e172bf",
+      "url": "/dose/6af45222932405e698e172bf"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172bf"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-16T11:50:00.152Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0728f9e1444ac1e3cd65"
+    },
+    "event_key": "dose-6afc0600990c5546362b2854",
+    "user_id": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "__v": 0,
+    "body": "đau đầu — 14:50 — 1 (sau ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afc0600990c5546362b2854",
+      "title": "Đến giờ uống thuốc",
+      "body": "đau đầu — 14:50 — 1",
+      "tag": "dose-6afc0600990c5546362b2854",
+      "url": "/dose/6afc0600990c5546362b2854"
+    },
+    "dose_id": {
+      "$oid": "6afc0600990c5546362b2854"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:05:00.262Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0ae8f9e1444ac1e3cd66"
+    },
+    "event_key": "dose-overdue-6afc0600990c5546362b2854",
+    "user_id": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống đau đầu.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afc0600990c5546362b2854",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống đau đầu.",
+      "tag": "dose-overdue-6afc0600990c5546362b2854",
+      "url": "/dose/6afc0600990c5546362b2854"
+    },
+    "dose_id": {
+      "$oid": "6afc0600990c5546362b2854"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T08:19:00.192Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0bd8f9e1444ac1e3cd67"
+    },
+    "event_key": "dose-6af573eaf972f8920f5437b7",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "buis — 15:10 — 12 (122)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af573eaf972f8920f5437b7",
+      "title": "Đến giờ uống thuốc",
+      "body": "buis — 15:10 — 12",
+      "tag": "dose-6af573eaf972f8920f5437b7",
+      "url": "/dose/6af573eaf972f8920f5437b7"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b7"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:10:00.466Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0d05f9e1444ac1e3cd68"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6af423cdddc82097a9282d85",
+    "__v": 0,
+    "body": "123 — 15:15 — 123 (123)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af423cdddc82097a9282d85",
+      "title": "Đến giờ uống thuốc",
+      "body": "123 — 15:15 — 123",
+      "tag": "dose-6af423cdddc82097a9282d85",
+      "url": "/dose/6af423cdddc82097a9282d85"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:15:00.882Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0e31f9e1444ac1e3cd69"
+    },
+    "event_key": "dose-relative-6af573eaf972f8920f5437b7",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af573eaf972f8920f5437b7",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+      "tag": "dose-relative-6af573eaf972f8920f5437b7",
+      "url": "/dose/6af573eaf972f8920f5437b7"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b7"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T08:20:00.736Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f5df9e1444ac1e3cd6a"
+    },
+    "event_key": "dose-overdue-6af573eaf972f8920f5437b7",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống buis.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af573eaf972f8920f5437b7",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống buis.",
+      "tag": "dose-overdue-6af573eaf972f8920f5437b7",
+      "url": "/dose/6af573eaf972f8920f5437b7"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437b7"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T08:25:00.957Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f5df9e1444ac1e3cd6b"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d85",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d85",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d85",
+      "url": "/dose/6af423cdddc82097a9282d85"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T08:25:01.322Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f5df9e1444ac1e3cd6c"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d85",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d85",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d85",
+      "url": "/dose/6af423cdddc82097a9282d85"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T09:14:00.692Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc0f5df9e1444ac1e3cd6d"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d85",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d85",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d85",
+      "url": "/dose/6af423cdddc82097a9282d85"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T08:25:01.322Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc1089f9e1444ac1e3cd6e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6af423cdddc82097a9282d85",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 123.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af423cdddc82097a9282d85",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 123.",
+      "tag": "dose-overdue-6af423cdddc82097a9282d85",
+      "url": "/dose/6af423cdddc82097a9282d85"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d85"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T08:30:00.940Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc1539f9e1444ac1e3cd6f"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "event_key": "dose-6afc14ff990c5546362b3ba3",
+    "__v": 0,
+    "body": "Vicodi — 15:50 — 5 viên lần (Uống ăn sau)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afc14ff990c5546362b3ba3",
+      "title": "Đến giờ uống thuốc",
+      "body": "Vicodi — 15:50 — 5 viên lần",
+      "tag": "dose-6afc14ff990c5546362b3ba3",
+      "url": "/dose/6afc14ff990c5546362b3ba3"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba3"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T08:50:00.512Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc17cdf9e1444ac1e3cd71"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "event_key": "dose-wellness-6afc14ff990c5546362b3ba3",
+    "__v": 0,
+    "body": "Bạn cảm thấy thế nào sau khi uống Vicodi? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+    "data": {
+      "type": "wellness_check",
+      "doseId": "6afc14ff990c5546362b3ba3",
+      "healthLogId": "6afc17ccf9e1444ac1e3cd70",
+      "title": "Hỏi thăm sức khỏe",
+      "body": "Bạn cảm thấy thế nào sau khi uống Vicodi? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.",
+      "tag": "dose-wellness-6afc14ff990c5546362b3ba3",
+      "url": "/health-journal?logId=6afc17ccf9e1444ac1e3cd70"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba3"
+    },
+    "error": "no_active_device",
+    "kind": "wellness_check",
+    "sent_at": {
+      "$date": "2026-11-17T09:01:00.664Z"
+    },
+    "status": "failed",
+    "title": "Hỏi thăm sức khỏe"
+  },
+  {
+    "_id": {
+      "$oid": "6afc2f00f9e1444ac1e3cd72"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "event_key": "dose-6afadd3439ebd19adc05aa93",
+    "__v": 0,
+    "body": "thuốc tiểu đường — 17:40 — 3 viên (Sử dụng sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afadd3439ebd19adc05aa93",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc tiểu đường — 17:40 — 3 viên",
+      "tag": "dose-6afadd3439ebd19adc05aa93",
+      "url": "/dose/6afadd3439ebd19adc05aa93"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa93"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T10:40:00.147Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3158f9e1444ac1e3cd73"
+    },
+    "event_key": "dose-6af447f6932405e698e14d17",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "d — 17:50 — d (d)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af447f6932405e698e14d17",
+      "title": "Đến giờ uống thuốc",
+      "body": "d — 17:50 — d",
+      "tag": "dose-6af447f6932405e698e14d17",
+      "url": "/dose/6af447f6932405e698e14d17"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T10:50:00.033Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3159f9e1444ac1e3cd74"
+    },
+    "event_key": "dose-relative-6afadd3439ebd19adc05aa93",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:40.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6afadd3439ebd19adc05aa93",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:40.",
+      "tag": "dose-relative-6afadd3439ebd19adc05aa93",
+      "url": "/dose/6afadd3439ebd19adc05aa93"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa93"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T10:50:00.751Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3285f9e1444ac1e3cd75"
+    },
+    "event_key": "dose-6afae063a2ca4d7c61155556",
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "__v": 0,
+    "body": "thuốc tiểu đường — 17:55 — 3 viên (Sử dụng sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afae063a2ca4d7c61155556",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc tiểu đường — 17:55 — 3 viên",
+      "tag": "dose-6afae063a2ca4d7c61155556",
+      "url": "/dose/6afae063a2ca4d7c61155556"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155556"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T10:55:00.644Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3285f9e1444ac1e3cd76"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "event_key": "dose-overdue-6afadd3439ebd19adc05aa93",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afadd3439ebd19adc05aa93",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+      "tag": "dose-overdue-6afadd3439ebd19adc05aa93",
+      "url": "/dose/6afadd3439ebd19adc05aa93"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa93"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T10:55:01.022Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc33b0f9e1444ac1e3cd77"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d17",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d17",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d17",
+      "url": "/dose/6af447f6932405e698e14d17"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:00:00.639Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc33b0f9e1444ac1e3cd78"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d17",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d17",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d17",
+      "url": "/dose/6af447f6932405e698e14d17"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:49:00.926Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc33b0f9e1444ac1e3cd79"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d17",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d17",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d17",
+      "url": "/dose/6af447f6932405e698e14d17"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:16:00.792Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc34ddf9e1444ac1e3cd7a"
+    },
+    "event_key": "dose-overdue-6af447f6932405e698e14d17",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống d.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af447f6932405e698e14d17",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống d.",
+      "tag": "dose-overdue-6af447f6932405e698e14d17",
+      "url": "/dose/6af447f6932405e698e14d17"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d17"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T11:05:00.647Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc34ddf9e1444ac1e3cd7b"
+    },
+    "event_key": "dose-relative-6afae063a2ca4d7c61155556",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:55.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6afae063a2ca4d7c61155556",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:55.",
+      "tag": "dose-relative-6afae063a2ca4d7c61155556",
+      "url": "/dose/6afae063a2ca4d7c61155556"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155556"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:05:01.302Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3609f9e1444ac1e3cd7c"
+    },
+    "event_key": "dose-overdue-6afae063a2ca4d7c61155556",
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afae063a2ca4d7c61155556",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+      "tag": "dose-overdue-6afae063a2ca4d7c61155556",
+      "url": "/dose/6afae063a2ca4d7c61155556"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155556"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T11:10:00.994Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3be5f9e1444ac1e3cd7d"
+    },
+    "event_key": "dose-6af45222932405e698e172c3",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "thuốc dau bung — 18:35 — 2 vien (uống trước khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af45222932405e698e172c3",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc dau bung — 18:35 — 2 vien",
+      "tag": "dose-6af45222932405e698e172c3",
+      "url": "/dose/6af45222932405e698e172c3"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c3"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-17T11:35:00.890Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3e3df9e1444ac1e3cd7e"
+    },
+    "event_key": "dose-relative-6af45222932405e698e172c3",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc thuốc dau bung lúc 18:35.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af45222932405e698e172c3",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc thuốc dau bung lúc 18:35.",
+      "tag": "dose-relative-6af45222932405e698e172c3",
+      "url": "/dose/6af45222932405e698e172c3"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c3"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-17T11:45:00.948Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afc3f68f9e1444ac1e3cd7f"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-overdue-6af45222932405e698e172c3",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc dau bung.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af45222932405e698e172c3",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc dau bung.",
+      "tag": "dose-overdue-6af45222932405e698e172c3",
+      "url": "/dose/6af45222932405e698e172c3"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c3"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-17T11:50:00.463Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd3761044c4c0bbc19016e"
+    },
+    "event_key": "dose-6af42376ddc82097a9282917",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "ádasádasdsa — 12:28 — 1 (uống thuốc sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af42376ddc82097a9282917",
+      "title": "Đến giờ uống thuốc",
+      "body": "ádasádasdsa — 12:28 — 1",
+      "tag": "dose-6af42376ddc82097a9282917",
+      "url": "/dose/6af42376ddc82097a9282917"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T05:28:00.168Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd39b9044c4c0bbc19016f"
+    },
+    "event_key": "dose-relative-6af42376ddc82097a9282917",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af42376ddc82097a9282917",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6af42376ddc82097a9282917",
+      "url": "/dose/6af42376ddc82097a9282917"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T05:38:00.128Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd39b9044c4c0bbc190170"
+    },
+    "event_key": "dose-relative-6af42376ddc82097a9282917",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af42376ddc82097a9282917",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6af42376ddc82097a9282917",
+      "url": "/dose/6af42376ddc82097a9282917"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T05:38:00.128Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd39b9044c4c0bbc190171"
+    },
+    "event_key": "dose-relative-6af42376ddc82097a9282917",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc ádasádasdsa lúc 12:28.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af42376ddc82097a9282917",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc ádasádasdsa lúc 12:28.",
+      "tag": "dose-relative-6af42376ddc82097a9282917",
+      "url": "/dose/6af42376ddc82097a9282917"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T06:27:00.703Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd3ae4044c4c0bbc190172"
+    },
+    "event_key": "dose-overdue-6af42376ddc82097a9282917",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống ádasádasdsa.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af42376ddc82097a9282917",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống ádasádasdsa.",
+      "tag": "dose-overdue-6af42376ddc82097a9282917",
+      "url": "/dose/6af42376ddc82097a9282917"
+    },
+    "dose_id": {
+      "$oid": "6af42376ddc82097a9282917"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T05:43:00.436Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd3ee1044c4c0bbc190173"
+    },
+    "event_key": "dose-6af6a7506d85c36c379bb391",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "uong dau mat — 13:00 — 1 (12)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af6a7506d85c36c379bb391",
+      "title": "Đến giờ uống thuốc",
+      "body": "uong dau mat — 13:00 — 1",
+      "tag": "dose-6af6a7506d85c36c379bb391",
+      "url": "/dose/6af6a7506d85c36c379bb391"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T06:00:00.253Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd4138044c4c0bbc190174"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af6a7506d85c36c379bb391",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc uong dau mat lúc 13:00.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af6a7506d85c36c379bb391",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc uong dau mat lúc 13:00.",
+      "tag": "dose-relative-6af6a7506d85c36c379bb391",
+      "url": "/dose/6af6a7506d85c36c379bb391"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T06:10:00.218Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd4138044c4c0bbc190175"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af6a7506d85c36c379bb391",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc uong dau mat lúc 13:00.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af6a7506d85c36c379bb391",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc uong dau mat lúc 13:00.",
+      "tag": "dose-relative-6af6a7506d85c36c379bb391",
+      "url": "/dose/6af6a7506d85c36c379bb391"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T06:10:00.218Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd4138044c4c0bbc190176"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af6a7506d85c36c379bb391",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc uong dau mat lúc 13:00.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af6a7506d85c36c379bb391",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc uong dau mat lúc 13:00.",
+      "tag": "dose-relative-6af6a7506d85c36c379bb391",
+      "url": "/dose/6af6a7506d85c36c379bb391"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T06:59:00.773Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd4265044c4c0bbc190177"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6af6a7506d85c36c379bb391",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống uong dau mat.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af6a7506d85c36c379bb391",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống uong dau mat.",
+      "tag": "dose-overdue-6af6a7506d85c36c379bb391",
+      "url": "/dose/6af6a7506d85c36c379bb391"
+    },
+    "dose_id": {
+      "$oid": "6af6a7506d85c36c379bb391"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T06:15:00.189Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd5d58044c4c0bbc190178"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-6af573eaf972f8920f5437bb",
+    "__v": 0,
+    "body": "buis — 15:10 — 12 (122)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af573eaf972f8920f5437bb",
+      "title": "Đến giờ uống thuốc",
+      "body": "buis — 15:10 — 12",
+      "tag": "dose-6af573eaf972f8920f5437bb",
+      "url": "/dose/6af573eaf972f8920f5437bb"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437bb"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T08:10:00.487Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd5e85044c4c0bbc190179"
+    },
+    "event_key": "dose-6af423cdddc82097a9282d87",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "123 — 15:15 — 123 (123)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af423cdddc82097a9282d87",
+      "title": "Đến giờ uống thuốc",
+      "body": "123 — 15:15 — 123",
+      "tag": "dose-6af423cdddc82097a9282d87",
+      "url": "/dose/6af423cdddc82097a9282d87"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T08:15:00.953Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd5fb1044c4c0bbc19017a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6af573eaf972f8920f5437bb",
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af573eaf972f8920f5437bb",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+      "tag": "dose-relative-6af573eaf972f8920f5437bb",
+      "url": "/dose/6af573eaf972f8920f5437bb"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437bb"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T08:20:00.540Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd60dd044c4c0bbc19017b"
+    },
+    "event_key": "dose-overdue-6af573eaf972f8920f5437bb",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống buis.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af573eaf972f8920f5437bb",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống buis.",
+      "tag": "dose-overdue-6af573eaf972f8920f5437bb",
+      "url": "/dose/6af573eaf972f8920f5437bb"
+    },
+    "dose_id": {
+      "$oid": "6af573eaf972f8920f5437bb"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T08:25:00.882Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd60dd044c4c0bbc19017c"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d87",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d87",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d87",
+      "url": "/dose/6af423cdddc82097a9282d87"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T08:25:01.249Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd60dd044c4c0bbc19017d"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d87",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d87",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d87",
+      "url": "/dose/6af423cdddc82097a9282d87"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T08:25:01.249Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd60dd044c4c0bbc19017e"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af423cdddc82097a9282d87",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af423cdddc82097a9282d87",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af423cdddc82097a9282d87",
+      "url": "/dose/6af423cdddc82097a9282d87"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T09:14:00.511Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd6209044c4c0bbc19017f"
+    },
+    "event_key": "dose-overdue-6af423cdddc82097a9282d87",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 123.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af423cdddc82097a9282d87",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 123.",
+      "tag": "dose-overdue-6af423cdddc82097a9282d87",
+      "url": "/dose/6af423cdddc82097a9282d87"
+    },
+    "dose_id": {
+      "$oid": "6af423cdddc82097a9282d87"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T08:30:00.902Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd66b9044c4c0bbc190180"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "event_key": "dose-6afc14ff990c5546362b3ba5",
+    "__v": 0,
+    "body": "Vicodi — 15:50 — 5 viên lần (Uống ăn sau)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afc14ff990c5546362b3ba5",
+      "title": "Đến giờ uống thuốc",
+      "body": "Vicodi — 15:50 — 5 viên lần",
+      "tag": "dose-6afc14ff990c5546362b3ba5",
+      "url": "/dose/6afc14ff990c5546362b3ba5"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba5"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T08:50:00.976Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd6a3d044c4c0bbc190181"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "event_key": "dose-overdue-6afc14ff990c5546362b3ba5",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống Vicodi.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afc14ff990c5546362b3ba5",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống Vicodi.",
+      "tag": "dose-overdue-6afc14ff990c5546362b3ba5",
+      "url": "/dose/6afc14ff990c5546362b3ba5"
+    },
+    "dose_id": {
+      "$oid": "6afc14ff990c5546362b3ba5"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T09:05:00.153Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8081044c4c0bbc190182"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "event_key": "dose-6afadd3439ebd19adc05aa96",
+    "__v": 0,
+    "body": "thuốc tiểu đường — 17:40 — 3 viên (Sử dụng sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afadd3439ebd19adc05aa96",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc tiểu đường — 17:40 — 3 viên",
+      "tag": "dose-6afadd3439ebd19adc05aa96",
+      "url": "/dose/6afadd3439ebd19adc05aa96"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa96"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T10:40:00.667Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd82d9044c4c0bbc190183"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6af447f6932405e698e14d19",
+    "__v": 0,
+    "body": "d — 17:50 — d (d)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af447f6932405e698e14d19",
+      "title": "Đến giờ uống thuốc",
+      "body": "d — 17:50 — d",
+      "tag": "dose-6af447f6932405e698e14d19",
+      "url": "/dose/6af447f6932405e698e14d19"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T10:50:00.540Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd82d9044c4c0bbc190184"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6afadd3439ebd19adc05aa96",
+    "__v": 0,
+    "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:40.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6afadd3439ebd19adc05aa96",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:40.",
+      "tag": "dose-relative-6afadd3439ebd19adc05aa96",
+      "url": "/dose/6afadd3439ebd19adc05aa96"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa96"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T10:50:01.380Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8405044c4c0bbc190185"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "event_key": "dose-6afae063a2ca4d7c61155558",
+    "__v": 0,
+    "body": "thuốc tiểu đường — 17:55 — 3 viên (Sử dụng sau khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6afae063a2ca4d7c61155558",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc tiểu đường — 17:55 — 3 viên",
+      "tag": "dose-6afae063a2ca4d7c61155558",
+      "url": "/dose/6afae063a2ca4d7c61155558"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155558"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T10:55:00.819Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8405044c4c0bbc190186"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "event_key": "dose-overdue-6afadd3439ebd19adc05aa96",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afadd3439ebd19adc05aa96",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+      "tag": "dose-overdue-6afadd3439ebd19adc05aa96",
+      "url": "/dose/6afadd3439ebd19adc05aa96"
+    },
+    "dose_id": {
+      "$oid": "6afadd3439ebd19adc05aa96"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T10:55:01.238Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8531044c4c0bbc190187"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d19",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d19",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d19",
+      "url": "/dose/6af447f6932405e698e14d19"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:00:00.397Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8531044c4c0bbc190188"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d19",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d19",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d19",
+      "url": "/dose/6af447f6932405e698e14d19"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:00:00.397Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8531044c4c0bbc190189"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6af447f6932405e698e14d19",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af447f6932405e698e14d19",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc d lúc 17:50.",
+      "tag": "dose-relative-6af447f6932405e698e14d19",
+      "url": "/dose/6af447f6932405e698e14d19"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:49:00.040Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd865d044c4c0bbc19018a"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6af447f6932405e698e14d19",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống d.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af447f6932405e698e14d19",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống d.",
+      "tag": "dose-overdue-6af447f6932405e698e14d19",
+      "url": "/dose/6af447f6932405e698e14d19"
+    },
+    "dose_id": {
+      "$oid": "6af447f6932405e698e14d19"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T11:05:00.853Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd865f044c4c0bbc19018b"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6afae063a2ca4d7c61155558",
+    "__v": 0,
+    "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:55.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6afae063a2ca4d7c61155558",
+      "title": "Người thân chưa uống thuốc",
+      "body": "Đỗ Tất Tùng chưa uống thuốc thuốc tiểu đường lúc 17:55.",
+      "tag": "dose-relative-6afae063a2ca4d7c61155558",
+      "url": "/dose/6afae063a2ca4d7c61155558"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155558"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:05:01.836Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8788044c4c0bbc19018c"
+    },
+    "event_key": "dose-overdue-6afae063a2ca4d7c61155558",
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6afae063a2ca4d7c61155558",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc tiểu đường.",
+      "tag": "dose-overdue-6afae063a2ca4d7c61155558",
+      "url": "/dose/6afae063a2ca4d7c61155558"
+    },
+    "dose_id": {
+      "$oid": "6afae063a2ca4d7c61155558"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T11:10:00.183Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8d65044c4c0bbc19018d"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-6af45222932405e698e172c7",
+    "__v": 0,
+    "body": "thuốc dau bung — 18:35 — 2 vien (uống trước khi ăn)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af45222932405e698e172c7",
+      "title": "Đến giờ uống thuốc",
+      "body": "thuốc dau bung — 18:35 — 2 vien",
+      "tag": "dose-6af45222932405e698e172c7",
+      "url": "/dose/6af45222932405e698e172c7"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c7"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-18T11:35:00.973Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd8fbc044c4c0bbc19018e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6af45222932405e698e172c7",
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc thuốc dau bung lúc 18:35.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af45222932405e698e172c7",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc thuốc dau bung lúc 18:35.",
+      "tag": "dose-relative-6af45222932405e698e172c7",
+      "url": "/dose/6af45222932405e698e172c7"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c7"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-18T11:45:00.114Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6afd90e8044c4c0bbc19018f"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-overdue-6af45222932405e698e172c7",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống thuốc dau bung.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af45222932405e698e172c7",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống thuốc dau bung.",
+      "tag": "dose-overdue-6af45222932405e698e172c7",
+      "url": "/dose/6af45222932405e698e172c7"
+    },
+    "dose_id": {
+      "$oid": "6af45222932405e698e172c7"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-18T11:50:00.578Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0151d85f52e1df6e927df2"
+    },
+    "event_key": "dose-6af74210ef831cf5328caf81",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "buis — 15:10 — 12 (122)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af74210ef831cf5328caf81",
+      "title": "Đến giờ uống thuốc",
+      "body": "buis — 15:10 — 12",
+      "tag": "dose-6af74210ef831cf5328caf81",
+      "url": "/dose/6af74210ef831cf5328caf81"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf81"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-21T08:10:00.062Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0153055f52e1df6e927df3"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6af74210ef831cf5328caf31",
+    "__v": 0,
+    "body": "123 — 15:15 — 123 (123)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6af74210ef831cf5328caf31",
+      "title": "Đến giờ uống thuốc",
+      "body": "123 — 15:15 — 123",
+      "tag": "dose-6af74210ef831cf5328caf31",
+      "url": "/dose/6af74210ef831cf5328caf31"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-21T08:15:00.728Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0154315f52e1df6e927df4"
+    },
+    "event_key": "dose-relative-6af74210ef831cf5328caf81",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af74210ef831cf5328caf81",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+      "tag": "dose-relative-6af74210ef831cf5328caf81",
+      "url": "/dose/6af74210ef831cf5328caf81"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf81"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:20:00.622Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b01555c5f52e1df6e927df5"
+    },
+    "event_key": "dose-overdue-6af74210ef831cf5328caf81",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống buis.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af74210ef831cf5328caf81",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống buis.",
+      "tag": "dose-overdue-6af74210ef831cf5328caf81",
+      "url": "/dose/6af74210ef831cf5328caf81"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf81"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-21T08:25:00.177Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b01555d5f52e1df6e927df6"
+    },
+    "event_key": "dose-relative-6af74210ef831cf5328caf31",
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af74210ef831cf5328caf31",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af74210ef831cf5328caf31",
+      "url": "/dose/6af74210ef831cf5328caf31"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:25:00.592Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b01555d5f52e1df6e927df7"
+    },
+    "event_key": "dose-relative-6af74210ef831cf5328caf31",
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af74210ef831cf5328caf31",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af74210ef831cf5328caf31",
+      "url": "/dose/6af74210ef831cf5328caf31"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:37:00.277Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b01555d5f52e1df6e927df8"
+    },
+    "event_key": "dose-relative-6af74210ef831cf5328caf31",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6af74210ef831cf5328caf31",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6af74210ef831cf5328caf31",
+      "url": "/dose/6af74210ef831cf5328caf31"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-21T08:25:00.592Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0156895f52e1df6e927df9"
+    },
+    "event_key": "dose-overdue-6af74210ef831cf5328caf31",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 123.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6af74210ef831cf5328caf31",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 123.",
+      "tag": "dose-overdue-6af74210ef831cf5328caf31",
+      "url": "/dose/6af74210ef831cf5328caf31"
+    },
+    "dose_id": {
+      "$oid": "6af74210ef831cf5328caf31"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-21T08:30:00.562Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07e958996ecf8e85d2df9b"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-6b0269c93e1594c75148e87c",
+    "__v": 0,
+    "body": "buis — 15:10 — 12 (122)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6b0269c93e1594c75148e87c",
+      "title": "Đến giờ uống thuốc",
+      "body": "buis — 15:10 — 12",
+      "tag": "dose-6b0269c93e1594c75148e87c",
+      "url": "/dose/6b0269c93e1594c75148e87c"
+    },
+    "dose_id": {
+      "$oid": "6b0269c93e1594c75148e87c"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-26T08:10:00.265Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ea85996ecf8e85d2df9c"
+    },
+    "event_key": "dose-6b005317d9c70d5c5957b775",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "123 — 15:15 — 123 (123)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6b005317d9c70d5c5957b775",
+      "title": "Đến giờ uống thuốc",
+      "body": "123 — 15:15 — 123",
+      "tag": "dose-6b005317d9c70d5c5957b775",
+      "url": "/dose/6b005317d9c70d5c5957b775"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-26T08:15:00.624Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ebb0996ecf8e85d2df9d"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-relative-6b0269c93e1594c75148e87c",
+    "__v": 0,
+    "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b0269c93e1594c75148e87c",
+      "title": "Người thân chưa uống thuốc",
+      "body": "dukngwww chưa uống thuốc buis lúc 15:10.",
+      "tag": "dose-relative-6b0269c93e1594c75148e87c",
+      "url": "/dose/6b0269c93e1594c75148e87c"
+    },
+    "dose_id": {
+      "$oid": "6b0269c93e1594c75148e87c"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T08:20:00.051Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ecdc996ecf8e85d2df9e"
+    },
+    "event_key": "dose-overdue-6b0269c93e1594c75148e87c",
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống buis.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6b0269c93e1594c75148e87c",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống buis.",
+      "tag": "dose-overdue-6b0269c93e1594c75148e87c",
+      "url": "/dose/6b0269c93e1594c75148e87c"
+    },
+    "dose_id": {
+      "$oid": "6b0269c93e1594c75148e87c"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-26T08:25:00.183Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ecdd996ecf8e85d2df9f"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6b005317d9c70d5c5957b775",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b005317d9c70d5c5957b775",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6b005317d9c70d5c5957b775",
+      "url": "/dose/6b005317d9c70d5c5957b775"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T08:25:00.543Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ecdd996ecf8e85d2dfa0"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6b005317d9c70d5c5957b775",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b005317d9c70d5c5957b775",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6b005317d9c70d5c5957b775",
+      "url": "/dose/6b005317d9c70d5c5957b775"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T09:14:00.983Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ecdd996ecf8e85d2dfa1"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6b005317d9c70d5c5957b775",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b005317d9c70d5c5957b775",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc 123 lúc 15:15.",
+      "tag": "dose-relative-6b005317d9c70d5c5957b775",
+      "url": "/dose/6b005317d9c70d5c5957b775"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-26T08:25:00.543Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b07ee09996ecf8e85d2dfa2"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6b005317d9c70d5c5957b775",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống 123.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6b005317d9c70d5c5957b775",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống 123.",
+      "tag": "dose-overdue-6b005317d9c70d5c5957b775",
+      "url": "/dose/6b005317d9c70d5c5957b775"
+    },
+    "dose_id": {
+      "$oid": "6b005317d9c70d5c5957b775"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-26T08:30:00.559Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c40c26e28cd6480f124a6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6b02699a3e1594c75148e6a4",
+    "__v": 0,
+    "body": "cs — 22:12 — đ",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6b02699a3e1594c75148e6a4",
+      "title": "Đến giờ uống thuốc",
+      "body": "cs — 22:12 — đ",
+      "tag": "dose-6b02699a3e1594c75148e6a4",
+      "url": "/dose/6b02699a3e1594c75148e6a4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-29T15:12:01.147Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c43196e28cd6480f124a7"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "event_key": "dose-relative-6b02699a3e1594c75148e6a4",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc cs lúc 22:12.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b02699a3e1594c75148e6a4",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc cs lúc 22:12.",
+      "tag": "dose-relative-6b02699a3e1594c75148e6a4",
+      "url": "/dose/6b02699a3e1594c75148e6a4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-29T15:22:00.858Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c43196e28cd6480f124a8"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "event_key": "dose-relative-6b02699a3e1594c75148e6a4",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc cs lúc 22:12.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b02699a3e1594c75148e6a4",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc cs lúc 22:12.",
+      "tag": "dose-relative-6b02699a3e1594c75148e6a4",
+      "url": "/dose/6b02699a3e1594c75148e6a4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "error": null,
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-29T15:22:00.858Z"
+    },
+    "status": "sent",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c43196e28cd6480f124a9"
+    },
+    "user_id": {
+      "$oid": "6aef52c08b61e7a4bbf2c664"
+    },
+    "event_key": "dose-relative-6b02699a3e1594c75148e6a4",
+    "__v": 0,
+    "body": "DO TUNG DUONG chưa uống thuốc cs lúc 22:12.",
+    "data": {
+      "type": "relative_alert",
+      "doseId": "6b02699a3e1594c75148e6a4",
+      "title": "Người thân chưa uống thuốc",
+      "body": "DO TUNG DUONG chưa uống thuốc cs lúc 22:12.",
+      "tag": "dose-relative-6b02699a3e1594c75148e6a4",
+      "url": "/dose/6b02699a3e1594c75148e6a4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "error": "no_active_device",
+    "kind": "relative_alert",
+    "sent_at": {
+      "$date": "2026-11-29T16:11:00.041Z"
+    },
+    "status": "failed",
+    "title": "Người thân chưa uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c44816e28cd6480f124aa"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-overdue-6b02699a3e1594c75148e6a4",
+    "__v": 0,
+    "body": "Bạn chưa xác nhận đã uống cs.",
+    "data": {
+      "type": "dose_overdue",
+      "doseId": "6b02699a3e1594c75148e6a4",
+      "title": "Quá giờ uống thuốc",
+      "body": "Bạn chưa xác nhận đã uống cs.",
+      "tag": "dose-overdue-6b02699a3e1594c75148e6a4",
+      "url": "/dose/6b02699a3e1594c75148e6a4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6a4"
+    },
+    "error": "no_active_device",
+    "kind": "overdue",
+    "sent_at": {
+      "$date": "2026-11-29T15:28:00.509Z"
+    },
+    "status": "failed",
+    "title": "Quá giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c559dd1819d61031cf6f5"
+    },
+    "event_key": "dose-6b02699a3e1594c75148e6c4",
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "__v": 0,
+    "body": "12 — 23:41 — 212 (213)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6b02699a3e1594c75148e6c4",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 23:41 — 212",
+      "tag": "dose-6b02699a3e1594c75148e6c4",
+      "url": "/dose/6b02699a3e1594c75148e6c4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6c4"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-29T16:41:00.307Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  },
+  {
+    "_id": {
+      "$oid": "6b0c559dd1819d61031cf6f6"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "event_key": "dose-6b02699a3e1594c75148e6e4",
+    "__v": 0,
+    "body": "12 — 23:41 — 212 (213)",
+    "data": {
+      "type": "dose_reminder",
+      "doseId": "6b02699a3e1594c75148e6e4",
+      "title": "Đến giờ uống thuốc",
+      "body": "12 — 23:41 — 212",
+      "tag": "dose-6b02699a3e1594c75148e6e4",
+      "url": "/dose/6b02699a3e1594c75148e6e4"
+    },
+    "dose_id": {
+      "$oid": "6b02699a3e1594c75148e6e4"
+    },
+    "error": "no_active_device",
+    "kind": "scheduled_reminder",
+    "sent_at": {
+      "$date": "2026-11-29T16:41:01.142Z"
+    },
+    "status": "failed",
+    "title": "Đến giờ uống thuốc"
+  }
+]

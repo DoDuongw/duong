@@ -14,80 +14,81 @@ export interface UserPreferences {
 }
 
 export interface UserHealthInfo {
-  weightKg?: number | null;
-  heightCm?: number | null;
-  bloodPressure?: string | null;
-  heartRate?: number | null;
-  bloodSugar?: number | null;
-  notes?: string | null;
-  updatedAt?: string | null;
+  can_nang_kg?: number | null;
+  chieu_cao_cm?: number | null;
+  huyet_ap?: string | null;
+  nhip_tim?: number | null;
+  duong_huyet?: number | null;
+  ghi_chu?: string | null;
+  cap_nhat_luc?: string | null;
 }
 
 export interface UserProfile {
   id: string;
-  phone: string | null;
-  displayName: string | null;
-  address?: string | null;
-  dateOfBirth?: string | null;
-  timezone: string;
-  preferences: UserPreferences | null;
-  healthInfo?: UserHealthInfo | null;
-  role?: UserRole;
+  so_dien_thoai: string | null;
+  ho_ten: string | null;
+  dia_chi?: string | null;
+  ngay_sinh?: string | null;
+  mui_gio: string;
+  tuy_chon: UserPreferences | null;
+  thong_tin_suc_khoe?: UserHealthInfo | null;
+  vai_tro?: UserRole;
+  emailVerified?: boolean;
 }
 
 export interface MedicationSchedule {
   id: string;
-  medicationId: string;
-  timeOfDay: string;
-  recurrenceRule: string;
-  effectiveFrom: string;
-  effectiveTo: string | null;
-  status: ScheduleStatus;
-  currentVersion: number;
+  thuoc_id: string;
+  gio_uong: string;
+  quy_tac_lap: string;
+  hieu_luc_tu: string;
+  hieu_luc_den: string | null;
+  trang_thai: ScheduleStatus;
+  phien_ban_hien_tai: number;
 }
 
 export interface Medication {
   id: string;
-  name: string;
-  imageUrl?: string | null;
-  dosageText?: string | null;
-  instructions?: string | null;
-  startDate: string;
-  endDate?: string | null;
-  status: MedicationStatus;
+  ten_thuoc: string;
+  anh_url?: string | null;
+  lieu_luong?: string | null;
+  huong_dan?: string | null;
+  ngay_bat_dau: string;
+  ngay_ket_thuc?: string | null;
+  trang_thai: MedicationStatus;
   schedules?: MedicationSchedule[];
 }
 
 export interface MedicationInput {
-  name: string;
-  imageUrl?: string;
-  dosageText?: string;
-  instructions?: string;
-  startDate: string;
-  endDate?: string;
-  schedules?: { timeOfDay: string; recurrenceRule?: string }[];
+  ten_thuoc: string;
+  anh_url?: string;
+  lieu_luong?: string;
+  huong_dan?: string;
+  ngay_bat_dau: string;
+  ngay_ket_thuc?: string;
+  schedules?: { gio_uong: string; quy_tac_lap?: string }[];
 }
 
 export interface Dose {
   id: string;
-  scheduleId: string;
-  medicationId: string;
-  scheduledAt: string;
-  status: DoseStatus;
-  confirmedAt: string | null;
-  isLateConfirmation: boolean;
-  cannotTakeReason: string | null;
-  snoozedUntil: string | null;
-  snoozeCount: number;
+  lich_uong_thuoc_id: string;
+  thuoc_id: string;
+  thoi_gian_du_kien: string;
+  trang_thai: DoseStatus;
+  thoi_gian_xac_nhan: string | null;
+  xac_nhan_tre: boolean;
+  ly_do_khong_uong: string | null;
+  hoan_den: string | null;
+  so_lan_hoan: number;
 }
 
 export interface DoseWithMedication extends Dose {
-  medicationName: string | null;
-  imageUrl?: string | null;
-  dosageText?: string | null;
-  instructions?: string | null;
+  ten_thuoc: string | null;
+  anh_url?: string | null;
+  lieu_luong?: string | null;
+  huong_dan?: string | null;
   canAct?: boolean;
-  timezone?: string;
+  mui_gio?: string;
 }
 
 export interface TodayDoses {
@@ -117,8 +118,8 @@ export interface DoseRange {
 }
 
 export interface HistoryItem extends Dose {
-  medicationName: string | null;
-  remindedAt: string | null;
+  ten_thuoc: string | null;
+  thoi_gian_nhac: string | null;
 }
 
 export interface HistoryPage {
@@ -134,17 +135,17 @@ export type HealthAnswer = 'good' | 'tired' | 'dizzy' | 'unwell' | 'other';
 /** Một mục nhật ký sức khỏe (push hỏi thăm sau khi uống thuốc). */
 export interface HealthLogItem {
   id: string;
-  doseId: string | null;
-  medicationId: string | null;
-  medicationName: string | null;
-  kind: 'wellness_check' | 'note';
-  scheduledAt: string | null;
-  confirmedAt: string | null;
-  askedAt: string;
-  question: string;
-  answer: HealthAnswer | null;
-  answerNote: string | null;
-  answeredAt: string | null;
+  lan_uong_thuoc_id: string | null;
+  thuoc_id: string | null;
+  ten_thuoc: string | null;
+  loai: 'wellness_check' | 'note';
+  thoi_gian_du_kien: string | null;
+  thoi_gian_xac_nhan: string | null;
+  thoi_gian_hoi: string;
+  cau_hoi: string;
+  cau_tra_loi: HealthAnswer | null;
+  ghi_chu_tra_loi: string | null;
+  thoi_gian_tra_loi: string | null;
 }
 
 export interface HealthLogPage {
@@ -166,14 +167,14 @@ type NotificationKind =
 /** Một thông báo push người dùng đã nhận (tab "Thông báo"). */
 export interface NotificationHistoryItem {
   id: string;
-  doseId: string | null;
-  kind: NotificationKind | string;
-  title: string;
-  body: string;
-  data: Record<string, unknown> | null;
-  sentAt: string;
-  status: 'sent' | 'failed' | 'expired';
-  error: string | null;
+  lan_uong_thuoc_id: string | null;
+  loai: NotificationKind | string;
+  tieu_de: string;
+  noi_dung: string;
+  du_lieu: Record<string, unknown> | null;
+  gui_luc: string;
+  trang_thai: 'sent' | 'failed' | 'expired';
+  loi: string | null;
 }
 
 export interface NotificationHistoryPage {
@@ -184,36 +185,36 @@ export interface NotificationHistoryPage {
 }
 
 export interface FamilyPermissions {
-  view_schedule: boolean;
-  manage_medication: boolean;
-  relative_alerts: boolean;
+  xem_lich: boolean;
+  quan_ly_thuoc: boolean;
+  canh_bao_nguoi_than: boolean;
 }
 
 export interface FamilyConnectionItem {
   id: string;
   role: 'owner' | 'relative';
-  user: { id: string; displayName: string | null; phone: string | null; timezone: string | null };
-  permissions: FamilyPermissions;
-  connectedAt: string;
+  user: { id: string; ho_ten: string | null; so_dien_thoai: string | null; mui_gio: string | null };
+  quyen: FamilyPermissions;
+  thoi_gian_ket_noi: string;
 }
 
 export interface FamilyInviteCreated {
   code: string;
-  expiresAt: string;
+  het_han_luc: string;
 }
 
 export interface FamilyAlertItem {
   id: string;
-  doseId: string;
-  ownerId: string;
+  lan_uong_thuoc_id: string;
+  chu_so_huu_id: string;
   ownerName: string;
   ownerTimezone: string;
-  medicationName: string;
-  imageUrl?: string | null;
-  scheduledAt: string;
-  status: string;
-  cannotTakeReason: string | null;
-  sentAt: string;
+  ten_thuoc: string;
+  anh_url?: string | null;
+  thoi_gian_du_kien: string;
+  trang_thai: string;
+  ly_do_khong_uong: string | null;
+  gui_luc: string;
   deliveryStatus: 'sent' | 'failed' | 'expired';
   deliveryError: string | null;
 }
@@ -231,13 +232,13 @@ export interface AdminSummary {
 
 export interface AdminUserItem {
   id: string;
-  displayName: string | null;
-  phone: string | null;
+  ho_ten: string | null;
+  so_dien_thoai: string | null;
   email: string | null;
   emailVerified: boolean;
-  role: UserRole;
+  vai_tro: UserRole;
   disabled: boolean;
-  timezone: string;
+  mui_gio: string;
   createdAt: string;
   medicationsActive: number;
   doses7d: number;
@@ -254,21 +255,23 @@ export interface AdminUserPage {
 
 export interface AdminFailedNotification {
   id: string;
-  kind: string;
-  channel: string;
-  sentAt: string;
-  error: string;
+  loai: string;
+  kenh: string;
+  gui_luc: string;
+  /** Nhãn tiếng Việt để hiển thị. */
+  loi: string;
+  /** Mã gốc trong notificationlogs — giữ lại để tra cứu kỹ thuật. */
   errorCode: string | null;
-  doseId: string;
+  lan_uong_thuoc_id: string;
 }
 
 export interface AdminAuditItem {
   id: string;
-  action: string;
-  entity: string;
-  entityId: string;
+  hanh_dong: string;
+  doi_tuong: string;
+  doi_tuong_id: string;
   actorName: string | null;
   actorPhone: string | null;
   createdAt: string;
-  details: Record<string, unknown> | null;
+  chi_tiet: Record<string, unknown> | null;
 }

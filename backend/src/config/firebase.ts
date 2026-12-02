@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import admin from 'firebase-admin';
-import { env } from './env';
-import { serviceUnavailable } from '../utils/errors';
+import { env } from './moi_truong';
+import { serviceUnavailable } from '../utils/loi';
 
 let initialized = false;
 

@@ -56,8 +56,8 @@ self.addEventListener('push', (event) => {
   const isWellness = data.type === 'wellness_check';
   const healthLogId = data.healthLogId || data.health_log_id || null;
   const url = isWellness
-    ? `/health-journal${healthLogId ? `?logId=${encodeURIComponent(healthLogId)}` : ''}`
-    : data.url || (data.doseId ? `/dose/${data.doseId}` : '/');
+    ? `/nhat_ky_suc_khoe${healthLogId ? `?logId=${encodeURIComponent(healthLogId)}` : ''}`
+    : data.url || (data.doseId ? `/lan_uong/${data.doseId}` : '/');
   // Chỉ hiện actions cho thông báo gắn với một lần uống cụ thể của bệnh nhân.
   const options = {
     body,
@@ -90,10 +90,10 @@ self.addEventListener('notificationclick', (event) => {
       const params = new URLSearchParams();
       if (info.healthLogId) params.set('logId', info.healthLogId);
       params.set('answer', answer);
-      url = `/health-journal?${params.toString()}`;
+      url = `/nhat_ky_suc_khoe?${params.toString()}`;
     }
   } else if (event.action && info.doseId) {
-    url = `/dose/${info.doseId}?action=${encodeURIComponent(event.action)}`;
+    url = `/lan_uong/${info.doseId}?action=${encodeURIComponent(event.action)}`;
   }
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (list) => {

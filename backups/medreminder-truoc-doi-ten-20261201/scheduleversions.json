@@ -1,0 +1,1802 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad6665c7eea3c1786498d52"
+    },
+    "schedule_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6ad6665c7eea3c1786498d4e"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "08:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6ad6665c7eea3c1786498d50"
+      },
+      "createdAt": {
+        "$date": "2026-10-19T18:50:04.771Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T18:50:04.771Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:50:04.773Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666767eea3c1786498db5"
+    },
+    "schedule_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6ad666767eea3c1786498db1"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "08:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6ad666767eea3c1786498db3"
+      },
+      "createdAt": {
+        "$date": "2026-10-19T18:50:30.930Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T18:50:30.930Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:50:30.931Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666aa7eea3c1786498e67"
+    },
+    "schedule_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad666767eea3c1786498db3"
+      },
+      "medication_id": {
+        "$oid": "6ad666767eea3c1786498db1"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "01:55:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-10-19T18:50:30.930Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T18:51:22.782Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:51:22.784Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666b97eea3c1786498f26"
+    },
+    "schedule_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad6665c7eea3c1786498d50"
+      },
+      "medication_id": {
+        "$oid": "6ad6665c7eea3c1786498d4e"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "01:59:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-10-19T18:50:04.771Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T18:51:37.968Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:51:37.969Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d2a7eea3c1786499544"
+    },
+    "schedule_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "version": 3,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad666767eea3c1786498db3"
+      },
+      "medication_id": {
+        "$oid": "6ad666767eea3c1786498db1"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "02:21:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 3,
+      "createdAt": {
+        "$date": "2026-10-19T18:50:30.930Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T19:19:06.061Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:19:06.062Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66d2f7eea3c17864995fb"
+    },
+    "schedule_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "version": 3,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad6665c7eea3c1786498d50"
+      },
+      "medication_id": {
+        "$oid": "6ad6665c7eea3c1786498d4e"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "02:21:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 3,
+      "createdAt": {
+        "$date": "2026-10-19T18:50:04.771Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T19:19:11.277Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:19:11.279Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66e5f7eea3c178649990b"
+    },
+    "schedule_id": {
+      "$oid": "6ad666767eea3c1786498db3"
+    },
+    "version": 4,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad666767eea3c1786498db3"
+      },
+      "medication_id": {
+        "$oid": "6ad666767eea3c1786498db1"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "02:25:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 4,
+      "createdAt": {
+        "$date": "2026-10-19T18:50:30.930Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T19:24:15.794Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:24:15.796Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad66ec27eea3c1786499ab7"
+    },
+    "schedule_id": {
+      "$oid": "6ad6665c7eea3c1786498d50"
+    },
+    "version": 4,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad6665c7eea3c1786498d50"
+      },
+      "medication_id": {
+        "$oid": "6ad6665c7eea3c1786498d4e"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "02:26:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 4,
+      "createdAt": {
+        "$date": "2026-10-19T18:50:04.771Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T19:25:54.817Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:25:54.818Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad671b17eea3c178649a00f"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "02:46:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:38:25.560Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad675787eea3c178649a555"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "02:57:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T19:54:32.899Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:54:32.900Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad676da7eea3c178649ad09"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 3,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "03:02:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 3,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T20:00:26.423Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:00:26.424Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad677dc7eea3c178649b5fd"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 4,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "03:05:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 4,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T20:04:44.957Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:04:44.959Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad679e17eea3c178649c07d"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 5,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "03:13:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 5,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T20:13:21.178Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:13:21.180Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad68358a5c3dfa45b9be4df"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 6,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "05:13:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 6,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T20:53:44.852Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:53:44.854Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad683bda5c3dfa45b9be9fb"
+    },
+    "schedule_id": {
+      "$oid": "6ad683bda5c3dfa45b9be9f9"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6ad683bda5c3dfa45b9be9f7"
+      },
+      "user_id": {
+        "$oid": "6ad6759d7eea3c178649a5dd"
+      },
+      "time_of_day": "04:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6ad683bda5c3dfa45b9be9f9"
+      },
+      "createdAt": {
+        "$date": "2026-10-19T20:55:25.460Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-19T20:55:25.460Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T20:55:25.462Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6faa1ab92ea9ee1e89eac"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 7,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "00:23:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 7,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-20T05:22:41.185Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:22:41.188Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fb4dab92ea9ee1e8a4ba"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 8,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "00:26:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 8,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-20T05:25:33.235Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:25:33.237Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbc1ab92ea9ee1e8a955"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 9,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "12:26:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 9,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-20T05:27:29.938Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:27:29.939Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad6fbcaab92ea9ee1e8aa02"
+    },
+    "schedule_id": {
+      "$oid": "6ad671b17eea3c178649a00d"
+    },
+    "version": 10,
+    "snapshot": {
+      "_id": {
+        "$oid": "6ad671b17eea3c178649a00d"
+      },
+      "medication_id": {
+        "$oid": "6ad671b17eea3c178649a00b"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "12:28:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-20",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 10,
+      "createdAt": {
+        "$date": "2026-10-19T19:38:25.558Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-20T05:27:38.286Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-20T05:27:38.287Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ae0b19c87199242d3a85298"
+    },
+    "schedule_id": {
+      "$oid": "6ae0b19c87199242d3a85296"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6ae0b19c87199242d3a85294"
+      },
+      "user_id": {
+        "$oid": "6ae0b17b87199242d3a85183"
+      },
+      "time_of_day": "21:15:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-10-27",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6ae0b19c87199242d3a85296"
+      },
+      "createdAt": {
+        "$date": "2026-10-27T14:13:48.682Z"
+      },
+      "updatedAt": {
+        "$date": "2026-10-27T14:13:48.682Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ae0b17b87199242d3a85183"
+    },
+    "createdAt": {
+      "$date": "2026-10-27T14:13:48.689Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3e74ca9636d1ac055853"
+    },
+    "schedule_id": {
+      "$oid": "6aef3e74ca9636d1ac055851"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6aef3e74ca9636d1ac05584f"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "22:10:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-07",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6aef3e74ca9636d1ac055851"
+      },
+      "createdAt": {
+        "$date": "2026-11-07T15:06:28.078Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T15:06:28.078Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T15:06:28.088Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54608b61e7a4bbf2ced2"
+    },
+    "schedule_id": {
+      "$oid": "6aef54608b61e7a4bbf2ced0"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6aef54608b61e7a4bbf2cece"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "23:41:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-07",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6aef54608b61e7a4bbf2ced0"
+      },
+      "createdAt": {
+        "$date": "2026-11-07T16:40:00.974Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T16:40:00.974Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:40:00.975Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54628b61e7a4bbf2cedb"
+    },
+    "schedule_id": {
+      "$oid": "6aef54628b61e7a4bbf2ced9"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6aef54628b61e7a4bbf2ced7"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "23:41:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-07",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6aef54628b61e7a4bbf2ced9"
+      },
+      "createdAt": {
+        "$date": "2026-11-07T16:40:02.348Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T16:40:02.348Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:40:02.348Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee4"
+    },
+    "schedule_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee2"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6aef54628b61e7a4bbf2cee0"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "23:41:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-07",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6aef54628b61e7a4bbf2cee2"
+      },
+      "createdAt": {
+        "$date": "2026-11-07T16:40:02.499Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T16:40:02.499Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:40:02.500Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59bfea3715f2e330317d"
+    },
+    "schedule_id": {
+      "$oid": "6aef59bfea3715f2e330317b"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6aef59bfea3715f2e3303179"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "08:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-08",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6aef59bfea3715f2e330317b"
+      },
+      "createdAt": {
+        "$date": "2026-11-07T17:02:55.237Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T17:02:55.237Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:02:55.238Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5de8a67e7e08697cc7b0"
+    },
+    "schedule_id": {
+      "$oid": "6aef5de8a67e7e08697cc7ae"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6aef5de8a67e7e08697cc7ac"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "00:22:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-08",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6aef5de8a67e7e08697cc7ae"
+      },
+      "createdAt": {
+        "$date": "2026-11-07T17:20:40.655Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T17:20:40.655Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:20:40.657Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef60ba4065434e1a547eb8"
+    },
+    "schedule_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee2"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6aef54628b61e7a4bbf2cee2"
+      },
+      "medication_id": {
+        "$oid": "6aef54628b61e7a4bbf2cee0"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "23:42:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-07",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-11-07T16:40:02.499Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T17:32:42.620Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:32:42.622Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef7d9ed52c4d2b58b9c339"
+    },
+    "schedule_id": {
+      "$oid": "6aef3e74ca9636d1ac055851"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6aef3e74ca9636d1ac055851"
+      },
+      "medication_id": {
+        "$oid": "6aef3e74ca9636d1ac05584f"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "22:12:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-07",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-11-07T15:06:28.078Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-07T19:35:58.154Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T19:35:58.156Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af040781d168b2c4fe79d17"
+    },
+    "schedule_id": {
+      "$oid": "6af040781d168b2c4fe79d15"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af040781d168b2c4fe79d13"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "16:29:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-08",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af040781d168b2c4fe79d15"
+      },
+      "createdAt": {
+        "$date": "2026-11-08T09:27:20.518Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-08T09:27:20.518Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-08T09:27:20.519Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af423cbddc82097a9282d16"
+    },
+    "schedule_id": {
+      "$oid": "6af423cbddc82097a9282d14"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af423cbddc82097a9282d12"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "15:15:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-11",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af423cbddc82097a9282d14"
+      },
+      "createdAt": {
+        "$date": "2026-11-11T08:14:03.297Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-11T08:14:03.297Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T08:14:03.306Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af447f6932405e698e14d06"
+    },
+    "schedule_id": {
+      "$oid": "6af040781d168b2c4fe79d15"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6af040781d168b2c4fe79d15"
+      },
+      "medication_id": {
+        "$oid": "6af040781d168b2c4fe79d13"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "17:50:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-08",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-11-08T09:27:20.518Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-11T10:48:22.241Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T10:48:22.243Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45222932405e698e171d9"
+    },
+    "schedule_id": {
+      "$oid": "6af45222932405e698e171d7"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af45222932405e698e171d5"
+      },
+      "user_id": {
+        "$oid": "6aef5089a7d18a5d6c64222f"
+      },
+      "time_of_day": "18:35:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-11",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af45222932405e698e171d7"
+      },
+      "createdAt": {
+        "$date": "2026-11-11T11:31:46.257Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-11T11:31:46.257Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T11:31:46.259Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a08ee113fb367fc7e9ff"
+    },
+    "schedule_id": {
+      "$oid": "6af4a08ee113fb367fc7e9fd"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af4a08ee113fb367fc7e9fb"
+      },
+      "user_id": {
+        "$oid": "6aef5089a7d18a5d6c64222f"
+      },
+      "time_of_day": "00:07:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-12",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af4a08ee113fb367fc7e9fd"
+      },
+      "createdAt": {
+        "$date": "2026-11-11T17:06:22.042Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-11T17:06:22.042Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T17:06:22.045Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1abe113fb367fc7edc9"
+    },
+    "schedule_id": {
+      "$oid": "6af4a1abe113fb367fc7edc7"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af4a1abe113fb367fc7edc5"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "00:15:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-12",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af4a1abe113fb367fc7edc7"
+      },
+      "createdAt": {
+        "$date": "2026-11-11T17:11:07.556Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-11T17:11:07.556Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-11T17:11:07.558Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af5426904fa80be58b366e9"
+    },
+    "schedule_id": {
+      "$oid": "6af5426904fa80be58b366e7"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af5426904fa80be58b366e5"
+      },
+      "user_id": {
+        "$oid": "6af5425304fa80be58b366c1"
+      },
+      "time_of_day": "00:01:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-12",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af5426904fa80be58b366e7"
+      },
+      "createdAt": {
+        "$date": "2026-11-12T04:36:57.940Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-12T04:36:57.940Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6af5425304fa80be58b366c1"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T04:36:57.942Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af573eaf972f8920f54375f"
+    },
+    "schedule_id": {
+      "$oid": "6af573eaf972f8920f54375d"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af573eaf972f8920f54375b"
+      },
+      "user_id": {
+        "$oid": "6aef5089a7d18a5d6c64222f"
+      },
+      "time_of_day": "15:10:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-12",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af573eaf972f8920f54375d"
+      },
+      "createdAt": {
+        "$date": "2026-11-12T08:08:10.179Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-12T08:08:10.179Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "createdAt": {
+      "$date": "2026-11-12T08:08:10.186Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a72a6d85c36c379bb1f1"
+    },
+    "schedule_id": {
+      "$oid": "6af6a72a6d85c36c379bb1ef"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6af6a72a6d85c36c379bb1ed"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "08:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-13",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6af6a72a6d85c36c379bb1ef"
+      },
+      "createdAt": {
+        "$date": "2026-11-13T05:59:06.619Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-13T05:59:06.619Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T05:59:06.623Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a7506d85c36c379bb382"
+    },
+    "schedule_id": {
+      "$oid": "6af6a72a6d85c36c379bb1ef"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6af6a72a6d85c36c379bb1ef"
+      },
+      "medication_id": {
+        "$oid": "6af6a72a6d85c36c379bb1ed"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "13:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-13",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-11-13T05:59:06.619Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-13T05:59:44.352Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T05:59:44.353Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afad227139386d84a3ffe1a"
+    },
+    "schedule_id": {
+      "$oid": "6afad227139386d84a3ffe18"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6afad227139386d84a3ffe16"
+      },
+      "user_id": {
+        "$oid": "6aef5089a7d18a5d6c64222f"
+      },
+      "time_of_day": "08:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-16",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6afad227139386d84a3ffe18"
+      },
+      "createdAt": {
+        "$date": "2026-11-16T09:51:35.690Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-16T09:51:35.690Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T09:51:35.694Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd3239ebd19adc05aa89"
+    },
+    "schedule_id": {
+      "$oid": "6afadd3239ebd19adc05aa87"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6afadd3239ebd19adc05aa85"
+      },
+      "user_id": {
+        "$oid": "6afadc9a39ebd19adc05a957"
+      },
+      "time_of_day": "17:40:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-16",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6afadd3239ebd19adc05aa87"
+      },
+      "createdAt": {
+        "$date": "2026-11-16T10:38:42.732Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-16T10:38:42.732Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:38:42.734Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afae063a2ca4d7c61155550"
+    },
+    "schedule_id": {
+      "$oid": "6afae063a2ca4d7c6115554e"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6afadd3239ebd19adc05aa85"
+      },
+      "user_id": {
+        "$oid": "6afadc9a39ebd19adc05a957"
+      },
+      "time_of_day": "17:55:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-16",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6afae063a2ca4d7c6115554e"
+      },
+      "createdAt": {
+        "$date": "2026-11-16T10:52:19.005Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-16T10:52:19.005Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:52:19.006Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc05fe990c5546362b284d"
+    },
+    "schedule_id": {
+      "$oid": "6afc05fe990c5546362b284b"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6afc05fe990c5546362b2849"
+      },
+      "user_id": {
+        "$oid": "6afc058d990c5546362b2795"
+      },
+      "time_of_day": "14:50:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-17",
+      "effective_to": "2026-11-17",
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6afc05fe990c5546362b284b"
+      },
+      "createdAt": {
+        "$date": "2026-11-17T07:45:02.791Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-17T07:45:02.791Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T07:45:02.792Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc14bf990c5546362b3ac0"
+    },
+    "schedule_id": {
+      "$oid": "6afc14bf990c5546362b3abe"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6afc14bf990c5546362b3abc"
+      },
+      "user_id": {
+        "$oid": "6afc1419990c5546362b36c9"
+      },
+      "time_of_day": "19:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-17",
+      "effective_to": "2026-11-18",
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6afc14bf990c5546362b3abe"
+      },
+      "createdAt": {
+        "$date": "2026-11-17T08:47:59.687Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-17T08:47:59.687Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:47:59.688Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc14ff990c5546362b3b9e"
+    },
+    "schedule_id": {
+      "$oid": "6afc14bf990c5546362b3abe"
+    },
+    "version": 2,
+    "snapshot": {
+      "_id": {
+        "$oid": "6afc14bf990c5546362b3abe"
+      },
+      "medication_id": {
+        "$oid": "6afc14bf990c5546362b3abc"
+      },
+      "user_id": {
+        "$oid": "6afc1419990c5546362b36c9"
+      },
+      "time_of_day": "15:50:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-17",
+      "effective_to": "2026-11-18",
+      "status": "active",
+      "current_version": 2,
+      "createdAt": {
+        "$date": "2026-11-17T08:47:59.687Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-17T08:49:03.374Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:49:03.375Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c524d88cb845aa6198892"
+    },
+    "schedule_id": {
+      "$oid": "6b0c524d88cb845aa6198890"
+    },
+    "version": 1,
+    "snapshot": {
+      "medication_id": {
+        "$oid": "6b0c524d88cb845aa619888e"
+      },
+      "user_id": {
+        "$oid": "6ad66224d3edfda6f1646ca4"
+      },
+      "time_of_day": "08:00:00",
+      "recurrence_rule": "daily",
+      "effective_from": "2026-11-29",
+      "effective_to": null,
+      "status": "active",
+      "current_version": 1,
+      "_id": {
+        "$oid": "6b0c524d88cb845aa6198890"
+      },
+      "createdAt": {
+        "$date": "2026-11-29T16:26:53.289Z"
+      },
+      "updatedAt": {
+        "$date": "2026-11-29T16:26:53.289Z"
+      },
+      "__v": 0
+    },
+    "changed_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-29T16:26:53.292Z"
+    },
+    "__v": 0
+  }
+]

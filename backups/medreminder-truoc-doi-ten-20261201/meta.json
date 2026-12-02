@@ -1,0 +1,74 @@
+{
+  "createdAt": {
+    "$date": "2026-12-01T16:50:39.324Z"
+  },
+  "uri": "mongodb://127.0.0.1:27017/medreminder",
+  "dbName": "medreminder",
+  "collections": [
+    {
+      "collection": "medications",
+      "documents": 22,
+      "file": "medications.json"
+    },
+    {
+      "collection": "auditlogs",
+      "documents": 240,
+      "file": "auditlogs.json"
+    },
+    {
+      "collection": "users",
+      "documents": 9,
+      "file": "users.json"
+    },
+    {
+      "collection": "doseoccurrences",
+      "documents": 387,
+      "file": "doseoccurrences.json"
+    },
+    {
+      "collection": "medicationschedules",
+      "documents": 23,
+      "file": "medicationschedules.json"
+    },
+    {
+      "collection": "familyconnections",
+      "documents": 6,
+      "file": "familyconnections.json"
+    },
+    {
+      "collection": "notificationhistories",
+      "documents": 188,
+      "file": "notificationhistories.json"
+    },
+    {
+      "collection": "notificationlogs",
+      "documents": 266,
+      "file": "notificationlogs.json"
+    },
+    {
+      "collection": "email_verification_codes",
+      "documents": 0,
+      "file": "email_verification_codes.json"
+    },
+    {
+      "collection": "familyinvites",
+      "documents": 12,
+      "file": "familyinvites.json"
+    },
+    {
+      "collection": "healthlogs",
+      "documents": 12,
+      "file": "healthlogs.json"
+    },
+    {
+      "collection": "scheduleversions",
+      "documents": 45,
+      "file": "scheduleversions.json"
+    },
+    {
+      "collection": "devices",
+      "documents": 10,
+      "file": "devices.json"
+    }
+  ]
+}

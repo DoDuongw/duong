@@ -4,15 +4,15 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { Button, Section, Notice, Text } from "../../components";
 import { colors, spacing, typography, radius } from "../../theme";
-import { useAuth } from "../../hooks/useAuth";
-import { confirmDose, getTodayDoses, newClientRequestId } from "../../services/endpoints";
-import { enablePushNotifications, getCurrentPushToken } from "../../services/notifications";
+import { useAuth } from "../../hooks/useXacThuc";
+import { confirmDose, getTodayDoses, newClientRequestId } from "../../services/diem_cuoi";
+import { enablePushNotifications, getCurrentPushToken } from "../../services/thong_bao";
 import type { DoseWithMedication, TodayDoses } from "../../types";
-import { BUOI_ICON, BUOI_LABEL, BUOIS, buoiOfIso, formatTime } from "../../utils/dateTime";
-import { nextActionable } from "../../utils/doseStatus";
+import { BUOI_ICON, BUOI_LABEL, BUOIS, buoiOfIso, formatTime } from "../../utils/ngay_gio";
+import { nextActionable } from "../../utils/trang_thai_lieu";
 
 export default function HomeScreen() {
-  const { user, profile, timezone } = useAuth();
+  const { profile, timezone } = useAuth();
   const [data, setData] = useState<TodayDoses | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [acting, setActing] = useState(false);
@@ -95,10 +95,10 @@ export default function HomeScreen() {
 
   const groups: Record<string, DoseWithMedication[]> = { sang: [], trua: [], chieu: [], toi: [] };
   for (const d of doses) {
-    groups[buoiOfIso(d.scheduledAt, timezone)].push(d);
+    groups[buoiOfIso(d.thoi_gian_du_kien, timezone)].push(d);
   }
 
-  const displayName = (profile as any)?.displayName || (user as any)?.displayName;
+  const displayName = profile?.ho_ten || "";
 
   return (
     <SafeAreaView style={styles.safe} edges={['left', 'right']}>
@@ -150,12 +150,12 @@ export default function HomeScreen() {
               <Text style={styles.nowLabelText}>🔔 Cần uống bây giờ</Text>
             </View>
             <View style={styles.nowHead}>
-              <Text style={styles.nowTime}>{formatTime(next.scheduledAt, timezone)}</Text>
-              {next.imageUrl ? <Image source={{ uri: next.imageUrl }} style={styles.nowThumb} /> : null}
+              <Text style={styles.nowTime}>{formatTime(next.thoi_gian_du_kien, timezone)}</Text>
+              {next.anh_url ? <Image source={{ uri: next.anh_url }} style={styles.nowThumb} /> : null}
               <View style={styles.nowInfo}>
-                <Text style={styles.nowName}>{next.medicationName || 'Thuốc'}</Text>
-                <Text style={styles.nowMeta}>{next.dosageText || '1 viên'}</Text>
-                {next.instructions ? <Text style={styles.nowMeta}>{next.instructions}</Text> : null}
+                <Text style={styles.nowName}>{next.ten_thuoc || 'Thuốc'}</Text>
+                <Text style={styles.nowMeta}>{next.lieu_luong || '1 viên'}</Text>
+                {next.huong_dan ? <Text style={styles.nowMeta}>{next.huong_dan}</Text> : null}
               </View>
             </View>
             <Button loading={acting} disabled={acting} onPress={() => handleConfirm()}>
@@ -164,7 +164,7 @@ export default function HomeScreen() {
             <Button
               variant="ghost"
               style={{ marginTop: 8 }}
-              onPress={() => router.push(`/dose/${next.id}` as any)}
+              onPress={() => router.push(`/lan_uong/${next.id}` as any)}
             >
               Nhắc lại sau / Không thể uống
             </Button>
@@ -205,11 +205,11 @@ export default function HomeScreen() {
                 <Text style={styles.dayPartEmpty}>Không có lần uống nào</Text>
               ) : (
                 groups[buoi].map((d) => (
-                  <TouchableOpacity key={d.id} style={styles.doseItem} onPress={() => router.push(`/dose/${d.id}` as any)} activeOpacity={0.75}>
-                    <Text style={styles.doseTime}>{formatTime(d.scheduledAt, timezone)}</Text>
-                    {d.imageUrl ? <Image source={{ uri: d.imageUrl }} style={styles.doseThumb} /> : null}
+                  <TouchableOpacity key={d.id} style={styles.doseItem} onPress={() => router.push(`/lan_uong/${d.id}` as any)} activeOpacity={0.75}>
+                    <Text style={styles.doseTime}>{formatTime(d.thoi_gian_du_kien, timezone)}</Text>
+                    {d.anh_url ? <Image source={{ uri: d.anh_url }} style={styles.doseThumb} /> : null}
                     <Text style={styles.doseName}>
-                      {d.medicationName || 'Thuốc'} • {d.status === 'confirmed' ? 'Đã uống' : d.status === 'pending' || d.status === 'snoozed' || d.status === 'overdue' ? 'Chưa uống' : d.status === 'missed' ? 'Bỏ lỡ' : d.status === 'cannot_take' ? 'Không thể uống' : d.status}
+                      {d.ten_thuoc || 'Thuốc'} • {d.trang_thai === 'confirmed' ? 'Đã uống' : d.trang_thai === 'pending' || d.trang_thai === 'snoozed' || d.trang_thai === 'overdue' ? 'Chưa uống' : d.trang_thai === 'missed' ? 'Bỏ lỡ' : d.trang_thai === 'cannot_take' ? 'Không thể uống' : d.trang_thai}
                     </Text>
                   </TouchableOpacity>
                 ))
@@ -219,8 +219,8 @@ export default function HomeScreen() {
         </Section>
 
         <View style={styles.shortcuts}>
-          <Button variant="secondary" style={styles.shortcutBtn} onPress={() => router.push('/(tabs)/schedule')}>📅 Xem lịch</Button>
-          <Button variant="secondary" style={styles.shortcutBtn} onPress={() => router.push('/family' as any)}>👨‍👩‍👧 Người thân</Button>
+          <Button variant="secondary" style={styles.shortcutBtn} onPress={() => router.push('/(tabs)/lich_uong')}>📅 Xem lịch</Button>
+          <Button variant="secondary" style={styles.shortcutBtn} onPress={() => router.push('/nguoi_than' as any)}>👨‍👩‍👧 Người thân</Button>
         </View>
       </ScrollView>
     </SafeAreaView>

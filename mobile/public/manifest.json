@@ -1,6 +1,6 @@
 {
-  "short_name": "MedReminder",
-  "name": "MedReminder - Nhắc uống thuốc",
+  "short_name": "Nhắc Thuốc",
+  "name": "Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe",
   "description": "Nhắc lịch uống thuốc và theo dõi sức khỏe cho người thân.",
   "lang": "vi",
   "start_url": "/",

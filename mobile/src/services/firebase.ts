@@ -15,7 +15,7 @@ import {
   type User,
 } from "firebase/auth";
 import { firebaseConfig, isFirebaseConfigured } from "../config";
-import { normalizePhone, phoneToInternalEmail } from "../utils/phone";
+import { normalizePhone, phoneToInternalEmail } from "../utils/dien_thoai";
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;

@@ -10,9 +10,9 @@ import {
 } from 'firebase/messaging';
 import { getFirebaseApp } from './firebase';
 import { isFirebaseConfigured, vapidKey } from '../config';
-import { registerDevice, unregisterDevice } from './endpoints';
+import { registerDevice, unregisterDevice } from './diem_cuoi';
 import type { WebPushOptions, WebPushRegistrationResult } from './webPush.types';
-import { WELLNESS_QUICK_ANSWERS } from '../utils/wellness';
+import { WELLNESS_QUICK_ANSWERS } from '../utils/suc_khoe';
 
 /**
  * Web Push (FCM for Web) cho bản Expo web của mobile/.
@@ -103,8 +103,8 @@ async function showForegroundNotification(payload: MessagePayload): Promise<void
   const isWellness = data.type === 'wellness_check';
   const healthLogId = data.healthLogId || data.health_log_id || null;
   const url = isWellness
-    ? `/health-journal${healthLogId ? `?logId=${encodeURIComponent(healthLogId)}` : ''}`
-    : data.url || (data.doseId ? `/dose/${data.doseId}` : '/');
+    ? `/nhat_ky_suc_khoe${healthLogId ? `?logId=${encodeURIComponent(healthLogId)}` : ''}`
+    : data.url || (data.doseId ? `/lan_uong/${data.doseId}` : '/');
   const options: any = {
     body,
     icon: ICON_PATH,
@@ -246,9 +246,9 @@ export async function registerWebPush(
       };
     }
     await registerDevice({
-      fcmToken: token,
-      platform: 'web',
-      userAgent: navigator.userAgent.slice(0, 255),
+      fcm_token: token,
+      nen_tang: 'web',
+      trinh_duyet: navigator.userAgent.slice(0, 255),
     });
     try {
       localStorage.setItem(TOKEN_KEY, token);

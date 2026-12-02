@@ -1,0 +1,596 @@
+[
+  {
+    "_id": {
+      "$oid": "6ad6665c7eea3c1786498d4e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "test1",
+    "image_url": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmo4rfwot3pr8a_tn",
+    "dosage_text": "1 viên 1 lần",
+    "instructions": "ăn sau trước khi uoogns",
+    "start_date": "2026-10-20",
+    "end_date": null,
+    "status": "discontinued",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:50:04.769Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-20T05:25:42.964Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad666767eea3c1786498db1"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "ádsa",
+    "image_url": null,
+    "dosage_text": "2",
+    "instructions": "ádasda",
+    "start_date": "2026-10-20",
+    "end_date": null,
+    "status": "discontinued",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T18:50:30.928Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-20T05:25:39.753Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad671b17eea3c178649a00b"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "ádasádasdsa",
+    "image_url": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmo4rfwot3pr8a_tn",
+    "dosage_text": "1",
+    "instructions": "uống thuốc sau khi ăn",
+    "start_date": "2026-10-20",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-10-19T19:38:25.556Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-20T05:27:38.274Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6ad683bda5c3dfa45b9be9f7"
+    },
+    "user_id": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "name": "áda",
+    "image_url": "ad",
+    "dosage_text": "sada",
+    "instructions": null,
+    "start_date": "2026-10-20",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad6759d7eea3c178649a5dd"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-10-19T20:55:25.458Z"
+    },
+    "updatedAt": {
+      "$date": "2026-10-19T20:55:25.458Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef3e74ca9636d1ac05584f"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "cs",
+    "image_url": null,
+    "dosage_text": "đ",
+    "instructions": "",
+    "start_date": "2026-11-07",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T15:06:28.076Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T19:35:58.134Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54608b61e7a4bbf2cece"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "12",
+    "image_url": null,
+    "dosage_text": "212",
+    "instructions": "213",
+    "start_date": "2026-11-07",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:40:00.972Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T16:40:00.972Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54628b61e7a4bbf2ced7"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "12",
+    "image_url": null,
+    "dosage_text": "212",
+    "instructions": "213",
+    "start_date": "2026-11-07",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-07T16:40:02.346Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T16:40:02.346Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef54628b61e7a4bbf2cee0"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "12",
+    "image_url": null,
+    "dosage_text": "212",
+    "instructions": "213",
+    "start_date": "2026-11-07",
+    "end_date": null,
+    "status": "discontinued",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T16:40:02.497Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T19:35:48.811Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef59bfea3715f2e3303179"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "123",
+    "image_url": null,
+    "dosage_text": "12312",
+    "instructions": "3123",
+    "start_date": "2026-11-08",
+    "end_date": null,
+    "status": "discontinued",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:02:55.235Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T17:32:34.379Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6aef5de8a67e7e08697cc7ac"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "111111",
+    "image_url": null,
+    "dosage_text": "111",
+    "instructions": "12",
+    "start_date": "2026-11-08",
+    "end_date": null,
+    "status": "discontinued",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-07T17:20:40.654Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-07T17:32:32.426Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af040781d168b2c4fe79d13"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "d",
+    "image_url": null,
+    "dosage_text": "d",
+    "instructions": "d",
+    "start_date": "2026-11-08",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-08T09:27:20.516Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T10:48:22.217Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af423cbddc82097a9282d12"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "123",
+    "image_url": null,
+    "dosage_text": "123",
+    "instructions": "123",
+    "start_date": "2026-11-11",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-11T08:14:03.295Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T08:14:03.295Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af45222932405e698e171d5"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "name": "thuốc dau bung",
+    "image_url": null,
+    "dosage_text": "2 vien",
+    "instructions": "uống trước khi ăn",
+    "start_date": "2026-11-11",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-11T11:31:46.256Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T11:31:46.256Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a08ee113fb367fc7e9fb"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "name": "12",
+    "image_url": null,
+    "dosage_text": "13",
+    "instructions": "á",
+    "start_date": "2026-11-12",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-11T17:06:22.040Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T17:06:22.040Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af4a1abe113fb367fc7edc5"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "12222222",
+    "image_url": null,
+    "dosage_text": "12",
+    "instructions": "1111111",
+    "start_date": "2026-11-12",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-11T17:11:07.555Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T17:11:07.555Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af573eaf972f8920f54375b"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "name": "buis",
+    "image_url": null,
+    "dosage_text": "12",
+    "instructions": "122",
+    "start_date": "2026-11-12",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-12T08:08:10.177Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T08:08:10.177Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6af6a72a6d85c36c379bb1ed"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "uong dau mat",
+    "image_url": "http://192.168.100.23:3000/uploads/medication-images/1794549449528-e9f2af9b634fdc66.png",
+    "dosage_text": "1",
+    "instructions": "12",
+    "start_date": "2026-11-13",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "createdAt": {
+      "$date": "2026-11-13T05:59:06.617Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T05:59:44.328Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afad227139386d84a3ffe16"
+    },
+    "user_id": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "name": "cà pheee",
+    "image_url": "http://192.168.100.23:3000/uploads/medication-images/1794822671700-6d6d4fbaab00d2bd.jpg",
+    "dosage_text": "1 lần mỗi ngày",
+    "instructions": null,
+    "start_date": "2026-11-16",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6aef5089a7d18a5d6c64222f"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-16T09:51:35.662Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T09:51:35.662Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afadd3239ebd19adc05aa85"
+    },
+    "user_id": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "name": "thuốc tiểu đường",
+    "image_url": "https://airports-pregnant-ideal-copper.trycloudflare.com/uploads/medication-images/1794825498971-9130d7c3b52ba279.jpg",
+    "dosage_text": "3 viên",
+    "instructions": "Sử dụng sau khi ăn",
+    "start_date": "2026-11-16",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "updated_by": {
+      "$oid": "6afadc9a39ebd19adc05a957"
+    },
+    "createdAt": {
+      "$date": "2026-11-16T10:38:42.730Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:52:18.831Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc05fe990c5546362b2849"
+    },
+    "user_id": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "name": "đau đầu",
+    "image_url": null,
+    "dosage_text": "1",
+    "instructions": "sau ăn",
+    "start_date": "2026-11-17",
+    "end_date": "2026-11-17",
+    "status": "active",
+    "created_by": {
+      "$oid": "6afc058d990c5546362b2795"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-17T07:45:02.789Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T07:45:02.789Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6afc14bf990c5546362b3abc"
+    },
+    "user_id": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "name": "Vicodi",
+    "image_url": null,
+    "dosage_text": "5 viên lần",
+    "instructions": "Uống ăn sau",
+    "start_date": "2026-11-17",
+    "end_date": "2026-11-18",
+    "status": "active",
+    "created_by": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "updated_by": {
+      "$oid": "6afc1419990c5546362b36c9"
+    },
+    "createdAt": {
+      "$date": "2026-11-17T08:47:59.685Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T08:49:03.196Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6b0c524d88cb845aa619888e"
+    },
+    "user_id": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "name": "Dau bung",
+    "image_url": null,
+    "dosage_text": "1",
+    "instructions": "An truoc khi uong",
+    "start_date": "2026-11-29",
+    "end_date": null,
+    "status": "active",
+    "created_by": {
+      "$oid": "6ad66224d3edfda6f1646ca4"
+    },
+    "updated_by": null,
+    "createdAt": {
+      "$date": "2026-11-29T16:26:53.286Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T16:26:53.286Z"
+    },
+    "__v": 0
+  }
+]

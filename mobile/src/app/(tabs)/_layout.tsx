@@ -2,7 +2,7 @@ import { View, StyleSheet } from "react-native";
 import { useState } from "react";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks/useXacThuc";
 import { DueBanner, Notice, Button, Text } from "../../components";
 import { isInternalMedEmail } from "../../services/firebase";
 import { colors, spacing } from "../../theme";
@@ -64,7 +64,7 @@ function EmailVerificationBanner() {
 
 export default function TabsLayout() {
   const { user, profile } = useAuth();
-  const role = (profile as any)?.role;
+  const role = profile?.vai_tro;
   const canAccessOps = role === "admin" || role === "manager";
   return (
     <View style={{ flex: 1 }}>
@@ -104,28 +104,28 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="schedule"
+        name="lich_uong"
         options={{
           title: "Lịch",
           tabBarIcon: ({ color, size }) => <Ionicons name="calendar" size={size} color={color as any} />,
         }}
       />
       <Tabs.Screen
-        name="medications"
+        name="thuoc"
         options={{
           title: "Thuốc",
           tabBarIcon: ({ color, size }) => <Ionicons name="medkit" size={size} color={color as any} />,
         }}
       />
       <Tabs.Screen
-        name="notifications"
+        name="thong_bao"
         options={{
           title: "Thông báo",
           tabBarIcon: ({ color, size }) => <Ionicons name="notifications" size={size} color={color as any} />,
         }}
       />
       <Tabs.Screen
-        name="operations"
+        name="van_hanh"
         options={{
           title: role === "admin" ? "Quản trị" : "Vận hành",
           tabBarIcon: ({ color, size }) => <Ionicons name="shield-checkmark" size={size} color={color as any} />,
@@ -133,7 +133,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="profile"
+        name="ho_so"
         options={{
           title: "Hồ sơ",
           tabBarIcon: ({ color, size }) => <Ionicons name="person-circle" size={size} color={color as any} />,
