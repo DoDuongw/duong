@@ -27,6 +27,13 @@ export default function SettingsScreen() {
   const [saving, setSaving] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
   const [testPushBusy, setTestPushBusy] = useState(false);
+  const [testPushResult, setTestPushResult] = useState<{
+    sent: number;
+    failed: number;
+    total: number;
+    message: string;
+    errors?: { token: string; error: string }[];
+  } | null>(null);
   const [pushToken, setPushToken] = useState<string | null>(() => getCurrentPushToken());
   const [pushPlatform, setPushPlatform] = useState<'android' | 'ios' | 'web' | null>(() =>
     getCurrentPushToken() ? 'web' : null,
@@ -152,6 +159,7 @@ export default function SettingsScreen() {
     try {
       setTestPushBusy(true);
       const result = await sendTestPush();
+      setTestPushResult(result);
       const errorDetail = result.errors?.length
         ? `\n\nLỗi thiết bị:\n${result.errors
             .map((item) => `${item.token}…: ${item.error}`)
@@ -401,6 +409,20 @@ export default function SettingsScreen() {
           >
             Gửi thử thông báo
           </Button>
+          {testPushResult ? (
+            <View style={styles.tokenBox}>
+              <Text style={styles.label}>Kết quả gửi thử gần nhất</Text>
+              <Text style={styles.tokenText} selectable>
+                {`Đã gửi: ${testPushResult.sent}/${testPushResult.total} thiết bị.\n${testPushResult.message}${
+                  testPushResult.errors?.length
+                    ? `\n\nLỗi thiết bị:\n${testPushResult.errors
+                        .map((item) => `${item.token}…: ${item.error}`)
+                        .join('\n')}`
+                    : ''
+                }`}
+              </Text>
+            </View>
+          ) : null}
           {pushToken ? (
             <View style={styles.tokenBox}>
               <Text style={styles.label}>{isWebPush ? 'Token Web Push (đầy đủ)' : 'Token thiết bị (đầy đủ)'}</Text>
