@@ -152,15 +152,21 @@ export default function SettingsScreen() {
     try {
       setTestPushBusy(true);
       const result = await sendTestPush();
+      const errorDetail = result.errors?.length
+        ? `\n\nLỗi thiết bị:\n${result.errors
+            .map((item) => `${item.token}…: ${item.error}`)
+            .join('\n')}`
+        : '';
+      const summary = `${result.message}\n\nĐã gửi: ${result.sent}/${result.total} thiết bị.${errorDetail}`;
       if (result.sent > 0) {
         Alert.alert(
-          'Đã gửi thông báo thử',
-          `${result.message}\n\nNếu không thấy notification: kiểm tra quyền thông báo của trang/app và chế độ không làm phiền.`,
+          result.failed > 0 ? 'Đã gửi một phần' : 'Đã gửi thông báo thử',
+          `${summary}\n\nNếu không thấy notification: kiểm tra quyền thông báo của trang/app và chế độ không làm phiền.`,
         );
       } else {
         Alert.alert(
           'Chưa gửi được thông báo thử',
-          result.message ||
+          summary ||
             'Chưa có thiết bị đăng ký nhận thông báo. Hãy bật thông báo trên thiết bị này trước.',
         );
       }
