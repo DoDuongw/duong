@@ -5,6 +5,7 @@ import { env } from './moi_truong';
 import { serviceUnavailable } from '../utils/loi';
 
 let initialized = false;
+let loadedProjectId: string | null = null;
 
 interface ServiceAccountJson {
   project_id?: string;
@@ -38,6 +39,7 @@ function initFromServiceAccountFile(filePath: string): boolean {
         privateKey: raw.private_key,
       }),
     });
+    loadedProjectId = raw.project_id;
     console.log(`[firebase] Đã nạp service account từ ${full}`);
     return true;
   } catch (e) {
@@ -64,6 +66,7 @@ function initFirebase(): void {
         privateKey: env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
       }),
     });
+    loadedProjectId = env.FIREBASE_PROJECT_ID;
     initialized = true;
   }
 }
@@ -93,6 +96,12 @@ export async function verifyIdToken(token: string): Promise<{ uid: string; email
 export function isFirebaseReady(): boolean {
   initFirebase();
   return initialized;
+}
+
+/** Project ID đã nạp từ service account hoặc biến môi trường (không phải bí mật). */
+export function getFirebaseProjectId(): string | null {
+  initFirebase();
+  return loadedProjectId;
 }
 
 function requireAuth(): admin.auth.Auth {

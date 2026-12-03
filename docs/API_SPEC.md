@@ -44,7 +44,7 @@
 
 | Method | Path | Quyền | Mô tả |
 |---|---|---|---|
-| GET | /health | Public | Health check: `{ status, uptime, db }` |
+| GET | /health | Public | Health check: `{ status, uptime, db, firebase, firebaseProjectId }` |
 
 ### 2.2 Người dùng và tùy chọn
 

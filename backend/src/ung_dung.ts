@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import mongoose from 'mongoose';
 import path from 'path';
+import { getFirebaseProjectId, isFirebaseReady } from './config/firebase';
 import { authMiddleware } from './middlewares/xac_thuc';
 import { errorHandler } from './middlewares/xu_ly_loi';
 import usersRouter from './routes/nguoi_dung';
@@ -25,7 +27,16 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/health', (_req, res) => {
-    res.json({ success: true, data: { status: 'ok', uptime: process.uptime() } });
+    res.json({
+      success: true,
+      data: {
+        status: 'ok',
+        uptime: process.uptime(),
+        db: mongoose.connection.readyState,
+        firebase: isFirebaseReady(),
+        firebaseProjectId: getFirebaseProjectId(),
+      },
+    });
   });
 
   // Ảnh thuốc do backend lưu cục bộ (không cần Firebase Storage).
