@@ -38,7 +38,8 @@
         "expo-notifications",
         {
           "icon": "./assets/icon.png",
-          "color": "#12659c"
+          "color": "#12659c",
+          "defaultChannel": "med-reminders"
         }
       ],
       [

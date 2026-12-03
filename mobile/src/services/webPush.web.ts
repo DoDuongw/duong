@@ -29,6 +29,37 @@ const WELLNESS_ACTIONS = WELLNESS_QUICK_ANSWERS.map(({ action, title }) => ({ ac
 
 let messaging: Messaging | null = null;
 let foregroundUnsubscribe: Unsubscribe | null = null;
+let audioContext: any = null;
+
+/**
+ * Web Push không cho service worker phát file âm thanh tuỳ chỉnh. Khi tab đang
+ * mở, ta phát một tiếng bíp ngắn bằng Web Audio để người dùng chú ý ngay.
+ * Trình duyệt có thể chặn nếu chưa có tương tác — khi đó bỏ qua, không chặn push.
+ */
+function playForegroundBeep(): void {
+  try {
+    if (typeof window === 'undefined') return;
+    const AudioContextCtor = (window as any).AudioContext || (window as any).webkitAudioContext;
+    if (!AudioContextCtor) return;
+    audioContext = audioContext || new AudioContextCtor();
+    const ctx = audioContext;
+    if (ctx.state === 'suspended') void ctx.resume();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.2, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+  } catch {
+    // Trình duyệt chặn autoplay — vẫn hiển thị notification.
+  }
+}
 
 function pushSupported(): boolean {
   return (
@@ -111,9 +142,14 @@ async function showForegroundNotification(payload: MessagePayload): Promise<void
     badge: ICON_PATH,
     tag: data.tag,
     renotify: Boolean(data.tag),
+    silent: false,
+    requireInteraction: true,
+    vibrate: [200, 100, 200],
     data: { url, doseId: data.doseId || null, healthLogId, type: data.type || null },
   };
   if (isWellness) options.actions = WELLNESS_ACTIONS;
+
+  playForegroundBeep();
 
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {

@@ -37,12 +37,16 @@ export async function configureNotifications(): Promise<void> {
       await Notifications.setNotificationChannelAsync('default', {
         name: 'default',
         importance: AndroidImportance.MAX,
+        sound: 'default',
+        enableVibrate: true,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: '#12659c',
       });
       await Notifications.setNotificationChannelAsync('med-reminders', {
         name: 'Nhắc uống thuốc',
         importance: AndroidImportance.MAX,
+        sound: 'default',
+        enableVibrate: true,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: '#12659c',
       });
@@ -114,10 +118,13 @@ async function getPushTokenAsync(): Promise<string | null> {
       }
     };
 
-    // Ưu tiên Expo Push Token: backend gửi qua Expo Push Service, hoạt động cả
-    // Expo Go lẫn development build khi project đã liên kết EAS. Native/FCM token
-    // chỉ là phương án dự phòng khi Expo Push Service không khả dụng.
-    return (await getExpoToken()) ?? (await getNativeToken());
+    // Expo Go từ SDK 53 không còn nhận push; development build/production build
+    // mới nhận được. Ưu tiên Expo Push Token để không đổi loại token của thiết bị
+    // đã đăng ký trước đó (tránh gửi trùng). Nếu Expo token lỗi, Android dùng FCM
+    // token dự phòng; iOS không dùng APNs token thô vì backend gửi qua FCM.
+    const expoToken = await getExpoToken();
+    if (expoToken) return expoToken;
+    return Platform.OS === 'android' ? await getNativeToken() : null;
   } catch {
     return null;
   }

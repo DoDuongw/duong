@@ -65,6 +65,12 @@ self.addEventListener('push', (event) => {
     badge: '/notification-icon.png',
     tag: data.tag, // gộp notification cùng tag, tránh chồng chéo
     renotify: Boolean(data.tag),
+    // Trình duyệt/OS quyết định âm thanh; đặt silent=false để không bị tắt tiếng
+    // và thêm rung cho thiết bị hỗ trợ. Không thể phát file âm thanh tuỳ chỉnh
+    // từ service worker khi tab đã đóng.
+    silent: false,
+    requireInteraction: true,
+    vibrate: [200, 100, 200],
     data: { url, doseId: data.doseId || null, healthLogId, type: data.type || null },
   };
   if (isWellness) {

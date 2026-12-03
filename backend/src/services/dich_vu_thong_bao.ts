@@ -67,6 +67,8 @@ const NOTIFY_WINDOW_MINUTES = 30;
 const RELATIVE_ALERT_SKIP_STATUS = 'confirmed';
 
 const DEFAULT_SLEEP = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+/** Kênh Android mặc định cho nhắc lịch / quá giờ / nhắc lại / báo người thân. */
+const DEFAULT_CHANNEL_ID = 'med-reminders';
 
 function isInvalidTokenError(code: string | undefined): boolean {
   if (!code) return false;
@@ -215,6 +217,7 @@ function reminderPayload(ctx: DoseContext, tz: string): PushPayload {
     title: 'Đến giờ uống thuốc',
     body: `${name} — ${time}${dosage}${instructions}`,
     tag: `dose-${dose.id}`,
+    channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'dose_reminder',
       doseId: dose.id,
@@ -233,6 +236,7 @@ function overduePayload(ctx: DoseContext): PushPayload {
     title: 'Quá giờ uống thuốc',
     body: `Bạn chưa xác nhận đã uống ${name}.`,
     tag: `dose-overdue-${dose.id}`,
+    channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'dose_overdue',
       doseId: dose.id,
@@ -251,6 +255,7 @@ function snoozePayload(ctx: DoseContext): PushPayload {
     title: 'Nhắc lại: uống thuốc',
     body: `Đến giờ uống lại ${name}.`,
     tag: `dose-snooze-${dose.id}`,
+    channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'dose_snooze',
       doseId: dose.id,
@@ -312,6 +317,7 @@ function relativeAlertPayload(ctx: DoseContext, cannotTake = false): PushPayload
     title,
     body,
     tag,
+    channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'relative_alert',
       doseId: dose.id,
