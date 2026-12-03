@@ -4,7 +4,7 @@
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/LOGO.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
@@ -21,15 +21,13 @@
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/LOGO.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "name": "Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/LOGO.png"
     },
     "plugins": [
       "expo-router",
@@ -37,7 +35,7 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/icon.png",
+          "icon": "./assets/LOGO.png",
           "color": "#12659c",
           "defaultChannel": "med-reminders"
         }
