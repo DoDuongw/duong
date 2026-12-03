@@ -408,4 +408,4 @@ Mặc định quyền: `view_schedule=true`, `manage_medication=false`, `relativ
 - Xác nhận muộn (`now > scheduled_at`, cùng ngày địa phương) đặt `is_late_confirmation=true`; thực tế chỉ confirm được trước khi cron chuyển `missed` sau 30 phút.
 - Hỏi thăm sức khỏe được tạo sau khi xác nhận 10 phút; mỗi lần uống chỉ có một `HealthLog`.
 - Ngắt kết nối người thân đặt `status='revoked'` và `revoked_at`; không xóa lịch sử.
-- Xóa tài khoản (admin) xóa dữ liệu liên quan trong MongoDB và Firebase user; thao tác được ghi audit.
+- Xóa tài khoản (admin) xóa cứng dữ liệu liên quan trong MongoDB (gồm dose, lịch, thuốc, thiết bị, lời mời, kết nối, notification log/history, nhật ký sức khỏe, phiên bản lịch, audit log của người dùng) và Firebase user; thao tác xóa được ghi audit với actor là admin.

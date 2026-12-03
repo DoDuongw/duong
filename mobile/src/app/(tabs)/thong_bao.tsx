@@ -74,7 +74,7 @@ export default function NotificationsScreen() {
       return;
     }
     if (item.lan_uong_thuoc_id) {
-      router.push(`/lan_uong/${item.lan_uong_thuoc_id}` as any);
+      router.push(`/lan_uong/${item.lan_uong_thuoc_id}?returnTo=${encodeURIComponent('/(tabs)/thong_bao')}` as any);
     }
   }
 

@@ -183,9 +183,9 @@ export default function MedicationDetailScreen() {
       // Tự động quay lại sau khi lưu thành công
       if (Platform.OS === 'web' && typeof window !== 'undefined') {
         window.alert('Đã lưu thay đổi thuốc.');
-        router.back();
+        router.dismissTo('/(tabs)/thuoc');
       } else {
-        router.back();
+        router.dismissTo('/(tabs)/thuoc');
       }
     } catch (e: any) {
       setServerError(e?.message || 'Không lưu được — kiểm tra kết nối và thử lại');
@@ -234,7 +234,7 @@ export default function MedicationDetailScreen() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+            <TouchableOpacity onPress={() => router.dismissTo('/(tabs)/thuoc')} style={styles.backBtn}>
               <Ionicons name="arrow-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={styles.title}>Sửa thuốc</Text>
@@ -351,7 +351,7 @@ export default function MedicationDetailScreen() {
           </Button>
           {!isActive ? <Text style={styles.muted}>Thuốc đã ngừng — chỉ xem thông tin.</Text> : null}
 
-          <Button variant="ghost" onPress={() => router.back()} style={styles.mt}>
+          <Button variant="ghost" onPress={() => router.dismissTo('/(tabs)/thuoc')} style={styles.mt}>
             ← Quay lại danh sách thuốc
           </Button>
         </ScrollView>

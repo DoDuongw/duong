@@ -465,7 +465,7 @@ export default function ScheduleScreen() {
                     <TouchableOpacity
                       style={styles.doseRow}
                       onPress={() => {
-                        if (!isViewingOther) router.push(`/lan_uong/${d.id}` as any);
+                        if (!isViewingOther) router.push(`/lan_uong/${d.id}?returnTo=${encodeURIComponent('/(tabs)/lich_uong')}` as any);
                       }}
                       activeOpacity={isViewingOther ? 1 : 0.75}
                       disabled={isViewingOther}

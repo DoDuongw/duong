@@ -9,6 +9,8 @@
     "admin:grant": "ts-node src/scripts/cap_quyen_admin.ts",
     "role:set": "ts-node src/scripts/cap_quyen_admin.ts",
     "db:backup": "node scripts/sao_luu_mongo.js",
+    "db:clean-orphans": "node scripts/don_dep_du_lieu_mo_coi.js",
+    "db:clean-orphans:apply": "node scripts/don_dep_du_lieu_mo_coi.js --apply",
     "db:sync-indexes": "npm run build && node dist/scripts/dong_bo_index.js",
     "lint": "tsc --noEmit"
   },

@@ -8,6 +8,9 @@ import { LoiMoiNguoiThan } from '../models/LoiMoiNguoiThan';
 import { ThietBi } from '../models/ThietBi';
 import { NhatKyThongBao } from '../models/NhatKyThongBao';
 import { NhatKyHeThong } from '../models/NhatKyHeThong';
+import { NhatKySucKhoe } from '../models/NhatKySucKhoe';
+import { LichSuThongBao } from '../models/LichSuThongBao';
+import { PhienBanLich } from '../models/PhienBanLich';
 import {
   deleteFirebaseUser,
   getFirebaseUserDetails,
@@ -370,20 +373,57 @@ export async function deleteUserPermanently(
 
   const uid = String(user._id);
 
+  // Gom ID truoc khi xoa cac bang chinh de don sach du lieu phu (log, lich su, phien ban...).
+  const [doseIds, scheduleIds, deviceIds] = await Promise.all([
+    LanUongThuoc.distinct('_id', { nguoi_dung_id: uid }),
+    LichUongThuoc.distinct('_id', { nguoi_dung_id: uid }),
+    ThietBi.distinct('_id', { nguoi_dung_id: uid }),
+  ]);
+
+  // Du lieu phu phai xoa truoc khi xoa dose/lich/thiet bi de khong tao ban ghi mo coi.
+  await Promise.all([
+    NhatKyThongBao.deleteMany({
+      $or: [
+        { lan_uong_thuoc_id: { $in: doseIds } },
+        { thiet_bi_id: { $in: deviceIds } },
+      ],
+    }),
+    LichSuThongBao.deleteMany({
+      $or: [
+        { nguoi_dung_id: uid },
+        { lan_uong_thuoc_id: { $in: doseIds } },
+      ],
+    }),
+    NhatKySucKhoe.deleteMany({
+      $or: [
+        { nguoi_dung_id: uid },
+        { lan_uong_thuoc_id: { $in: doseIds } },
+      ],
+    }),
+    PhienBanLich.deleteMany({
+      $or: [
+        { lich_uong_thuoc_id: { $in: scheduleIds } },
+        { nguoi_thay_doi_id: uid },
+      ],
+    }),
+    // Audit log cua nguoi dung bi xoa cung duoc xoa cung.
+    NhatKyHeThong.deleteMany({ nguoi_dung_id: uid }),
+  ]);
+
   await LanUongThuoc.deleteMany({ nguoi_dung_id: uid });
   await LichUongThuoc.deleteMany({ nguoi_dung_id: uid });
   await Thuoc.deleteMany({ nguoi_dung_id: uid });
   await ThietBi.deleteMany({ nguoi_dung_id: uid });
-  await LoiMoiNguoiThan.deleteMany({ $or: [{ inviter_id: uid }, { invitee_id: uid }, { chu_so_huu_id: uid }] });
+  await LoiMoiNguoiThan.deleteMany({ chu_so_huu_id: uid });
   await KetNoiNguoiThan.deleteMany({ $or: [{ chu_so_huu_id: uid }, { nguoi_than_id: uid }] });
-  await NhatKyThongBao.deleteMany({ nguoi_dung_id: uid });
 
+  // Ghi audit voi admin la nguoi thuc hien, khong tro toi user sap bi xoa.
   await writeAudit({
-    nguoi_dung_id: targetId,
+    nguoi_dung_id: adminId,
     doi_tuong: 'user',
     doi_tuong_id: targetId,
     hanh_dong: 'admin_delete_user',
-    chi_tiet: { admin_id: adminId },
+    chi_tiet: { admin_id: adminId, admin_role: actorRole, deleted_user_id: targetId },
   });
 
   try {

@@ -200,11 +200,7 @@ export default function HealthInfoScreen() {
   const updatedAt = formatUpdatedAt(profile?.thong_tin_suc_khoe?.cap_nhat_luc);
 
   function goBack() {
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-    router.replace("/(tabs)/ho_so");
+    router.dismissTo("/(tabs)/ho_so");
   }
 
   function validateNumber(

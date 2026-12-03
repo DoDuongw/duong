@@ -12,9 +12,10 @@ import { formatDateTime } from '../../utils/ngay_gio';
 import { DOSE_STATUS_ICON, DOSE_STATUS_LABEL, isFinal } from '../../utils/trang_thai_lieu';
 
 export default function DoseDetailScreen() {
-  const { id, action } = useLocalSearchParams<{ id: string; action?: string }>();
+  const { id, action, returnTo } = useLocalSearchParams<{ id: string; action?: string; returnTo?: string }>();
   const doseId = typeof id === 'string' ? id : Array.isArray(id) ? id[0] : '';
   const actionParam = typeof action === 'string' ? action : Array.isArray(action) ? action[0] : undefined;
+  const returnToParam = typeof returnTo === 'string' ? returnTo : Array.isArray(returnTo) ? returnTo[0] : undefined;
   const { timezone, profile } = useAuth();
 
   const [dose, setDose] = useState<DoseWithMedication | null>(null);
@@ -31,6 +32,10 @@ export default function DoseDetailScreen() {
   const final = dose ? isFinal(dose.trang_thai) : false;
   const snoozeMax = profile?.tuy_chon?.snoozeMax ?? 3;
   const snoozeLeft = dose ? Math.max(0, snoozeMax - (dose.so_lan_hoan || 0)) : 0;
+
+  function goBack() {
+    router.dismissTo((returnToParam as any) || '/(tabs)');
+  }
 
   const load = useCallback(async () => {
     if (!doseId) return;
@@ -95,7 +100,7 @@ export default function DoseDetailScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
+          <TouchableOpacity onPress={goBack} style={styles.backBtn}>
             <Ionicons name="arrow-back" size={22} color={colors.text} />
           </TouchableOpacity>
           <Text style={styles.title}>Nhắc uống thuốc</Text>
@@ -166,7 +171,7 @@ export default function DoseDetailScreen() {
           </View>
         )}
 
-        <Button variant="ghost" block style={{ marginTop: spacing.md }} onPress={() => router.back()}>
+        <Button variant="ghost" block style={{ marginTop: spacing.md }} onPress={goBack}>
           ← Quay lại
         </Button>
       </ScrollView>

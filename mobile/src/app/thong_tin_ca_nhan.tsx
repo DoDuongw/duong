@@ -77,7 +77,7 @@ export default function PersonalInfoScreen() {
         <View style={styles.header}>
           <Button
             variant="ghost"
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/ho_so"))}
+            onPress={() => router.dismissTo("/(tabs)/ho_so")}
           >
             ← Quay lại
           </Button>

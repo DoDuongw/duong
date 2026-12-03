@@ -251,7 +251,7 @@ export default function SettingsScreen() {
     <SafeAreaView style={styles.safe} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Button variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)/ho_so'))}>
+          <Button variant="ghost" onPress={() => router.dismissTo('/(tabs)/ho_so')}>
             ← Quay lại
           </Button>
         </View>

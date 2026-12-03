@@ -88,7 +88,6 @@ const createSchema = z.object({
 
 router.post('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    try { require('fs').appendFileSync('D:/duong/backend/tmp-create-med.log', JSON.stringify({ at: new Date().toISOString(), body: req.body }) + '\n'); } catch {}
     // ?ownerId= khác → cần quyền quan_ly_thuoc (MVP: false → 403), xem familyAccess
     const access = await resolveOwnerAccess(req, { manage: true });
     const parsed = createSchema.safeParse(req.body ?? {});

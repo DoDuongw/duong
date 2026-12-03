@@ -99,9 +99,9 @@ export default function MedicationNewScreen() {
       // Tự động quay lại danh sách sau khi thêm thành công
       if (Platform.OS === 'web' && typeof window !== 'undefined') {
         window.alert('Đã thêm thuốc mới.');
-        router.back();
+        router.dismissTo('/(tabs)/thuoc');
       } else {
-        router.back();
+        router.dismissTo('/(tabs)/thuoc');
       }
     } catch (e: any) {
       setError(e?.message || 'Không thể thêm thuốc');
@@ -115,7 +115,7 @@ export default function MedicationNewScreen() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button">
+            <TouchableOpacity onPress={() => router.dismissTo('/(tabs)/thuoc')} style={styles.backBtn} accessibilityRole="button">
               <Ionicons name="arrow-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={styles.title}>Thêm thuốc</Text>

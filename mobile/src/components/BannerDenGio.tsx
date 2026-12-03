@@ -74,7 +74,7 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
         <Button size="md" loading={busy} disabled={busy} onPress={() => void confirm()} style={{ flex: 1 }}>
           Đã uống
         </Button>
-        <Button size="md" variant="secondary" disabled={busy} onPress={() => router.push(`/lan_uong/${due.id}` as any)} style={{ flex: 1 }}>
+        <Button size="md" variant="secondary" disabled={busy} onPress={() => router.push(`/lan_uong/${due.id}?returnTo=${encodeURIComponent('/(tabs)')}` as any)} style={{ flex: 1 }}>
           Chi tiết
         </Button>
         <Button size="md" variant="ghost" disabled={busy} onPress={() => dismiss(due.id)} style={{ flex: 1 }}>

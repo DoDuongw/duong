@@ -11,7 +11,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import { router, useNavigation } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Button, StateView, Input, Notice, Text } from "../../components";
 import { colors, spacing, typography, radius } from "../../theme";
@@ -235,6 +235,7 @@ function toneColors(tone: Tone) {
 /* ------------------------------------------------------------------ */
 
 export default function AdminScreen() {
+  const navigation = useNavigation();
   const { width: screenWidth } = useWindowDimensions();
   const isDesktop = screenWidth >= 1100;
   const isTablet = screenWidth >= 700 && screenWidth < 1100;
@@ -277,6 +278,14 @@ export default function AdminScreen() {
   const [nextRole, setNextRole] = useState<UserRole>("user");
   const [deleteTarget, setDeleteTarget] = useState<AdminUserItem | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState("");
+
+  function goBack() {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    router.replace("/(tabs)" as any);
+  }
 
   /* ---------------------------- Tải dữ liệu ---------------------------- */
 
@@ -532,14 +541,14 @@ export default function AdminScreen() {
         {/* [0] Đầu trang */}
         <View>
           <TouchableOpacity
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)" as any))}
+            onPress={goBack}
             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             style={styles.backTap}
             accessibilityRole="button"
-            accessibilityLabel="Về trang chủ"
+            accessibilityLabel="Quay lại"
           >
             <Ionicons name="chevron-back" size={20} color={colors.primary} />
-            <Text style={styles.backText}>Về trang chủ</Text>
+            <Text style={styles.backText}>Quay lại</Text>
           </TouchableOpacity>
 
           <View style={styles.headerRow}>

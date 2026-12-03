@@ -219,7 +219,7 @@ export default function FamilyScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={colors.primary} />}
       >
         <View style={styles.header}>
-          <Button variant="ghost" onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}>
+          <Button variant="ghost" onPress={() => router.dismissTo('/cai_dat')}>
             ← Quay lại
           </Button>
         </View>
@@ -364,7 +364,7 @@ function FamilyAlertsCard({ alerts, loading }: { alerts: FamilyAlertItem[]; load
           return (
             <Pressable
               key={alert.id}
-              onPress={() => router.push(`/lan_uong/${alert.lan_uong_thuoc_id}` as any)}
+              onPress={() => router.push(`/lan_uong/${alert.lan_uong_thuoc_id}?returnTo=${encodeURIComponent('/nguoi_than')}` as any)}
               style={styles.alertRow}
               accessibilityRole="button"
               accessibilityLabel={`Cảnh báo ${alert.ten_thuoc} của ${alert.ownerName}`}

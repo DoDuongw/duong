@@ -164,7 +164,7 @@ export default function HomeScreen() {
             <Button
               variant="ghost"
               style={{ marginTop: 8 }}
-              onPress={() => router.push(`/lan_uong/${next.id}` as any)}
+              onPress={() => router.push(`/lan_uong/${next.id}?returnTo=${encodeURIComponent('/(tabs)')}` as any)}
             >
               Nhắc lại sau / Không thể uống
             </Button>
@@ -205,7 +205,7 @@ export default function HomeScreen() {
                 <Text style={styles.dayPartEmpty}>Không có lần uống nào</Text>
               ) : (
                 groups[buoi].map((d) => (
-                  <TouchableOpacity key={d.id} style={styles.doseItem} onPress={() => router.push(`/lan_uong/${d.id}` as any)} activeOpacity={0.75}>
+                  <TouchableOpacity key={d.id} style={styles.doseItem} onPress={() => router.push(`/lan_uong/${d.id}?returnTo=${encodeURIComponent('/(tabs)')}` as any)} activeOpacity={0.75}>
                     <Text style={styles.doseTime}>{formatTime(d.thoi_gian_du_kien, timezone)}</Text>
                     {d.anh_url ? <Image source={{ uri: d.anh_url }} style={styles.doseThumb} /> : null}
                     <Text style={styles.doseName}>

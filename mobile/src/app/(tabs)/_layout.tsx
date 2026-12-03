@@ -71,6 +71,7 @@ export default function TabsLayout() {
       <EmailVerificationBanner />
       <DueBanner enabled={!!user} />
       <Tabs
+      backBehavior="history"
       screenOptions={{
         tabBarActiveTintColor: "#12659c",
         tabBarInactiveTintColor: "#53646f",
