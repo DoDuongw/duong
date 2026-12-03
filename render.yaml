@@ -3,6 +3,7 @@ services:
     name: medreminder-api-demo
     runtime: node
     plan: free
+    autoDeployTrigger: commit
     region: singapore
     rootDir: backend
     buildCommand: npm ci && npm run build
