@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: medreminder-api-demo
+    runtime: node
+    plan: free
+    autoDeployTrigger: commit
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ_DEFAULT
+        value: Asia/Ho_Chi_Minh
+      - key: ENABLE_CRON
+        value: "true"
+      - key: DOSE_GENERATION_DAYS
+        value: "7"
+      - key: RELATIVE_ALERT_AFTER_MINUTES
+        value: "10"
+      - key: WELLNESS_CHECK_AFTER_MINUTES
+        value: "10"
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

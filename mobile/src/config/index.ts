@@ -70,12 +70,23 @@ function devLanApiBase(): string | null {
 const configuredApiBase = readConfig("API_BASE_URL");
 const PLACEHOLDER_IP = "192.168.1.100";
 const isUsable = (v: string | null | undefined): v is string =>
-  !!v && !v.includes(PLACEHOLDER_IP) && /^https?:\/\//.test(v);
+  !!v &&
+  !v.includes(PLACEHOLDER_IP) &&
+  /^https?:\/\//.test(v) &&
+  !(process.env.NODE_ENV === "production" && /localhost|127\.0\.0\.1/.test(v));
+
+// Backend public dùng cho bản demo. Biến EXPO_PUBLIC_API_BASE_URL trên Vercel
+// vẫn được ưu tiên; giá trị này là dự phòng để production không gọi nhầm localhost.
+const productionApiBase =
+  process.env.NODE_ENV === "production"
+    ? "https://medreminder-api-demo.onrender.com/api/v1"
+    : null;
 
 export const API_BASE: string =
   (isUsable(configuredApiBase) ? configuredApiBase : null) ||
   webDevApiBase() ||
   devLanApiBase() ||
+  productionApiBase ||
   (Platform.OS === "android" ? "http://10.0.2.2:3000/api/v1" : "http://localhost:3000/api/v1");
 
 export const firebaseConfig = {
