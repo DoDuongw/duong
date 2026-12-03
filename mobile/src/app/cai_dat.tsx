@@ -460,6 +460,10 @@ export default function SettingsScreen() {
         <Section title="Kết nối máy chủ (chẩn đoán)" icon="🖧">
           <Text style={styles.muted}>Nếu báo “không kết nối được máy chủ”, kiểm tra backend đang chạy và địa chỉ API bên dưới (thiết bị thật phải dùng IP LAN của máy chạy backend, không dùng localhost).</Text>
           <Text style={styles.code} selectable>{API_BASE}</Text>
+          <Text style={styles.label}>ID tài khoản đang đăng nhập</Text>
+          <Text style={styles.code} selectable>{profile?.id ?? '—'}</Text>
+          <Text style={styles.label}>Token thiết bị trên máy này (rút gọn)</Text>
+          <Text style={styles.code} selectable>{pushToken ? `${pushToken.slice(0, 28)}…` : 'Chưa có'}</Text>
         </Section>
 
         <Section title="Thông báo cho người thân" icon="👨‍👩‍👧">
