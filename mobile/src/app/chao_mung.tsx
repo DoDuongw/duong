@@ -280,7 +280,7 @@ export default function WelcomeScreen() {
             </View>
 
             <View style={styles.heroPill}>
-              <Ionicons name="heart" size={13} color="#BAE6FD" />
+              <Ionicons name="heart" size={13} color="#D6EAE0" />
               <Text style={styles.heroPillText}>ĐỒNG HÀNH CÙNG GIA ĐÌNH</Text>
             </View>
 
@@ -299,11 +299,11 @@ export default function WelcomeScreen() {
               </TouchableOpacity>
               <View style={styles.heroTrustRow}>
                 <View style={styles.heroTrustItem}>
-                  <Ionicons name="checkmark-circle" size={16} color="#86EFAC" />
+                  <Ionicons name="checkmark-circle" size={16} color="#B7DCC8" />
                   <Text style={styles.heroTrustText}>Dễ sử dụng</Text>
                 </View>
                 <View style={styles.heroTrustItem}>
-                  <Ionicons name="checkmark-circle" size={16} color="#86EFAC" />
+                  <Ionicons name="checkmark-circle" size={16} color="#B7DCC8" />
                   <Text style={styles.heroTrustText}>Có người thân đồng hành</Text>
                 </View>
               </View>
@@ -610,7 +610,7 @@ const styles = StyleSheet.create({
     borderRadius: 145,
     top: -130,
     right: -90,
-    backgroundColor: 'rgba(56,189,248,0.13)',
+    backgroundColor: 'rgba(184,220,203,0.16)',
   },
   heroOrbTwo: {
     position: 'absolute',
@@ -619,7 +619,7 @@ const styles = StyleSheet.create({
     borderRadius: 95,
     bottom: 20,
     left: -120,
-    backgroundColor: 'rgba(125,211,252,0.08)',
+    backgroundColor: 'rgba(184,220,203,0.10)',
   },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -651,7 +651,7 @@ const styles = StyleSheet.create({
   heroPillText: { color: '#D6EAE0', fontSize: 10, fontWeight: '800', letterSpacing: 0.8 },
   heroTitle: { color: WHITE, fontSize: 30, lineHeight: 37, fontWeight: '900', letterSpacing: -0.8, marginBottom: 8 },
   heroTitleAccent: { color: '#B8DCCB' },
-  heroDescription: { color: '#D5EAF5', fontSize: 14, lineHeight: 21, marginBottom: 14 },
+  heroDescription: { color: '#E1EEE6', fontSize: 14, lineHeight: 21, marginBottom: 14 },
   heroActions: { gap: 10 },
   primaryButton: {
     minHeight: 52,
@@ -675,9 +675,9 @@ const styles = StyleSheet.create({
   primaryButtonTextLight: { color: NAVY },
   heroTrustRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 12 },
   heroTrustItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  heroTrustText: { color: '#D5EAF5', fontSize: 12, fontWeight: '600' },
+  heroTrustText: { color: '#E1EEE6', fontSize: 12, fontWeight: '600' },
   secondaryLink: { alignItems: 'center', paddingVertical: 8 },
-  secondaryLinkText: { color: '#E0F2FE', fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
+  secondaryLinkText: { color: '#E4F0E8', fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.5)',
@@ -716,11 +716,11 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#EDF5F0',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  authTabs: { flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 12, padding: 3, marginBottom: 10, gap: 3 },
+  authTabs: { flexDirection: 'row', backgroundColor: '#EDF5F0', borderRadius: 12, padding: 3, marginBottom: 10, gap: 3 },
   authTab: { flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: 'center' },
   authTabActive: {
     backgroundColor: WHITE,
@@ -736,9 +736,9 @@ const styles = StyleSheet.create({
   fieldLabel: { color: INK, fontSize: 12, fontWeight: '700', marginBottom: 5 },
   req: { color: '#DC2626' },
   input: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F7FAF8',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#DCE9E1',
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: Platform.OS === 'ios' ? 11 : 9,
@@ -749,9 +749,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
-    backgroundColor: '#FEF2F2',
+    backgroundColor: '#FCEEEE',
     borderWidth: 1,
-    borderColor: '#FECACA',
+    borderColor: '#F0CECE',
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 9,
@@ -790,11 +790,11 @@ const styles = StyleSheet.create({
   previewTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
   previewOverline: { color: MUTED, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
   previewTitle: { color: INK, fontSize: 20, fontWeight: '800', marginTop: 4 },
-  todayBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#EAF7EF', paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20 },
+  todayBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#E8F4EC', paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20 },
   todayDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: SUCCESS },
-  todayBadgeText: { color: '#166534', fontSize: 11, fontWeight: '700' },
+  todayBadgeText: { color: '#3F8060', fontSize: 11, fontWeight: '700' },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: 11 },
-  progressTrack: { height: 7, borderRadius: 5, backgroundColor: '#E8EEF3', flex: 1, overflow: 'hidden' },
+  progressTrack: { height: 7, borderRadius: 5, backgroundColor: '#E4EEE8', flex: 1, overflow: 'hidden' },
   progressFill: { width: '33.33%', height: '100%', borderRadius: 5, backgroundColor: SUCCESS },
   progressText: { color: SUCCESS, fontSize: 13, fontWeight: '800' },
   progressCaption: { color: MUTED, fontSize: 11, marginTop: 7, marginBottom: 12 },
@@ -805,8 +805,8 @@ const styles = StyleSheet.create({
   doseCopy: { flex: 1 },
   doseName: { color: INK, fontSize: 13, fontWeight: '700' },
   doseState: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  doseStateDone: { backgroundColor: '#EAF7EF', paddingHorizontal: 7, paddingVertical: 5, borderRadius: 20 },
-  doseStateNow: { backgroundColor: '#FFF4DF', paddingHorizontal: 7, paddingVertical: 5, borderRadius: 20 },
+  doseStateDone: { backgroundColor: '#E8F4EC', paddingHorizontal: 7, paddingVertical: 5, borderRadius: 20 },
+  doseStateNow: { backgroundColor: '#FBF3E6', paddingHorizontal: 7, paddingVertical: 5, borderRadius: 20 },
   doseStateText: { color: MUTED, fontSize: 10, fontWeight: '700' },
 
   sectionHeading: { marginBottom: 14 },
@@ -815,7 +815,7 @@ const styles = StyleSheet.create({
   sectionTitle: { color: INK, fontSize: 24, lineHeight: 31, fontWeight: '900', letterSpacing: -0.5 },
   sectionTitleLight: { color: WHITE },
   sectionDescription: { color: MUTED, fontSize: 14, lineHeight: 22, marginTop: 8 },
-  sectionDescriptionLight: { color: '#D5EAF5' },
+  sectionDescriptionLight: { color: '#E1EEE6' },
 
   benefitSection: {
     backgroundColor: '#EAF3ED',
@@ -835,7 +835,7 @@ const styles = StyleSheet.create({
   audienceTabText: { color: MUTED, fontSize: 12, fontWeight: '700' },
   audienceTabTextActive: { color: WHITE },
   benefitList: { backgroundColor: WHITE, borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: '#DCEBE2', marginTop: 10 },
-  benefitItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#EDF2F6' },
+  benefitItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#E8F0EA' },
   benefitIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: TINT, alignItems: 'center', justifyContent: 'center' },
   benefitCopy: { flex: 1 },
   benefitTitle: { color: INK, fontSize: 14, fontWeight: '800', marginBottom: 2 },
