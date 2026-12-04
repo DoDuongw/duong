@@ -91,8 +91,8 @@ function TimeWheel({ label, values, selected, onSelect }: TimeWheelProps) {
           bounces={false}
           nestedScrollEnabled
           contentContainerStyle={styles.wheelContent}
-          onMomentumScrollEnd={finishScroll}
-          onScrollEndDrag={finishScroll}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
         >
           {values.map((item) => {
             const active = item === selected;
