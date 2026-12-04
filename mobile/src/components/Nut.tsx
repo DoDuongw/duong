@@ -18,14 +18,13 @@ function renderChildren(children: React.ReactNode, textStyle: any): React.ReactN
     return <Text style={textStyle}>{children}</Text>;
   }
   if (Array.isArray(children)) {
-    const nodes = children.map((child, i) => {
+    return children.map((child, i) => {
       if (child == null || typeof child === 'boolean') return null;
       if (typeof child === 'string' || typeof child === 'number') {
         return <Text key={i} style={textStyle}>{child}</Text>;
       }
       return child;
     });
-    return nodes;
   }
   return children;
 }
@@ -45,11 +44,12 @@ export function Button({ variant = 'primary', size = 'lg', loading, block, disab
         style,
       ]}
       disabled={disabled || loading}
-      activeOpacity={0.8}
+      activeOpacity={0.82}
+      accessibilityRole="button"
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? '#fff' : colors.primary} />
+        <ActivityIndicator color={variant === 'primary' || variant === 'danger' ? '#fff' : colors.primary} />
       ) : (
         renderChildren(children, textStyle)
       )}
@@ -60,7 +60,7 @@ export function Button({ variant = 'primary', size = 'lg', loading, block, disab
 const styles = StyleSheet.create({
   base: {
     minHeight: 56,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
   },
   secondary: {
     backgroundColor: colors.surface,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.border,
   },
   ghost: {
@@ -81,10 +81,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.danger,
   },
   md: {
-    minHeight: 48,
+    minHeight: 50,
   },
   lg: {
-    minHeight: 56,
+    minHeight: 58,
   },
   disabled: {
     opacity: 0.5,
@@ -97,10 +97,10 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   secondaryText: {
-    color: colors.primary,
+    color: colors.primaryDark,
   },
   ghostText: {
-    color: colors.primary,
+    color: colors.primaryDark,
   },
   dangerText: {
     color: '#fff',
