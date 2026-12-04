@@ -46,10 +46,7 @@ export default function PersonalInfoScreen() {
       Alert.alert("Lỗi", "Ngày sinh không hợp lệ. Vui lòng chọn lại.");
       return;
     }
-    const today = new Date();
-    const todayY = String(today.getFullYear()) + "-" +
-      String(today.getMonth() + 1).padStart(2, "0") + "-" +
-      String(today.getDate()).padStart(2, "0");
+    const todayY = todayYmd(timezone);
     if (dob > todayY) {
       Alert.alert("Lỗi", "Ngày sinh không được lớn hơn ngày hiện tại.");
       return;
