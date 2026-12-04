@@ -73,14 +73,14 @@ export default function TabsLayout() {
       <Tabs
       backBehavior="history"
       screenOptions={{
-        tabBarActiveTintColor: "#12659c",
-        tabBarInactiveTintColor: "#53646f",
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          backgroundColor: "#ffffff",
-          borderTopColor: "#d5dfe8",
-          height: 68,
-          paddingBottom: 8,
-          paddingTop: 8,
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          height: 72,
+          paddingBottom: 9,
+          paddingTop: 9,
         },
         tabBarLabelStyle: {
           fontSize: 13,
@@ -89,11 +89,11 @@ export default function TabsLayout() {
         headerStyle: {
           backgroundColor: "#ffffff",
           borderBottomWidth: 1,
-          borderBottomColor: "#d5dfe8",
+          borderBottomColor: colors.border,
         },
         headerTitleStyle: {
           fontWeight: "700",
-          color: "#16232e",
+          color: colors.text,
         } as any,
       }}
     >
