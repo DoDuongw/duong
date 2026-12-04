@@ -15,7 +15,7 @@ import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 
 import { Button, Text } from "../../components";
-import { colors, spacing, typography, radius } from "../../theme";
+import { colors, radius } from "../../theme";
 import { useAuth } from "../../hooks/useXacThuc";
 import {
   confirmDose,
