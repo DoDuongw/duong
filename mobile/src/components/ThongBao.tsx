@@ -10,10 +10,10 @@ interface NoticeProps {
 
 export function Notice({ tone = 'info', icon, children }: NoticeProps) {
   const toneStyles = {
-    success: { borderColor: '#b6ddc5', backgroundColor: colors.successSoft, textColor: '#1d5233' },
-    error: { borderColor: '#f0c3bf', backgroundColor: colors.dangerSoft, textColor: '#7a1a15' },
-    info: { borderColor: '#b9d5ea', backgroundColor: colors.primarySoft, textColor: colors.primaryDark },
-    warning: { borderColor: '#ecd3a8', backgroundColor: colors.warningSoft, textColor: colors.warning },
+    success: { borderColor: '#C9E4D2', backgroundColor: colors.successSoft, textColor: '#315B43' },
+    error: { borderColor: '#F0CECE', backgroundColor: colors.dangerSoft, textColor: '#8F3838' },
+    info: { borderColor: '#C9E0D4', backgroundColor: colors.primarySoft, textColor: colors.primaryDark },
+    warning: { borderColor: '#EBDDBF', backgroundColor: colors.warningSoft, textColor: colors.warning },
   };
 
   const s = toneStyles[tone];
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     borderWidth: 1,
     borderLeftWidth: 4,
     marginBottom: spacing.md,
