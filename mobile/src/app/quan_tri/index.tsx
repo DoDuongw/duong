@@ -584,7 +584,7 @@ export default function AdminScreen() {
                   accessibilityState={{ selected: active }}
                   style={[styles.tab, active && styles.tabActive]}
                 >
-                  <Ionicons name={t.icon} size={18} color={active ? colors.primary : colors.muted} />
+                  <Ionicons name={t.icon} size={18} color={active ? "#FFFFFF" : colors.muted} />
                   <Text style={[styles.tabText, active && styles.tabTextActive]}>{t.label}</Text>
                   {t.count !== undefined && t.count > 0 ? (
                     <View style={[styles.tabCount, t.tone ? { backgroundColor: tc.bg, borderColor: tc.border } : null]}>
@@ -598,9 +598,44 @@ export default function AdminScreen() {
         </View>
 
         {/* Thông báo chung */}
-        {error ? <Notice tone="error"><Text style={{ color: "#991b1b", fontSize: 16 }}>{error}</Text></Notice> : null}
-        {notice ? <Notice tone="success"><Text style={{ color: "#166534", fontWeight: "700", fontSize: 16 }}>{notice}</Text></Notice> : null}
+        {error ? <Notice tone="error"><Text style={{ color: "#8F3838", fontSize: 16 }}>{error}</Text></Notice> : null}
+        {notice ? <Notice tone="success"><Text style={{ color: colors.success, fontWeight: "700", fontSize: 16 }}>{notice}</Text></Notice> : null}
         {loading && !summary ? <StateView state="loading" /> : null}
+
+        {tab === "overview" && summary ? (
+          <View style={styles.overviewQuickGrid}>
+            <View style={styles.overviewQuickCard}>
+              <View style={[styles.overviewQuickIcon, styles.quickGreen]}>
+                <Ionicons name="people-outline" size={20} color={colors.primary} />
+              </View>
+              <Text style={styles.overviewQuickValue}>{summary.users}</Text>
+              <Text style={styles.overviewQuickLabel}>Tài khoản hệ thống</Text>
+            </View>
+            <View style={styles.overviewQuickCard}>
+              <View style={[styles.overviewQuickIcon, styles.quickMint]}>
+                <Ionicons name="medkit-outline" size={20} color={colors.success} />
+              </View>
+              <Text style={styles.overviewQuickValue}>{summary.activeMedications}</Text>
+              <Text style={styles.overviewQuickLabel}>Thuốc đang sử dụng</Text>
+            </View>
+            <View style={styles.overviewQuickCard}>
+              <View style={[styles.overviewQuickIcon, styles.quickAmber]}>
+                <Ionicons name="phone-portrait-outline" size={20} color={colors.warning} />
+              </View>
+              <Text style={styles.overviewQuickValue}>{summary.activeDevices}</Text>
+              <Text style={styles.overviewQuickLabel}>Thiết bị đang hoạt động</Text>
+            </View>
+            <Pressable style={styles.overviewQuickCard} onPress={() => jumpTo("alerts")}>
+              <View style={[styles.overviewQuickIcon, styles.quickRose]}>
+                <Ionicons name="alert-circle-outline" size={20} color={colors.danger} />
+              </View>
+              <Text style={[styles.overviewQuickValue, summary.failedNotifications24h > 0 && { color: colors.danger }]}>
+                {summary.failedNotifications24h}
+              </Text>
+              <Text style={styles.overviewQuickLabel}>Lỗi thông báo trong 24 giờ</Text>
+            </Pressable>
+          </View>
+        ) : null}
 
         {/* ============================ TỔNG QUAN ============================ */}
         {tab === "overview" && summary ? (
@@ -1111,37 +1146,46 @@ function SimpleModal({ visible, title, onClose, children }: { visible: boolean; 
 /* ------------------------------------------------------------------ */
 
 const styles = StyleSheet.create({
+  overviewQuickGrid: { flexDirection: "row", flexWrap: "wrap", gap: 12, marginBottom: 18 },
+  overviewQuickCard: { flexGrow: 1, flexBasis: 160, minHeight: 118, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 14 },
+  overviewQuickIcon: { width: 37, height: 37, borderRadius: 12, alignItems: "center", justifyContent: "center", marginBottom: 10 },
+  quickGreen: { backgroundColor: colors.primarySoft },
+  quickMint: { backgroundColor: colors.successSoft },
+  quickAmber: { backgroundColor: colors.warningSoft },
+  quickRose: { backgroundColor: colors.dangerSoft },
+  overviewQuickValue: { color: colors.text, fontSize: 25, fontWeight: "900" },
+  overviewQuickLabel: { color: colors.muted, fontSize: 12, lineHeight: 17, marginTop: 3 },
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { width: "100%", alignSelf: "center", paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.xxxl },
-  scrollWide: { maxWidth: 1440, paddingHorizontal: 32, paddingTop: 28 },
-  stack: { gap: spacing.md },
+  scroll: { width: "100%", alignSelf: "center", paddingHorizontal: 18, paddingTop: 16, paddingBottom: 44 },
+  scrollWide: { maxWidth: 1480, paddingHorizontal: 34, paddingTop: 28 },
+  stack: { gap: 18 },
   row: { flexDirection: "row", gap: spacing.md, alignItems: "stretch" },
   rowStack: { flexDirection: "column" },
 
   /* đầu trang */
   backTap: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", paddingVertical: 10, paddingRight: 16, minHeight: 44 },
   backText: { ...typography.body, color: colors.primary, fontWeight: "800", fontSize: 17 },
-  headerRow: { flexDirection: "row", alignItems: "flex-start", flexWrap: "wrap", gap: spacing.sm, marginBottom: spacing.sm },
+  headerRow: { flexDirection: "row", alignItems: "flex-start", flexWrap: "wrap", gap: 14, marginBottom: 17, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 19 },
   titleLine: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10 },
-  pageTitle: { fontSize: 28, lineHeight: 36, fontWeight: "800", color: colors.text },
+  pageTitle: { fontSize: 29, lineHeight: 36, fontWeight: "900", color: colors.text, letterSpacing: -0.6 },
   headerDesc: { ...typography.body, color: colors.muted, marginTop: 6, lineHeight: 24, fontSize: 15 },
   updatedText: { fontSize: 13, color: colors.muted, marginTop: 4 },
 
   /* tab */
-  tabBarWrap: { backgroundColor: colors.bg, borderBottomWidth: 1, borderBottomColor: colors.border, marginBottom: spacing.md, zIndex: 5 },
-  tabBar: { gap: 4 },
-  tab: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 14, paddingVertical: 12, minHeight: 48, borderBottomWidth: 3, borderBottomColor: "transparent" },
-  tabActive: { borderBottomColor: colors.primary },
+  tabBarWrap: { backgroundColor: colors.bg, paddingVertical: 8, marginBottom: 17, zIndex: 5 },
+  tabBar: { gap: 7, paddingHorizontal: 3 },
+  tab: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 11, minHeight: 47, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  tabActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   tabText: { fontSize: 16, fontWeight: "700", color: colors.muted },
-  tabTextActive: { color: colors.primary, fontWeight: "800" },
+  tabTextActive: { color: "#FFFFFF", fontWeight: "900" },
   tabCount: { minWidth: 24, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface2, alignItems: "center" },
   tabCountText: { fontSize: 13, fontWeight: "800", color: colors.text },
 
   /* panel */
-  panel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: spacing.md },
-  panelHead: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: spacing.sm },
-  panelTitle: { flex: 1, fontSize: 17, fontWeight: "800", color: colors.text },
-  groupWrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
+  panel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 21, padding: 18 },
+  panelHead: { flexDirection: "row", alignItems: "center", gap: 9, marginBottom: 14, paddingBottom: 11, borderBottomWidth: 1, borderBottomColor: colors.border },
+  panelTitle: { flex: 1, fontSize: 17, fontWeight: "900", color: colors.text },
+  groupWrap: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
   sectionHint: { ...typography.body, color: colors.muted, marginTop: spacing.xs, fontSize: 14, lineHeight: 21 },
   miniCaption: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 6 },
 
@@ -1159,8 +1203,8 @@ const styles = StyleSheet.create({
   /* cần xử lý */
   attentionRow: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: radius.md, padding: 12, marginBottom: spacing.xs, minHeight: 48 },
   attentionText: { flex: 1, fontSize: 15, lineHeight: 21, fontWeight: "700" },
-  okBox: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: "#f0fdf4", borderWidth: 1, borderColor: "#bbf7d0", borderRadius: radius.md, padding: 12 },
-  okText: { flex: 1, fontSize: 15, fontWeight: "700", color: "#166534" },
+  okBox: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: colors.successSoft, borderWidth: 1, borderColor: "#C9E4D2", borderRadius: radius.lg, padding: 14 },
+  okText: { flex: 1, fontSize: 15, fontWeight: "800", color: colors.success },
 
   /* KPI */
   kpiLine: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, minHeight: 44 },
@@ -1185,8 +1229,8 @@ const styles = StyleSheet.create({
 
   /* thẻ người dùng */
   userGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
-  userCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: spacing.md },
-  userCardLocked: { borderColor: "#fecaca", backgroundColor: "#fffafa" },
+  userCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 16 },
+  userCardLocked: { borderColor: "#F0CECE", backgroundColor: colors.dangerSoft },
   userTop: { flexDirection: "row", alignItems: "center", gap: 12 },
   avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primarySoft, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
   avatarText: { fontSize: 16, fontWeight: "800", color: colors.primaryDark ?? colors.primary },
@@ -1222,13 +1266,13 @@ const styles = StyleSheet.create({
   causeRow: { marginBottom: spacing.sm },
   causeHead: { flexDirection: "row", justifyContent: "space-between", gap: 8, marginBottom: 6 },
   causeLabel: { flex: 1, fontSize: 15, fontWeight: "700", color: colors.text },
-  causeCount: { fontSize: 15, fontWeight: "800", color: "#b91c1c" },
+  causeCount: { fontSize: 15, fontWeight: "900", color: colors.danger },
   causeHint: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 6 },
-  logRowError: { borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: "#fff7f7", borderWidth: 1, borderColor: "#fecaca", borderRadius: 14, padding: spacing.md, marginTop: spacing.xs },
+  logRowError: { borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: "#F0CECE", borderRadius: 16, padding: spacing.md, marginTop: spacing.xs },
   logHead: { flexDirection: "row", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
   logTitle: { fontSize: 16, fontWeight: "800", color: colors.text, flex: 1 },
   logTime: { fontSize: 13, color: colors.muted },
-  logError: { fontSize: 15, lineHeight: 22, color: "#991b1b", marginTop: 4, fontWeight: "600" },
+  logError: { fontSize: 15, lineHeight: 22, color: "#8F3838", marginTop: 4, fontWeight: "700" },
   logActor: { fontSize: 15, lineHeight: 22, color: colors.muted, marginTop: 2 },
 
   /* dòng thời gian nhật ký */
@@ -1239,7 +1283,7 @@ const styles = StyleSheet.create({
 
   /* hộp thoại */
   modalOverlay: { flex: 1, backgroundColor: "rgba(15,23,42,0.5)", justifyContent: "center", padding: spacing.md },
-  modalCard: { backgroundColor: colors.surface, borderRadius: 20, padding: spacing.lg, borderWidth: 1, borderColor: colors.border, maxHeight: "88%", width: "100%", maxWidth: 520, alignSelf: "center" },
+  modalCard: { backgroundColor: colors.surface, borderRadius: 24, padding: 21, borderWidth: 1, borderColor: colors.border, maxHeight: "88%", width: "100%", maxWidth: 540, alignSelf: "center" },
   modalTitle: { fontSize: 22, fontWeight: "800", color: colors.text, marginBottom: spacing.sm },
   modalText: { fontSize: 17, lineHeight: 25, color: colors.text, marginBottom: spacing.sm },
   modalActions: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.md },
@@ -1247,5 +1291,5 @@ const styles = StyleSheet.create({
   roleOptionActive: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   roleTitle: { fontSize: 16, fontWeight: "800", color: colors.text },
   roleDesc: { fontSize: 14, lineHeight: 20, color: colors.muted, marginTop: 2 },
-  errorText: { fontSize: 15, color: "#991b1b", marginTop: 4, fontWeight: "700" },
+  errorText: { fontSize: 15, color: "#8F3838", marginTop: 4, fontWeight: "800" },
 });
