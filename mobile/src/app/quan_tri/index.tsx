@@ -222,10 +222,10 @@ function isLowAdherence(u: AdminUserItem): boolean {
 
 function toneColors(tone: Tone) {
   switch (tone) {
-    case "danger": return { border: "#fecaca", bg: "#fff5f5", value: "#b91c1c", solid: "#dc2626" };
-    case "warning": return { border: "#fde68a", bg: "#fffbeb", value: "#92400e", solid: "#d97706" };
-    case "success": return { border: "#bbf7d0", bg: "#f0fdf4", value: "#166534", solid: "#16a34a" };
-    case "primary": return { border: "#bfdbfe", bg: "#eff6ff", value: colors.primaryDark ?? colors.primary, solid: colors.primary };
+    case "danger": return { border: "#F0CECE", bg: colors.dangerSoft, value: "#8F3838", solid: colors.danger };
+    case "warning": return { border: "#EBDDBF", bg: colors.warningSoft, value: "#876536", solid: colors.warning };
+    case "success": return { border: "#C9E4D2", bg: colors.successSoft, value: colors.success, solid: colors.success };
+    case "primary": return { border: colors.border, bg: colors.primarySoft, value: colors.primaryDark, solid: colors.primary };
     default: return { border: colors.border, bg: colors.surface2, value: colors.text, solid: colors.muted };
   }
 }
@@ -598,7 +598,7 @@ export default function AdminScreen() {
         </View>
 
         {/* Thông báo chung */}
-        {error ? <Notice tone="error"><Text style={{ color: "#991b1b", fontSize: 16 }}>{error}</Text></Notice> : null}
+        {error ? <Notice tone="error"><Text style={{ color: "#8F3838", fontSize: 16 }}>{error}</Text></Notice> : null}
         {notice ? <Notice tone="success"><Text style={{ color: colors.success, fontWeight: "700", fontSize: 16 }}>{notice}</Text></Notice> : null}
         {loading && !summary ? <StateView state="loading" /> : null}
 
@@ -878,7 +878,7 @@ export default function AdminScreen() {
 
       <SimpleModal visible={!!deleteTarget} title="Xóa vĩnh viễn tài khoản" onClose={() => !busy && setDeleteTarget(null)}>
         <Notice tone="error" icon={false}>
-          <Text style={{ color: "#991b1b", fontWeight: "700" }}>Hành động này không thể hoàn tác. Dữ liệu liên quan (thuốc, lịch, lịch sử, thiết bị, kết nối) sẽ bị xóa.</Text>
+          <Text style={{ color: "#8F3838", fontWeight: "700" }}>Hành động này không thể hoàn tác. Dữ liệu liên quan (thuốc, lịch, lịch sử, thiết bị, kết nối) sẽ bị xóa.</Text>
         </Notice>
         <Text style={styles.modalText}>Tài khoản: <Text style={{ fontWeight: "800" }}>{deleteTarget ? displayName(deleteTarget) : ""}</Text></Text>
         <Text style={styles.inputLabel}>Nhập XÓA để xác nhận</Text>
@@ -1160,7 +1160,7 @@ const styles = StyleSheet.create({
   attentionRow: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: radius.md, padding: 12, marginBottom: spacing.xs, minHeight: 48 },
   attentionText: { flex: 1, fontSize: 15, lineHeight: 21, fontWeight: "700" },
   okBox: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: colors.successSoft, borderWidth: 1, borderColor: "#C9E4D2", borderRadius: radius.md, padding: 12 },
-  okText: { flex: 1, fontSize: 15, fontWeight: "700", color: "#166534" },
+  okText: { flex: 1, fontSize: 15, fontWeight: "700", color: colors.success },
 
   /* KPI */
   kpiLine: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, minHeight: 44 },
@@ -1222,13 +1222,13 @@ const styles = StyleSheet.create({
   causeRow: { marginBottom: spacing.sm },
   causeHead: { flexDirection: "row", justifyContent: "space-between", gap: 8, marginBottom: 6 },
   causeLabel: { flex: 1, fontSize: 15, fontWeight: "700", color: colors.text },
-  causeCount: { fontSize: 15, fontWeight: "800", color: "#b91c1c" },
+  causeCount: { fontSize: 15, fontWeight: "800", color: "#8F3838" },
   causeHint: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 6 },
-  logRowError: { borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: "#fecaca", borderRadius: 14, padding: spacing.md, marginTop: spacing.xs },
+  logRowError: { borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: "#F0CECE", borderRadius: 14, padding: spacing.md, marginTop: spacing.xs },
   logHead: { flexDirection: "row", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
   logTitle: { fontSize: 16, fontWeight: "800", color: colors.text, flex: 1 },
   logTime: { fontSize: 13, color: colors.muted },
-  logError: { fontSize: 15, lineHeight: 22, color: "#991b1b", marginTop: 4, fontWeight: "600" },
+  logError: { fontSize: 15, lineHeight: 22, color: "#8F3838", marginTop: 4, fontWeight: "600" },
   logActor: { fontSize: 15, lineHeight: 22, color: colors.muted, marginTop: 2 },
 
   /* dòng thời gian nhật ký */
@@ -1247,5 +1247,5 @@ const styles = StyleSheet.create({
   roleOptionActive: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   roleTitle: { fontSize: 16, fontWeight: "800", color: colors.text },
   roleDesc: { fontSize: 14, lineHeight: 20, color: colors.muted, marginTop: 2 },
-  errorText: { fontSize: 15, color: "#991b1b", marginTop: 4, fontWeight: "700" },
+  errorText: { fontSize: 15, color: "#8F3838", marginTop: 4, fontWeight: "700" },
 });
