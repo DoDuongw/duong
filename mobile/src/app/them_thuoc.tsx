@@ -122,7 +122,22 @@ export default function MedicationNewScreen() {
             <View style={{ width: 40 }} />
           </View>
 
+          <View style={styles.formIntro}>
+            <View style={styles.formIntroIcon}>
+              <Ionicons name="medkit-outline" size={25} color={colors.primary} />
+            </View>
+            <Text style={styles.formIntroTitle}>Thiết lập thuốc mới</Text>
+            <Text style={styles.formIntroText}>Nhập thông tin thuốc và các khung giờ sử dụng để tạo lịch nhắc phù hợp.</Text>
+          </View>
+
           <Card style={styles.card}>
+            <View style={styles.cardHeading}>
+              <View style={styles.cardStep}><Text style={styles.cardStepText}>01</Text></View>
+              <View style={styles.cardHeadingCopy}>
+                <Text style={styles.cardHeadingTitle}>Thông tin thuốc</Text>
+                <Text style={styles.cardHeadingSub}>Tên thuốc, liều dùng và hướng dẫn</Text>
+              </View>
+            </View>
             <Text style={styles.label}>Tên thuốc <Text style={styles.req}>*</Text></Text>
             <Input value={name} onChangeText={setName} placeholder="Ví dụ: Thuốc huyết áp" />
             {fieldErrors.name ? <Text style={styles.error}>{fieldErrors.name}</Text> : null}
@@ -180,6 +195,13 @@ export default function MedicationNewScreen() {
           </Card>
 
           <Card style={styles.card}>
+            <View style={styles.cardHeading}>
+              <View style={styles.cardStep}><Text style={styles.cardStepText}>02</Text></View>
+              <View style={styles.cardHeadingCopy}>
+                <Text style={styles.cardHeadingTitle}>Lịch uống thuốc</Text>
+                <Text style={styles.cardHeadingSub}>Thiết lập một hoặc nhiều giờ uống trong ngày</Text>
+              </View>
+            </View>
             <View style={styles.timesHeader}>
               <Text style={styles.sectionTitle}>Giờ uống</Text>
               <TouchableOpacity onPress={addTime} style={styles.addTimeBtn}>
@@ -215,7 +237,7 @@ export default function MedicationNewScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
+  scroll: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 18, paddingBottom: 44 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: spacing.lg },
   backBtn: {
     width: 40,
@@ -227,8 +249,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontSize: 22, fontWeight: '800', color: colors.text },
-  card: { marginBottom: spacing.md },
+  title: { fontSize: 22, fontWeight: '900', color: colors.text, letterSpacing: -0.4 },
+  card: { marginBottom: 15, borderRadius: 21, padding: 19 },
+  formIntro: { backgroundColor: colors.primaryDark, borderRadius: 22, padding: 20, marginBottom: 17 },
+  formIntroIcon: { width: 43, height: 43, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  formIntroTitle: { color: '#FFFFFF', fontSize: 21, fontWeight: '900' },
+  formIntroText: { color: '#DCEBE2', fontSize: 13, lineHeight: 20, marginTop: 5 },
+  cardHeading: { flexDirection: 'row', alignItems: 'center', gap: 11, marginBottom: 14, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
+  cardStep: { width: 36, height: 36, borderRadius: 12, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  cardStepText: { color: colors.primary, fontSize: 12, fontWeight: '900' },
+  cardHeadingCopy: { flex: 1 },
+  cardHeadingTitle: { color: colors.text, fontSize: 16, fontWeight: '900' },
+  cardHeadingSub: { color: colors.muted, fontSize: 11, marginTop: 2 },
   label: { ...typography.bodySm, fontWeight: '700', color: colors.text, marginBottom: 6, marginTop: spacing.sm },
   req: { color: colors.danger },
   sectionTitle: { ...typography.body, fontWeight: '800', color: colors.text },
