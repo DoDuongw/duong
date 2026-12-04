@@ -9,6 +9,7 @@ import {
   TextInput,
   Modal,
   Alert,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -22,14 +23,14 @@ import { Text, DateField, isValidYmd } from '../components';
 type IconName = keyof typeof Ionicons.glyphMap;
 type Audience = 'elder' | 'family';
 
-const NAVY = '#0C4A6E';
+const NAVY = colors.primaryDark;
 const PRIMARY = colors.primary || '#0284C7';
 const INK = colors.text || '#0F172A';
 const MUTED = colors.muted || '#475569';
 const BORDER = colors.border || '#E2E8F0';
 const BG = colors.bg || '#F8FAFC';
-const TINT = '#E8F3FB';
-const SUCCESS = '#16A34A';
+const TINT = colors.primarySoft;
+const SUCCESS = colors.success;
 const WHITE = '#FFFFFF';
 
 const AUDIENCES: Record<
@@ -156,6 +157,8 @@ function PrimaryButton({
 
 export default function WelcomeScreen() {
   const { login, register, sendPasswordReset } = useAuth();
+  const { width } = useWindowDimensions();
+  const isWide = width >= 960;
   const [audience, setAudience] = useState<Audience>('elder');
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
   const [identifier, setIdentifier] = useState('');
@@ -259,19 +262,20 @@ export default function WelcomeScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
+        <View style={[styles.heroPreviewRow, isWide && styles.heroPreviewRowWide]}>
         {/* HERO */}
-        <View style={styles.hero}>
+        <View style={[styles.hero, isWide && styles.heroWide]}>
           <View style={styles.heroOrbOne} />
           <View style={styles.heroOrbTwo} />
-          <View style={styles.heroInner}>
+          <View style={[styles.heroInner, isWide && styles.heroInnerWide]}>
             <View style={styles.topBar}>
               <View style={styles.brandRow}>
                 <View style={styles.brandMark}>
                   <Ionicons name="medkit" size={23} color={WHITE} />
                 </View>
                 <View>
-                  <Text style={styles.brandText}>Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe</Text>
-                  <Text style={styles.brandCaption}>CHĂM SÓC SỨC KHỎE MỖI NGÀY</Text>
+                  <Text style={styles.brandText}>MedReminder</Text>
+                  <Text style={styles.brandCaption}>NHẮC THUỐC & THEO DÕI SỨC KHỎE</Text>
                 </View>
               </View>
               <TouchableOpacity onPress={() => openAuth('login')} style={styles.topLogin} accessibilityRole="button">
@@ -312,7 +316,7 @@ export default function WelcomeScreen() {
         </View>
 
         {/* PREVIEW */}
-        <View style={styles.previewOuter}>
+        <View style={[styles.previewOuter, isWide && styles.previewOuterWide]}>
           <View style={styles.previewCard}>
             <View style={styles.previewTop}>
               <View>
@@ -370,6 +374,7 @@ export default function WelcomeScreen() {
             ))}
           </View>
         </View>
+        </View>
 
         {/* HIGHLIGHTS */}
         <View style={styles.section}>
@@ -377,9 +382,9 @@ export default function WelcomeScreen() {
             eyebrow="TÍNH NĂNG CHÍNH"
             title="Đủ những gì cần thiết để theo dõi thuốc mỗi ngày"
           />
-          <View style={styles.featureStack}>
+          <View style={[styles.featureStack, isWide && styles.featureStackWide]}>
             {HIGHLIGHTS.map((item, index) => (
-              <View key={item.title} style={styles.featureCard}>
+              <View key={item.title} style={[styles.featureCard, isWide && styles.featureCardWide]}>
                 <View style={styles.featureCardTop}>
                   <View style={styles.featureIcon}>
                     <Ionicons name={item.icon} size={22} color={PRIMARY} />
@@ -583,277 +588,136 @@ export default function WelcomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: NAVY },
+  safe: { flex: 1, backgroundColor: BG },
   scrollView: { flex: 1, backgroundColor: BG },
-  scroll: { flexGrow: 1, paddingBottom: 10 },
-  section: {
-    width: '100%',
-    maxWidth: 600,
-    alignSelf: 'center',
-    paddingHorizontal: 16,
-    marginTop: 20,
-  },
+  scroll: { flexGrow: 1, paddingBottom: 38 },
+  heroPreviewRow: { width: "100%" },
+  heroPreviewRowWide: { flexDirection: "row", alignItems: "stretch", maxWidth: 1440, alignSelf: "center", paddingHorizontal: 26, paddingTop: 24 },
+  section: { width: "100%", maxWidth: 1120, alignSelf: "center", paddingHorizontal: 20, marginTop: 34 },
 
   hero: {
     backgroundColor: NAVY,
-    paddingTop: 8,
-    paddingBottom: 72,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
-    overflow: 'hidden',
+    paddingTop: 12,
+    paddingBottom: 70,
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+    overflow: "hidden",
   },
-  heroInner: { width: '100%', maxWidth: 600, alignSelf: 'center', paddingHorizontal: 22 },
-  heroOrbOne: {
-    position: 'absolute',
-    width: 290,
-    height: 290,
-    borderRadius: 145,
-    top: -130,
-    right: -90,
-    backgroundColor: 'rgba(56,189,248,0.13)',
-  },
-  heroOrbTwo: {
-    position: 'absolute',
-    width: 190,
-    height: 190,
-    borderRadius: 95,
-    bottom: 20,
-    left: -120,
-    backgroundColor: 'rgba(125,211,252,0.08)',
-  },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  brandMark: {
-    width: 40,
-    height: 40,
-    borderRadius: 13,
-    backgroundColor: 'rgba(255,255,255,0.16)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  brandText: { color: WHITE, fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
-  brandCaption: { color: '#BAE6FD', fontSize: 8, fontWeight: '800', letterSpacing: 1, marginTop: 2 },
-  topLogin: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
-  topLoginText: { color: WHITE, fontSize: 13, fontWeight: '700' },
-  heroPill: {
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 30,
-    backgroundColor: 'rgba(255,255,255,0.11)',
-    marginBottom: 10,
-  },
-  heroPillText: { color: '#BAE6FD', fontSize: 10, fontWeight: '800', letterSpacing: 0.8 },
-  heroTitle: { color: WHITE, fontSize: 30, lineHeight: 37, fontWeight: '900', letterSpacing: -0.8, marginBottom: 8 },
-  heroTitleAccent: { color: '#7DD3FC' },
-  heroDescription: { color: '#D5EAF5', fontSize: 14, lineHeight: 21, marginBottom: 14 },
-  heroActions: { gap: 10 },
-  primaryButton: {
-    minHeight: 52,
-    borderRadius: 14,
-    backgroundColor: PRIMARY,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    paddingHorizontal: 17,
-  },
-  primaryButtonLight: {
-    backgroundColor: WHITE,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  primaryButtonText: { color: WHITE, fontSize: 15, fontWeight: '800' },
+  heroWide: { flex: 1.15, borderRadius: 28, minHeight: 470, justifyContent: "center", paddingVertical: 36 },
+  heroInner: { width: "100%", maxWidth: 660, alignSelf: "center", paddingHorizontal: 22 },
+  heroInnerWide: { paddingHorizontal: 34 },
+  heroOrbOne: { position: "absolute", width: 300, height: 300, borderRadius: 150, top: -140, right: -90, backgroundColor: "rgba(184,220,203,0.15)" },
+  heroOrbTwo: { position: "absolute", width: 210, height: 210, borderRadius: 105, bottom: -20, left: -130, backgroundColor: "rgba(184,220,203,0.10)" },
+  topBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 31, gap: 10 },
+  brandRow: { flexDirection: "row", alignItems: "center", gap: 11, flex: 1 },
+  brandMark: { width: 45, height: 45, borderRadius: 15, backgroundColor: "rgba(255,255,255,0.15)", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)", alignItems: "center", justifyContent: "center" },
+  brandText: { color: WHITE, fontSize: 20, fontWeight: "900", letterSpacing: -0.4 },
+  brandCaption: { color: "#D6EAE0", fontSize: 8, fontWeight: "800", letterSpacing: 0.9, marginTop: 4 },
+  topLogin: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: "rgba(255,255,255,0.32)" },
+  topLoginText: { color: WHITE, fontSize: 13, fontWeight: "800" },
+  heroPill: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 11, paddingVertical: 7, borderRadius: 30, backgroundColor: "rgba(255,255,255,0.11)", marginBottom: 15 },
+  heroPillText: { color: "#D6EAE0", fontSize: 10, fontWeight: "900", letterSpacing: 0.8 },
+  heroTitle: { color: WHITE, fontSize: 35, lineHeight: 43, fontWeight: "900", letterSpacing: -1.0, marginBottom: 10 },
+  heroTitleAccent: { color: "#B8DCCB" },
+  heroDescription: { color: "#E1EEE6", fontSize: 15, lineHeight: 23, marginBottom: 20, maxWidth: 540 },
+  heroActions: { gap: 11, maxWidth: 390 },
+  primaryButton: { minHeight: 54, borderRadius: 15, backgroundColor: PRIMARY, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, paddingHorizontal: 18 },
+  primaryButtonLight: { backgroundColor: WHITE, shadowColor: "#000", shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.08, shadowRadius: 8, elevation: 2 },
+  primaryButtonText: { color: WHITE, fontSize: 15, fontWeight: "900" },
   primaryButtonTextLight: { color: NAVY },
-  heroTrustRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 12 },
-  heroTrustItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  heroTrustText: { color: '#D5EAF5', fontSize: 12, fontWeight: '600' },
-  secondaryLink: { alignItems: 'center', paddingVertical: 8 },
-  secondaryLinkText: { color: '#E0F2FE', fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.5)',
-    justifyContent: 'center',
-    padding: 14,
-  },
-  modalKav: { width: '100%', maxHeight: '90%', alignSelf: 'center', maxWidth: 460 },
-  modalCard: {
-    backgroundColor: WHITE,
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    paddingTop: 14,
-    paddingBottom: 12,
-    maxHeight: '100%',
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.18,
-    shadowRadius: 24,
-    elevation: 10,
-  },
-  modalScroll: { flexGrow: 0 },
-  modalScrollContent: { paddingBottom: 2 },
-  authHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 12 },
-  authTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, paddingRight: 8 },
-  authIconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: TINT,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  authTitle: { color: INK, fontSize: 18, fontWeight: '800', letterSpacing: -0.3 },
-  authSub: { color: MUTED, fontSize: 12, marginTop: 1 },
-  closeBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 10,
-    backgroundColor: '#F1F5F9',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  authTabs: { flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 12, padding: 3, marginBottom: 10, gap: 3 },
-  authTab: { flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: 'center' },
-  authTabActive: {
-    backgroundColor: WHITE,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 3,
-    elevation: 1,
-  },
-  authTabText: { color: MUTED, fontSize: 13, fontWeight: '700' },
-  authTabTextActive: { color: NAVY },
-  fieldGroup: { marginBottom: 10 },
-  fieldLabel: { color: INK, fontSize: 12, fontWeight: '700', marginBottom: 5 },
-  req: { color: '#DC2626' },
-  input: {
-    backgroundColor: '#F8FAFC',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: Platform.OS === 'ios' ? 11 : 9,
-    fontSize: 15,
-    color: INK,
-  },
-  authErrorBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FECACA',
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 9,
-    marginTop: 2,
-    marginBottom: 2,
-  },
-  authError: { color: '#DC2626', fontSize: 12, fontWeight: '600', flex: 1 },
-  submitBtn: {
-    backgroundColor: PRIMARY,
-    borderRadius: 12,
-    paddingVertical: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 8,
-    marginTop: 12,
-  },
-  submitBtnDisabled: { opacity: 0.65 },
-  submitBtnText: { color: WHITE, fontSize: 15, fontWeight: '800' },
-  forgotBtn: { alignSelf: 'flex-end', marginTop: 8, paddingVertical: 2 },
-  forgotText: { color: PRIMARY, fontSize: 13, fontWeight: '700' },
+  heroTrustRow: { flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 15 },
+  heroTrustItem: { flexDirection: "row", alignItems: "center", gap: 6 },
+  heroTrustText: { color: "#E1EEE6", fontSize: 12, fontWeight: "700" },
+  secondaryLink: { alignItems: "flex-start", paddingVertical: 7 },
+  secondaryLinkText: { color: "#E4F0E8", fontSize: 13, fontWeight: "800", textDecorationLine: "underline" },
 
-  previewOuter: { width: '100%', maxWidth: 600, alignSelf: 'center', paddingHorizontal: 16, marginTop: -44 },
-  previewCard: {
-    backgroundColor: WHITE,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: BORDER,
-    padding: 12,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 4,
-  },
-  previewTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
-  previewOverline: { color: MUTED, fontSize: 9, fontWeight: '800', letterSpacing: 1 },
-  previewTitle: { color: INK, fontSize: 20, fontWeight: '800', marginTop: 4 },
-  todayBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#EAF7EF', paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20 },
+  previewOuter: { width: "100%", maxWidth: 650, alignSelf: "center", paddingHorizontal: 16, marginTop: -42 },
+  previewOuterWide: { flex: 0.85, maxWidth: 520, alignSelf: "center", justifyContent: "center", paddingHorizontal: 18, marginTop: 0 },
+  previewCard: { backgroundColor: WHITE, borderRadius: 23, borderWidth: 1, borderColor: BORDER, padding: 19, shadowColor: "#315B4D", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 18, elevation: 3 },
+  previewTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 18 },
+  previewOverline: { color: MUTED, fontSize: 9, fontWeight: "900", letterSpacing: 1.1 },
+  previewTitle: { color: INK, fontSize: 21, fontWeight: "900", marginTop: 4 },
+  todayBadge: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: "#E8F4EC", paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20 },
   todayDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: SUCCESS },
-  todayBadgeText: { color: '#166534', fontSize: 11, fontWeight: '700' },
-  progressRow: { flexDirection: 'row', alignItems: 'center', gap: 11 },
-  progressTrack: { height: 7, borderRadius: 5, backgroundColor: '#E8EEF3', flex: 1, overflow: 'hidden' },
-  progressFill: { width: '33.33%', height: '100%', borderRadius: 5, backgroundColor: SUCCESS },
-  progressText: { color: SUCCESS, fontSize: 13, fontWeight: '800' },
-  progressCaption: { color: MUTED, fontSize: 11, marginTop: 7, marginBottom: 12 },
-  doseRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11, paddingHorizontal: 9, borderRadius: 13, gap: 9 },
+  todayBadgeText: { color: "#3F8060", fontSize: 11, fontWeight: "800" },
+  progressRow: { flexDirection: "row", alignItems: "center", gap: 11 },
+  progressTrack: { height: 9, borderRadius: 6, backgroundColor: "#E8F0EA", flex: 1, overflow: "hidden" },
+  progressFill: { width: "33.33%", height: "100%", borderRadius: 6, backgroundColor: SUCCESS },
+  progressText: { color: SUCCESS, fontSize: 13, fontWeight: "900" },
+  progressCaption: { color: MUTED, fontSize: 11, marginTop: 8, marginBottom: 14 },
+  doseRow: { flexDirection: "row", alignItems: "center", paddingVertical: 12, paddingHorizontal: 10, borderRadius: 14, gap: 9 },
   doseRowNow: { backgroundColor: TINT },
   doseTimeBox: { width: 49 },
-  doseTime: { color: INK, fontSize: 13, fontWeight: '800' },
+  doseTime: { color: INK, fontSize: 13, fontWeight: "900" },
   doseCopy: { flex: 1 },
-  doseName: { color: INK, fontSize: 13, fontWeight: '700' },
-  doseState: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  doseStateDone: { backgroundColor: '#EAF7EF', paddingHorizontal: 7, paddingVertical: 5, borderRadius: 20 },
-  doseStateNow: { backgroundColor: '#FFF4DF', paddingHorizontal: 7, paddingVertical: 5, borderRadius: 20 },
-  doseStateText: { color: MUTED, fontSize: 10, fontWeight: '700' },
+  doseName: { color: INK, fontSize: 13, fontWeight: "800" },
+  doseState: { flexDirection: "row", alignItems: "center", gap: 4 },
+  doseStateDone: { backgroundColor: "#E8F4EC", paddingHorizontal: 8, paddingVertical: 6, borderRadius: 20 },
+  doseStateNow: { backgroundColor: "#FBF3E6", paddingHorizontal: 8, paddingVertical: 6, borderRadius: 20 },
+  doseStateText: { color: MUTED, fontSize: 10, fontWeight: "800" },
 
-  sectionHeading: { marginBottom: 14 },
-  eyebrow: { color: PRIMARY, fontSize: 10, fontWeight: '900', letterSpacing: 1.3, marginBottom: 6 },
-  eyebrowLight: { color: '#BAE6FD' },
-  sectionTitle: { color: INK, fontSize: 24, lineHeight: 31, fontWeight: '900', letterSpacing: -0.5 },
+  modalOverlay: { flex: 1, backgroundColor: "rgba(26,48,38,0.48)", justifyContent: "center", padding: 14 },
+  modalKav: { width: "100%", maxHeight: "90%", alignSelf: "center", maxWidth: 480 },
+  modalCard: { backgroundColor: WHITE, borderRadius: 23, paddingHorizontal: 19, paddingTop: 18, paddingBottom: 15, maxHeight: "100%", borderWidth: 1, borderColor: BORDER },
+  modalScroll: { flexGrow: 0 },
+  modalScrollContent: { paddingBottom: 4 },
+  authHeader: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 15 },
+  authTitleRow: { flexDirection: "row", alignItems: "center", gap: 11, flex: 1, paddingRight: 8 },
+  authIconWrap: { width: 42, height: 42, borderRadius: 14, backgroundColor: TINT, alignItems: "center", justifyContent: "center" },
+  authTitle: { color: INK, fontSize: 19, fontWeight: "900" },
+  authSub: { color: MUTED, fontSize: 12, marginTop: 2 },
+  closeBtn: { width: 35, height: 35, borderRadius: 12, backgroundColor: "#EDF5F0", alignItems: "center", justifyContent: "center" },
+  authTabs: { flexDirection: "row", backgroundColor: "#EDF5F0", borderRadius: 14, padding: 4, marginBottom: 14, gap: 4 },
+  authTab: { flex: 1, minHeight: 43, paddingVertical: 9, borderRadius: 11, alignItems: "center", justifyContent: "center" },
+  authTabActive: { backgroundColor: WHITE, borderWidth: 1, borderColor: BORDER },
+  authTabText: { color: MUTED, fontSize: 13, fontWeight: "800" },
+  authTabTextActive: { color: NAVY },
+  fieldGroup: { marginBottom: 12 },
+  fieldLabel: { color: INK, fontSize: 13, fontWeight: "800", marginBottom: 6 },
+  req: { color: colors.danger },
+  input: { backgroundColor: "#F7FAF8", borderWidth: 1, borderColor: BORDER, borderRadius: 13, paddingHorizontal: 13, paddingVertical: Platform.OS === "ios" ? 12 : 10, fontSize: 15, color: INK, minHeight: 48 },
+  authErrorBox: { flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: "#F0CECE", borderRadius: 12, paddingHorizontal: 11, paddingVertical: 10, marginTop: 3 },
+  authError: { color: colors.danger, fontSize: 12, fontWeight: "700", flex: 1 },
+  submitBtn: { backgroundColor: PRIMARY, borderRadius: 14, minHeight: 51, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8, marginTop: 13 },
+  submitBtnDisabled: { opacity: 0.65 },
+  submitBtnText: { color: WHITE, fontSize: 15, fontWeight: "900" },
+  forgotBtn: { alignSelf: "flex-end", marginTop: 8, paddingVertical: 4 },
+  forgotText: { color: PRIMARY, fontSize: 13, fontWeight: "800" },
+
+  sectionHeading: { marginBottom: 17 },
+  eyebrow: { color: PRIMARY, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 6 },
+  eyebrowLight: { color: "#D6EAE0" },
+  sectionTitle: { color: INK, fontSize: 25, lineHeight: 32, fontWeight: "900", letterSpacing: -0.5 },
   sectionTitleLight: { color: WHITE },
   sectionDescription: { color: MUTED, fontSize: 14, lineHeight: 22, marginTop: 8 },
-  sectionDescriptionLight: { color: '#D5EAF5' },
-
-  benefitSection: {
-    backgroundColor: '#EEF6FB',
-    borderRadius: 16,
-    marginHorizontal: 16,
-    paddingHorizontal: 12,
-    paddingTop: 12,
-    paddingBottom: 10,
-    marginTop: 18,
-    maxWidth: 568,
-    alignSelf: 'center',
-    width: 'auto',
-  },
-  audienceTabs: { flexDirection: 'row', backgroundColor: '#DCE8F0', borderRadius: 12, padding: 3, gap: 4, marginTop: 10 },
-  audienceTab: { flex: 1, minHeight: 42, borderRadius: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 5 },
+  sectionDescriptionLight: { color: "#E1EEE6" },
+  featureStack: { gap: 12 },
+  featureStackWide: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" },
+  featureCard: { backgroundColor: WHITE, borderRadius: 19, padding: 17, borderWidth: 1, borderColor: BORDER },
+  featureCardWide: { width: "48.8%", marginBottom: 12 },
+  featureCardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 10 },
+  featureIcon: { width: 45, height: 45, borderRadius: 14, backgroundColor: TINT, alignItems: "center", justifyContent: "center" },
+  featureNumber: { color: "#B7C9BE", fontSize: 21, fontWeight: "900" },
+  featureTitle: { color: INK, fontSize: 16, fontWeight: "900", marginBottom: 4 },
+  featureText: { color: MUTED, fontSize: 13, lineHeight: 20 },
+  benefitSection: { backgroundColor: "#EAF3ED", borderRadius: 22, marginHorizontal: 16, paddingHorizontal: 16, paddingTop: 18, paddingBottom: 16, marginTop: 26, maxWidth: 1080, alignSelf: "center", width: "auto" },
+  audienceTabs: { flexDirection: "row", backgroundColor: "#DCEBE2", borderRadius: 14, padding: 4, gap: 4, marginTop: 10 },
+  audienceTab: { flex: 1, minHeight: 45, borderRadius: 11, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, paddingHorizontal: 7 },
   audienceTabActive: { backgroundColor: NAVY },
-  audienceTabText: { color: MUTED, fontSize: 12, fontWeight: '700' },
+  audienceTabText: { color: MUTED, fontSize: 12, fontWeight: "800" },
   audienceTabTextActive: { color: WHITE },
-  benefitList: { backgroundColor: WHITE, borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: '#DCE8F0', marginTop: 10 },
-  benefitItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#EDF2F6' },
-  benefitIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: TINT, alignItems: 'center', justifyContent: 'center' },
+  benefitList: { backgroundColor: WHITE, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1, borderColor: "#DCEBE2", marginTop: 12 },
+  benefitItem: { flexDirection: "row", alignItems: "flex-start", gap: 11, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: "#E8F0EA" },
+  benefitIcon: { width: 41, height: 41, borderRadius: 13, backgroundColor: TINT, alignItems: "center", justifyContent: "center" },
   benefitCopy: { flex: 1 },
-  benefitTitle: { color: INK, fontSize: 14, fontWeight: '800', marginBottom: 2 },
+  benefitTitle: { color: INK, fontSize: 14, fontWeight: "900", marginBottom: 3 },
   benefitText: { color: MUTED, fontSize: 12, lineHeight: 18 },
-
-  featureStack: { gap: 10 },
-  featureCard: { backgroundColor: WHITE, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: BORDER },
-  featureCardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  featureIcon: { width: 42, height: 42, borderRadius: 12, backgroundColor: TINT, alignItems: 'center', justifyContent: 'center' },
-  featureNumber: { color: '#CBD5E1', fontSize: 20, fontWeight: '900' },
-  featureTitle: { color: INK, fontSize: 16, fontWeight: '800', marginBottom: 3 },
-  featureText: { color: MUTED, fontSize: 13, lineHeight: 19 },
   stepsList: { gap: 0 },
-  stepItem: { flexDirection: 'row', gap: 12, minHeight: 72 },
-  stepRail: { width: 40, alignItems: 'center' },
-  stepIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: NAVY, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  stepConnector: { flex: 1, width: 2, backgroundColor: '#C6DCE9', marginVertical: 2 },
-  stepContent: { flex: 1, paddingTop: 1, paddingBottom: 12 },
-  stepTitle: { color: INK, fontSize: 15, fontWeight: '800', marginBottom: 2 },
-  stepText: { color: MUTED, fontSize: 13, lineHeight: 19 },
+  stepItem: { flexDirection: "row", gap: 12, minHeight: 76 },
+  stepRail: { width: 42, alignItems: "center" },
+  stepIcon: { width: 40, height: 40, borderRadius: 14, backgroundColor: NAVY, alignItems: "center", justifyContent: "center", zIndex: 1 },
+  stepConnector: { flex: 1, width: 2, backgroundColor: "#C6DCCF", marginVertical: 3 },
+  stepContent: { flex: 1, paddingTop: 2, paddingBottom: 14 },
+  stepTitle: { color: INK, fontSize: 15, fontWeight: "900", marginBottom: 3 },
+  stepText: { color: MUTED, fontSize: 13, lineHeight: 20 },
 });
