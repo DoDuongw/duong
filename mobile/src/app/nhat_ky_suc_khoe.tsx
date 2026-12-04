@@ -107,7 +107,7 @@ export default function HealthJournalScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[styles.scroll, wide && styles.scrollWide]}
         keyboardShouldPersistTaps="handled"
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
       >
