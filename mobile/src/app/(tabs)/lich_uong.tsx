@@ -579,7 +579,7 @@ const styles = StyleSheet.create({
   daySelected: { backgroundColor: colors.primary },
   dayText: { fontSize: 17, fontWeight: "700", color: colors.text },
   dayTodayText: { color: colors.primaryDark, fontWeight: "900" },
-  daySelectedText: { color: "#fff", fontWeight: "900" },
+  daySelectedText: { color: "#FFFFFF", fontWeight: "900" },
   dayDot: { width: 6, height: 6, borderRadius: 3, marginTop: 2 },
   legendRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: spacing.sm, paddingHorizontal: 4 },
   legendDot: { width: 8, height: 8, borderRadius: 4 },
