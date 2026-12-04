@@ -1,9 +1,12 @@
-import { useMemo, useState } from "react";
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, radius, spacing, typography } from "../theme";
 import { Text } from "./Chu";
 import { Button } from "./Nut";
+
+const WHEEL_ITEM_HEIGHT = 48;
+const MONTHS = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, "0"));
 
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
@@ -14,42 +17,109 @@ function pad2(n: number) {
 }
 
 export function isValidYmd(ymd: string): boolean {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((ymd || "").trim());
-  if (!m) return false;
-  const y = +m[1], mo = +m[2], d = +m[3];
-  const dt = new Date(Date.UTC(y, mo - 1, d));
-  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((ymd || "").trim());
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year
+    && date.getUTCMonth() === month - 1
+    && date.getUTCDate() === day;
 }
 
-function parseYmd(value: string | undefined | null): { y: number; mo: number; d: number } {
-  const now = new Date();
-  const fallback = { y: Math.max(1900, now.getFullYear() - 30), mo: 1, d: 1 };
+function parseYmd(value: string | undefined | null): { year: number; month: number; day: number } {
+  const current = new Date();
+  const fallback = { year: Math.max(1900, current.getFullYear() - 30), month: 1, day: 1 };
   if (!value) return fallback;
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
-  if (!m) return fallback;
-  return { y: clamp(+m[1], 1900, now.getFullYear() + 1), mo: clamp(+m[2], 1, 12), d: clamp(+m[3], 1, 31) };
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
+  if (!match) return fallback;
+  return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
 }
 
-function daysInMonth(y: number, mo: number) {
-  return new Date(Date.UTC(y, mo, 0)).getUTCDate();
+function daysInMonth(year: number, month: number) {
+  return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
-/** Thứ Hai = 0 ... Chủ Nhật = 6 */
-function firstWeekdayMonday(y: number, mo: number) {
-  return (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7;
+function ymd(year: number, month: number, day: number) {
+  return year + "-" + pad2(month) + "-" + pad2(day);
 }
 
-function ymd(y: number, mo: number, d: number) {
-  return `${y}-${pad2(mo)}-${pad2(d)}`;
+function displayYmd(value: string) {
+  if (!isValidYmd(value)) return value;
+  const parts = value.split("-");
+  return parts[2] + "/" + parts[1] + "/" + parts[0];
 }
 
-function todayYmdLocal() {
-  const d = new Date();
-  return ymd(d.getFullYear(), d.getMonth() + 1, d.getDate());
-}
+type WheelColumnProps = {
+  label: string;
+  values: string[];
+  selected: string;
+  onSelect: (value: string) => void;
+  formatValue?: (value: string) => string;
+};
 
-const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
-const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelColumnProps) {
+  const scrollRef = useRef<ScrollView>(null);
+  const selectedIndex = Math.max(0, values.indexOf(selected));
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: selectedIndex * WHEEL_ITEM_HEIGHT, animated: false });
+  }, [selectedIndex, values.length]);
+
+  function finishScroll(event: any) {
+    const index = clamp(
+      Math.round(event.nativeEvent.contentOffset.y / WHEEL_ITEM_HEIGHT),
+      0,
+      Math.max(0, values.length - 1),
+    );
+    const next = values[index];
+    if (next && next !== selected) onSelect(next);
+  }
+
+  return (
+    <View style={styles.wheelColumn}>
+      <Text style={styles.wheelLabel}>{label}</Text>
+      <View style={styles.wheelViewport}>
+        <View pointerEvents="none" style={styles.wheelSelection} />
+        <ScrollView
+          ref={scrollRef}
+          showsVerticalScrollIndicator={false}
+          snapToInterval={WHEEL_ITEM_HEIGHT}
+          snapToAlignment="start"
+          decelerationRate="fast"
+          bounces={false}
+          nestedScrollEnabled
+          contentContainerStyle={styles.wheelContent}
+          onMomentumScrollEnd={finishScroll}
+          onScrollEndDrag={finishScroll}
+        >
+          {values.map((item) => {
+            const active = item === selected;
+            return (
+              <Pressable
+                key={item}
+                style={styles.wheelItem}
+                onPress={() => {
+                  onSelect(item);
+                  const index = values.indexOf(item);
+                  scrollRef.current?.scrollTo({ y: index * WHEEL_ITEM_HEIGHT, animated: true });
+                }}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={label + " " + (formatValue ? formatValue(item) : item)}
+              >
+                <Text style={[styles.wheelItemText, active && styles.wheelItemTextSelected]}>
+                  {formatValue ? formatValue(item) : item}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
+    </View>
+  );
+}
 
 export function DateField({
   label,
@@ -58,8 +128,9 @@ export function DateField({
   error,
   disabled,
   minYear = 1900,
+  maxDate,
   containerStyle,
-  placeholder = "Chọn ngày (YYYY-MM-DD)",
+  placeholder = "Chọn ngày",
   clearable = false,
   defaultValue,
 }: {
@@ -69,148 +140,72 @@ export function DateField({
   error?: string | null;
   disabled?: boolean;
   minYear?: number;
+  /** Giới hạn ngày tối đa, dùng cho ngày sinh để không chọn ngày trong tương lai. */
+  maxDate?: string;
   containerStyle?: any;
   placeholder?: string;
   clearable?: boolean;
-  /** Ngày gợi ý khi ô đang trống (ví dụ ngày kết thúc = ngày bắt đầu). */
   defaultValue?: string;
 }) {
-  const nowY = new Date().getFullYear();
-  const maxYear = nowY + 1;
+  const nowYear = new Date().getFullYear();
+  const validMaxDate = maxDate && isValidYmd(maxDate) ? parseYmd(maxDate) : null;
+  const maxYear = validMaxDate ? validMaxDate.year : nowYear + 1;
 
   const [open, setOpen] = useState(false);
-  const [y, setY] = useState(1990);
-  const [mo, setMo] = useState(1);
-  const [d, setD] = useState(1);
-  const [viewY, setViewY] = useState(1990);
-  const [viewM, setViewM] = useState(1);
-  const [yearText, setYearText] = useState("1990");
-  const [manual, setManual] = useState("");
+  const [year, setYear] = useState(Math.max(minYear, nowYear - 30));
+  const [month, setMonth] = useState(1);
+  const [day, setDay] = useState(1);
 
-  const selectedYmd = ymd(y, mo, d);
-  const today = todayYmdLocal();
-  const maxD = daysInMonth(viewY, viewM);
-  const leadingBlanks = firstWeekdayMonday(viewY, viewM);
-  const days = useMemo(() => Array.from({ length: maxD }, (_, i) => i + 1), [maxD]);
-  const cells = useMemo(
-    () => [...Array.from({ length: leadingBlanks }, () => null), ...days],
-    [leadingBlanks, days],
+  const yearValues = useMemo(
+    () => Array.from({ length: Math.max(1, maxYear - minYear + 1) }, (_, index) => String(minYear + index)),
+    [minYear, maxYear],
   );
+  const monthValues = useMemo(() => {
+    const lastMonth = validMaxDate && year === validMaxDate.year ? validMaxDate.month : 12;
+    return MONTHS.slice(0, lastMonth);
+  }, [year, validMaxDate?.year, validMaxDate?.month]);
+  const dayValues = useMemo(() => {
+    let lastDay = daysInMonth(year, month);
+    if (validMaxDate && year === validMaxDate.year && month === validMaxDate.month) {
+      lastDay = Math.min(lastDay, validMaxDate.day);
+    }
+    return Array.from({ length: lastDay }, (_, index) => pad2(index + 1));
+  }, [year, month, validMaxDate?.year, validMaxDate?.month, validMaxDate?.day]);
+
+  function normalizeParts(nextYear: number, nextMonth: number, nextDay: number) {
+    const safeYear = clamp(nextYear, minYear, maxYear);
+    let safeMonth = clamp(nextMonth, 1, 12);
+    if (validMaxDate && safeYear === validMaxDate.year) {
+      safeMonth = Math.min(safeMonth, validMaxDate.month);
+    }
+    let safeDay = clamp(nextDay, 1, daysInMonth(safeYear, safeMonth));
+    if (validMaxDate && safeYear === validMaxDate.year && safeMonth === validMaxDate.month) {
+      safeDay = Math.min(safeDay, validMaxDate.day);
+    }
+    return { year: safeYear, month: safeMonth, day: safeDay };
+  }
+
+  function setParts(nextYear: number, nextMonth: number, nextDay: number) {
+    const safe = normalizeParts(nextYear, nextMonth, nextDay);
+    setYear(safe.year);
+    setMonth(safe.month);
+    setDay(safe.day);
+  }
 
   function openPicker() {
     if (disabled) return;
-    const p = parseYmd(value || defaultValue);
-    const yy = clamp(p.y, minYear, maxYear);
-    const dim = daysInMonth(yy, p.mo);
-    const dd = clamp(p.d, 1, dim);
-    setY(yy);
-    setMo(p.mo);
-    setD(dd);
-    setViewYearValue(yy);
-    setViewM(p.mo);
-    setManual(ymd(yy, p.mo, dd));
+    const initial = parseYmd(value || defaultValue);
+    setParts(initial.year, initial.month, initial.day);
     setOpen(true);
   }
 
-  function setViewYearValue(next: number) {
-    const v = clamp(next, minYear, maxYear);
-    setViewY(v);
-    setYearText(String(v));
-  }
-
-  function selectInView(year: number, month: number, day: number) {
-    const dd = clamp(day, 1, daysInMonth(year, month));
-    setY(year);
-    setMo(month);
-    setD(dd);
-    setManual(ymd(year, month, dd));
-  }
-
-  function changeMonth(delta: number) {
-    const next = new Date(Date.UTC(viewY, viewM - 1 + delta, 1));
-    const ny = next.getUTCFullYear();
-    const nm = next.getUTCMonth() + 1;
-    setViewYearValue(ny);
-    setViewM(nm);
-    selectInView(ny, nm, d);
-  }
-
-  function changeYear(next: number) {
-    const ny = clamp(next, minYear, maxYear);
-    setViewYearValue(ny);
-    selectInView(ny, viewM, d);
-  }
-
-  function applyYearText() {
-    const digits = yearText.replace(/\D/g, "");
-    if (digits.length !== 4) {
-      setYearText(String(viewY));
-      return;
-    }
-    const parsed = parseInt(digits, 10);
-    changeYear(Number.isFinite(parsed) ? parsed : viewY);
-  }
-
-  function handleYearTyping(value: string) {
-    const digits = value.replace(/\D/g, "").slice(0, 4);
-    setYearText(digits);
-    if (digits.length !== 4) return;
-    const parsed = parseInt(digits, 10);
-    if (!Number.isFinite(parsed)) return;
-    const ny = clamp(parsed, minYear, maxYear);
-    const dd = clamp(d, 1, daysInMonth(ny, viewM));
-    setViewY(ny);
-    setY(ny);
-    setMo(viewM);
-    setD(dd);
-    setManual(ymd(ny, viewM, dd));
-  }
-
-  function chooseDay(day: number) {
-    setY(viewY);
-    setMo(viewM);
-    setD(clamp(day, 1, daysInMonth(viewY, viewM)));
-    setManual(ymd(viewY, viewM, clamp(day, 1, daysInMonth(viewY, viewM))));
-  }
-
-  function chooseToday() {
-    const [ty, tm, td] = today.split("-").map(Number);
-    setY(ty);
-    setMo(tm);
-    setD(td);
-    setViewYearValue(ty);
-    setViewM(tm);
-    setManual(today);
-  }
-
-  function applyManual() {
-    const v = manual.trim();
-    if (!isValidYmd(v)) return;
-    const p = parseYmd(v);
-    const yy = clamp(p.y, minYear, maxYear);
-    const dd = clamp(p.d, 1, daysInMonth(yy, p.mo));
-    setY(yy);
-    setMo(p.mo);
-    setD(dd);
-    setViewYearValue(yy);
-    setViewM(p.mo);
-    setManual(ymd(yy, p.mo, dd));
-  }
-
   function commit() {
-    const manualV = manual.trim();
-    if (isValidYmd(manualV)) {
-      const p = parseYmd(manualV);
-      const yy = clamp(p.y, minYear, maxYear);
-      const mm = p.mo;
-      const dd = clamp(p.d, 1, daysInMonth(yy, mm));
-      onChange(ymd(yy, mm, dd));
-      setOpen(false);
-      return;
-    }
-    onChange(selectedYmd);
+    onChange(ymd(year, month, day));
     setOpen(false);
   }
+
+  const selectedDate = ymd(year, month, day);
+  const displayValue = value ? displayYmd(value.slice(0, 10)) : "";
 
   return (
     <View style={[styles.wrap, containerStyle]}>
@@ -220,10 +215,14 @@ export function DateField({
         disabled={disabled}
         style={[styles.field, !!error && styles.fieldError, disabled && styles.fieldDisabled]}
         accessibilityRole="button"
-        accessibilityLabel={label || "Chọn ngày"}
+        accessibilityLabel={(label || "Chọn ngày") + ", " + (displayValue || "chưa chọn")}
       >
-        <Ionicons name="calendar-outline" size={20} color={disabled ? colors.muted : colors.primary} />
-        <Text style={[styles.value, !value && styles.placeholder]} numberOfLines={1}>{value || placeholder}</Text>
+        <View style={styles.fieldIcon}>
+          <Ionicons name="calendar-outline" size={21} color={disabled ? colors.muted : colors.primary} />
+        </View>
+        <Text style={[styles.value, !displayValue && styles.placeholder]} numberOfLines={1}>
+          {displayValue || placeholder}
+        </Text>
         {clearable && value ? (
           <Pressable
             onPress={(event) => {
@@ -243,130 +242,61 @@ export function DateField({
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-        <View style={styles.overlay}>
-          <View style={styles.modal}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Chọn ngày</Text>
-              <Pressable onPress={() => setOpen(false)} style={styles.closeBtn} accessibilityLabel="Đóng">
-                <Ionicons name="close" size={22} color={colors.text} />
-              </Pressable>
-            </View>
-
-            <ScrollView contentContainerStyle={styles.modalScroll} keyboardShouldPersistTaps="handled">
-              <View style={styles.previewBox}>
-                <Text style={styles.previewText}>{selectedYmd}</Text>
-                <Text style={styles.previewHint}>Chạm vào ngày trên lịch hoặc nhập trực tiếp.</Text>
-              </View>
-
-              <View style={styles.monthHeader}>
-                <Pressable style={styles.navBtn} onPress={() => changeMonth(-1)} accessibilityLabel="Tháng trước">
-                  <Text style={styles.navBtnText}>‹</Text>
-                </Pressable>
-                <View style={styles.monthCenter}>
-                  <Text style={styles.monthTitle}>Tháng {viewM} / {viewY}</Text>
-                  <Text style={styles.monthHint}>Chọn tháng và năm</Text>
+        {open ? (
+          <View style={styles.overlay}>
+            <View style={styles.modal}>
+              <View style={styles.modalHeader}>
+                <View style={styles.modalTitleWrap}>
+                  <Text style={styles.modalTitle}>Ngày sinh của bạn</Text>
+                  <Text style={styles.modalSubtitle}>Cuộn từng cột để chọn ngày, tháng và năm</Text>
                 </View>
-                <Pressable style={styles.navBtn} onPress={() => changeMonth(1)} accessibilityLabel="Tháng sau">
-                  <Text style={styles.navBtnText}>›</Text>
+                <Pressable onPress={() => setOpen(false)} style={styles.closeBtn} accessibilityLabel="Đóng">
+                  <Ionicons name="close" size={22} color={colors.text} />
                 </Pressable>
               </View>
 
-              <View style={styles.yearRow}>
-                <Pressable style={styles.yearStep} onPress={() => changeYear(viewY - 1)} accessibilityLabel="Năm trước">
-                  <Text style={styles.yearStepText}>−</Text>
-                </Pressable>
-                <TextInput
-                  value={yearText}
-                  onChangeText={handleYearTyping}
-                  onBlur={applyYearText}
-                  onSubmitEditing={applyYearText}
-                  keyboardType="number-pad"
-                  style={styles.yearInput}
-                  accessibilityLabel="Nhập năm"
+              <View style={styles.previewBox}>
+                <Text style={styles.previewCaption}>NGÀY ĐÃ CHỌN</Text>
+                <Text style={styles.previewText}>{pad2(day) + "/" + pad2(month) + "/" + year}</Text>
+              </View>
+
+              <View style={styles.wheelsRow}>
+                <WheelColumn
+                  label="NGÀY"
+                  values={dayValues}
+                  selected={pad2(day)}
+                  onSelect={(next) => setParts(year, month, Number(next))}
                 />
-                <Pressable style={styles.yearStep} onPress={() => changeYear(viewY + 1)} accessibilityLabel="Năm sau">
-                  <Text style={styles.yearStepText}>+</Text>
-                </Pressable>
-                <Button variant="secondary" size="md" onPress={applyYearText}>Đổi năm</Button>
-              </View>
-
-              <View style={styles.monthGrid}>
-                {MONTHS.map((m) => (
-                  <Pressable
-                    key={m}
-                    style={[styles.monthChip, m === viewM && styles.monthChipSelected]}
-                    onPress={() => {
-                      setViewM(m);
-                      selectInView(viewY, m, d);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: m === viewM }}
-                  >
-                    <Text style={[styles.monthChipText, m === viewM && styles.monthChipTextSelected]}>T{m}</Text>
-                  </Pressable>
-                ))}
-              </View>
-
-              <View style={styles.weekRow}>
-                {WEEKDAYS.map((w) => (
-                  <Text key={w} style={styles.weekday}>{w}</Text>
-                ))}
-              </View>
-
-              <View style={styles.calendarGrid}>
-                {cells.map((day, index) => {
-                  if (day === null) return <View key={`blank-${index}`} style={styles.dayCell} />;
-                  const cellYmd = ymd(viewY, viewM, day);
-                  const isSelected = cellYmd === selectedYmd;
-                  const isToday = cellYmd === today;
-                  return (
-                    <Pressable
-                      key={cellYmd}
-                      style={[styles.dayCell, isToday && styles.dayToday, isSelected && styles.daySelected]}
-                      onPress={() => chooseDay(day)}
-                      accessibilityRole="button"
-                      accessibilityLabel={`Ngày ${day} tháng ${viewM} năm ${viewY}`}
-                      accessibilityState={{ selected: isSelected }}
-                    >
-                      <Text style={[styles.dayText, isToday && styles.dayTodayText, isSelected && styles.daySelectedText]}>
-                        {day}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              <View style={styles.calendarActions}>
-                <Button variant="secondary" size="md" onPress={chooseToday} style={{ flex: 1 }}>Hôm nay</Button>
-              </View>
-
-              <Text style={styles.gridLabel}>Nhập chính xác (YYYY-MM-DD)</Text>
-              <View style={styles.manualRow}>
-                <TextInput
-                  value={manual}
-                  onChangeText={setManual}
-                  onBlur={applyManual}
-                  onSubmitEditing={applyManual}
-                  placeholder="YYYY-MM-DD"
-                  placeholderTextColor={colors.muted}
-                  style={styles.manualInput}
-                  autoCapitalize="none"
-                  keyboardType={Platform.OS === "ios" ? "numbers-and-punctuation" : "default"}
-                  accessibilityLabel="Nhập ngày"
+                <WheelColumn
+                  label="THÁNG"
+                  values={monthValues}
+                  selected={pad2(month)}
+                  onSelect={(next) => setParts(year, Number(next), day)}
+                  formatValue={(item) => "Tháng " + item}
                 />
-                <Button variant="secondary" size="md" onPress={applyManual}>Áp dụng</Button>
+                <WheelColumn
+                  label="NĂM"
+                  values={yearValues}
+                  selected={String(year)}
+                  onSelect={(next) => setParts(Number(next), month, day)}
+                />
               </View>
-            </ScrollView>
 
-            <View style={styles.actions}>
-              {clearable ? (
-                <Button variant="ghost" onPress={() => { onChange(""); setOpen(false); }} style={{ flex: 1 }}>Xóa</Button>
+              {validMaxDate ? (
+                <Text style={styles.helperText}>Ngày chọn không được vượt quá ngày hiện tại.</Text>
               ) : null}
-              <Button variant="ghost" onPress={() => setOpen(false)} style={{ flex: 1 }}>Hủy</Button>
-              <Button onPress={commit} style={{ flex: 1 }}>Xong</Button>
+
+              <View style={styles.actions}>
+                <Button variant="ghost" onPress={() => setOpen(false)} style={{ flex: 1 }}>
+                  Hủy
+                </Button>
+                <Button onPress={commit} style={{ flex: 1 }}>
+                  Xác nhận
+                </Button>
+              </View>
             </View>
           </View>
-        </View>
+        ) : null}
       </Modal>
     </View>
   );
@@ -375,49 +305,63 @@ export function DateField({
 const styles = StyleSheet.create({
   wrap: { marginBottom: spacing.sm },
   label: { ...typography.bodySm, fontWeight: "700", color: colors.text, marginBottom: 6, marginTop: spacing.xs },
-  field: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, borderWidth: 1.5, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface, paddingHorizontal: spacing.md },
+  field: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 56,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.md,
+  },
+  fieldIcon: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: colors.primarySoft },
   fieldError: { borderColor: colors.danger },
   fieldDisabled: { opacity: 0.6, backgroundColor: colors.surface2 },
-  value: { ...typography.body, color: colors.text, flex: 1, fontWeight: "800" },
+  value: { ...typography.body, color: colors.text, flex: 1, fontWeight: "800", fontSize: 18 },
   placeholder: { color: colors.muted, fontWeight: "600" },
   clearBtn: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },
   error: { color: colors.danger, fontSize: 13, fontWeight: "600", marginTop: 4 },
-  overlay: { flex: 1, backgroundColor: "rgba(15,23,42,0.45)", justifyContent: "center", padding: spacing.md },
-  modal: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md, borderWidth: 1, borderColor: colors.border, maxHeight: "94%" },
-  modalHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.xs },
+  overlay: { flex: 1, backgroundColor: "rgba(19,42,33,0.42)", justifyContent: "center", padding: spacing.md },
+  modal: {
+    width: "100%",
+    maxWidth: 440,
+    alignSelf: "center",
+    backgroundColor: colors.surface,
+    borderRadius: 24,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  modalHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.sm },
+  modalTitleWrap: { flex: 1, paddingRight: spacing.sm },
   modalTitle: { ...typography.h2, color: colors.text },
+  modalSubtitle: { ...typography.caption, color: colors.muted, marginTop: 3 },
   closeBtn: { width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 999, backgroundColor: colors.surface2 },
-  modalScroll: { paddingBottom: spacing.sm },
-  previewBox: { alignItems: "center", paddingVertical: 8, marginBottom: spacing.sm, backgroundColor: colors.primarySoft, borderRadius: 14 },
-  previewText: { fontSize: 24, fontWeight: "900", color: colors.primaryDark, letterSpacing: 0.5 },
-  previewHint: { ...typography.caption, color: colors.primaryDark, marginTop: 2 },
-  monthHeader: { flexDirection: "row", alignItems: "center", marginBottom: spacing.sm },
-  navBtn: { width: 48, height: 48, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border },
-  navBtnText: { fontSize: 30, fontWeight: "900", color: colors.primary, lineHeight: 32 },
-  monthCenter: { flex: 1, alignItems: "center" },
-  monthTitle: { ...typography.body, fontWeight: "900", color: colors.text },
-  monthHint: { ...typography.caption, color: colors.muted },
-  yearRow: { flexDirection: "row", alignItems: "center", gap: spacing.xs, marginBottom: spacing.sm },
-  yearStep: { width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border },
-  yearStepText: { fontSize: 24, fontWeight: "900", color: colors.primary, lineHeight: 28 },
-  yearInput: { flex: 1, minHeight: 44, borderWidth: 1.5, borderColor: colors.border, borderRadius: 10, paddingHorizontal: spacing.sm, fontSize: 18, fontWeight: "800", color: colors.text, backgroundColor: colors.surface2, textAlign: "center" },
-  monthGrid: { flexDirection: "row", flexWrap: "wrap", gap: 4, marginBottom: spacing.sm },
-  monthChip: { width: "15%", minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface2 },
-  monthChipSelected: { backgroundColor: colors.primary, borderColor: colors.primaryDark },
-  monthChipText: { ...typography.bodySm, fontWeight: "700", color: colors.text },
-  monthChipTextSelected: { color: "#fff", fontWeight: "900" },
-  weekRow: { flexDirection: "row", marginBottom: 4 },
-  weekday: { width: "14.285%", textAlign: "center", ...typography.caption, fontWeight: "800", color: colors.muted },
-  calendarGrid: { flexDirection: "row", flexWrap: "wrap" },
-  dayCell: { width: "14.285%", minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 10 },
-  dayToday: { borderWidth: 1.5, borderColor: colors.primary },
-  daySelected: { backgroundColor: colors.primary },
-  dayText: { fontSize: 17, fontWeight: "700", color: colors.text },
-  dayTodayText: { color: colors.primaryDark, fontWeight: "900" },
-  daySelectedText: { color: "#fff", fontWeight: "900" },
-  calendarActions: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm },
-  gridLabel: { ...typography.caption, color: colors.muted, fontWeight: "800", marginTop: spacing.sm, marginBottom: 6 },
-  manualRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, marginBottom: spacing.sm },
-  manualInput: { flex: 1, minHeight: 48, borderWidth: 1.5, borderColor: colors.border, borderRadius: radius.md, paddingHorizontal: spacing.md, fontSize: 16, fontWeight: "800", color: colors.text, backgroundColor: colors.surface2 },
-  actions: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.xs },
+  previewBox: { alignItems: "center", paddingVertical: spacing.md, marginBottom: spacing.md, backgroundColor: colors.primarySoft, borderRadius: 16 },
+  previewCaption: { ...typography.caption, color: colors.primaryDark, fontWeight: "800", letterSpacing: 1 },
+  previewText: { color: colors.primaryDark, fontSize: 32, fontWeight: "900", letterSpacing: 0.5, marginTop: 3 },
+  wheelsRow: { flexDirection: "row", gap: spacing.xs, marginBottom: spacing.sm },
+  wheelColumn: { flex: 1, minWidth: 0, alignItems: "center" },
+  wheelLabel: { ...typography.caption, color: colors.muted, fontWeight: "900", letterSpacing: 0.8, marginBottom: spacing.xs },
+  wheelViewport: { width: "100%", height: WHEEL_ITEM_HEIGHT * 5, overflow: "hidden", borderRadius: 14, backgroundColor: colors.surface2 },
+  wheelSelection: {
+    position: "absolute",
+    zIndex: 1,
+    top: WHEEL_ITEM_HEIGHT * 2,
+    left: 4,
+    right: 4,
+    height: WHEEL_ITEM_HEIGHT,
+    borderRadius: 11,
+    backgroundColor: colors.primarySoft,
+    borderWidth: 1.5,
+    borderColor: colors.accent,
+  },
+  wheelContent: { paddingVertical: WHEEL_ITEM_HEIGHT * 2 },
+  wheelItem: { height: WHEEL_ITEM_HEIGHT, alignItems: "center", justifyContent: "center", zIndex: 2 },
+  wheelItemText: { color: colors.muted, fontSize: 18, fontWeight: "700" },
+  wheelItemTextSelected: { color: colors.primaryDark, fontSize: 21, fontWeight: "900" },
+  helperText: { ...typography.caption, color: colors.muted, textAlign: "center", marginTop: spacing.xs },
+  actions: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.md },
 });
