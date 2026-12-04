@@ -274,8 +274,8 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   progressCard: {
-    backgroundColor: colors.primary,
-    borderRadius: radius.lg,
+    backgroundColor: colors.primaryDark,
+    borderRadius: radius.xl,
     padding: spacing.xl,
   },
   progressHead: {
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
   },
   progressLabel: {
     ...typography.body,
-    color: '#e8f3fb',
+    color: '#E3F0E8',
     fontWeight: '600',
   },
   progressValue: {
@@ -301,18 +301,18 @@ const styles = StyleSheet.create({
   },
   progressBarFill: {
     height: '100%',
-    backgroundColor: '#7fd8a0',
+    backgroundColor: '#B7DCC8',
     borderRadius: 999,
   },
   progressHint: {
     ...typography.bodySm,
-    color: '#d4e7f5',
+    color: '#D2E6DA',
     marginTop: spacing.sm,
   },
   nowCard: {
-    backgroundColor: '#fffcf2',
+    backgroundColor: '#FBF7EE',
     borderWidth: 2,
-    borderColor: '#f0c98a',
+    borderColor: '#EADCBF',
     borderRadius: radius.lg,
     padding: spacing.xl,
     marginBottom: spacing.lg,
@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
   nowLabelText: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#8a5b00',
+    color: '#876536',
     letterSpacing: 0.3,
   },
   nowHead: {
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
     paddingBottom: spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: '#e9d7a8',
+    borderBottomColor: '#E9DDBF',
     marginBottom: spacing.md,
   },
   nowTime: {
@@ -340,7 +340,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.primaryDark,
   },
-  nowThumb: { width: 52, height: 52, borderRadius: 12, backgroundColor: '#fef3c7' },
+  nowThumb: { width: 52, height: 52, borderRadius: 12, backgroundColor: '#F5EBD4' },
   nowInfo: {
     flex: 1,
   },
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface2,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     padding: spacing.md,
     alignItems: 'center',
   },
@@ -426,7 +426,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.sm,
     backgroundColor: colors.surface2,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     marginBottom: spacing.xs,
   },
   doseTime: {
