@@ -14,7 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 
-import { Button, Notice, Text } from "../../components";
+import { Button, Text } from "../../components";
 import { colors, spacing, typography, radius } from "../../theme";
 import { useAuth } from "../../hooks/useXacThuc";
 import {
@@ -64,35 +64,6 @@ function statusPalette(status: string) {
   return { backgroundColor: colors.surface2, color: colors.muted };
 }
 
-function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-  action,
-  onAction,
-}: {
-  eyebrow?: string;
-  title: string;
-  subtitle?: string;
-  action?: string;
-  onAction?: () => void;
-}) {
-  return (
-    <View style={styles.sectionHeader}>
-      <View style={styles.sectionHeaderText}>
-        {eyebrow ? <Text style={styles.eyebrow}>{eyebrow}</Text> : null}
-        <Text style={styles.sectionTitle}>{title}</Text>
-        {subtitle ? <Text style={styles.sectionSubtitle}>{subtitle}</Text> : null}
-      </View>
-      {action && onAction ? (
-        <Pressable onPress={onAction} style={styles.textAction}>
-          <Text style={styles.textActionLabel}>{action}</Text>
-          <Ionicons name="chevron-forward" size={16} color={colors.primary} />
-        </Pressable>
-      ) : null}
-    </View>
-  );
-}
 
 function MetricCard({
   icon,
