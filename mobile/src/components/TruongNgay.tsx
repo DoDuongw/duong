@@ -247,7 +247,7 @@ export function DateField({
             <View style={styles.modal}>
               <View style={styles.modalHeader}>
                 <View style={styles.modalTitleWrap}>
-                  <Text style={styles.modalTitle}>Ngày sinh của bạn</Text>
+                  <Text style={styles.modalTitle}>{label || "Chọn ngày"}</Text>
                   <Text style={styles.modalSubtitle}>Cuộn từng cột để chọn ngày, tháng và năm</Text>
                 </View>
                 <Pressable onPress={() => setOpen(false)} style={styles.closeBtn} accessibilityLabel="Đóng">
