@@ -310,11 +310,18 @@ export default function HealthInfoScreen() {
             </View>
           </View>
 
-          <Text style={styles.pageTitle}>Tình trạng sức khỏe hiện tại</Text>
-          <Text style={styles.pageSub}>
-            Theo dõi các chỉ số cơ bản và ghi chú sức khỏe của bạn. Bạn có thể
-            để trống bất kỳ mục nào.
-          </Text>
+          <View style={styles.pageHeading}>
+            <View style={styles.pageHeadingCopy}>
+              <Text style={styles.eyebrow}>HỒ SƠ SỨC KHỎE</Text>
+              <Text style={styles.pageTitle}>Tình trạng sức khỏe</Text>
+              <Text style={styles.pageSub}>
+                Cập nhật các chỉ số cơ bản và ghi chú liên quan. Bạn có thể để trống những mục chưa có thông tin.
+              </Text>
+            </View>
+            <View style={styles.pageHeadingIcon}>
+              <Ionicons name="heart-outline" size={28} color={colors.primary} />
+            </View>
+          </View>
 
           <Card style={styles.overviewCard}>
             <View style={styles.overviewHeader}>
@@ -326,8 +333,8 @@ export default function HealthInfoScreen() {
                 />
               </View>
               <View style={styles.overviewHeading}>
-                <Text style={styles.overviewTitle}>Tổng quan sức khỏe</Text>
-                <Text style={styles.overviewSub}>{progressLabel}</Text>
+                <Text style={[styles.overviewTitle, { color: "#FFFFFF" }]}>Tổng quan sức khỏe</Text>
+                <Text style={[styles.overviewSub, { color: "#DCEBE2" }]}>{progressLabel}</Text>
               </View>
             </View>
 
@@ -515,8 +522,40 @@ const styles = StyleSheet.create({
   },
 
   scroll: {
-    padding: spacing.lg,
-    paddingBottom: spacing.xxxl,
+    width: "100%",
+    maxWidth: 820,
+    alignSelf: "center",
+    padding: 18,
+    paddingBottom: 44,
+  },
+
+  pageHeading: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.md,
+    marginBottom: spacing.lg,
+  },
+
+  pageHeadingCopy: {
+    flex: 1,
+  },
+
+  eyebrow: {
+    color: colors.primary,
+    fontSize: 10,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+    marginBottom: 5,
+  },
+
+  pageHeadingIcon: {
+    width: 58,
+    height: 58,
+    borderRadius: 20,
+    backgroundColor: colors.primarySoft,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   topRow: {
@@ -562,23 +601,27 @@ const styles = StyleSheet.create({
   },
 
   pageTitle: {
-    ...typography.h1,
-    fontWeight: "800",
+    fontSize: 27,
+    lineHeight: 35,
+    fontWeight: "900",
     color: colors.text,
-    marginBottom: spacing.xs,
+    marginBottom: 0,
   },
 
   pageSub: {
     ...typography.bodySm,
     color: colors.muted,
-    marginBottom: spacing.lg,
+    lineHeight: 21,
+    marginTop: 5,
+    marginBottom: 0,
   },
 
   overviewCard: {
-    backgroundColor: colors.primarySoft,
-    borderColor: colors.border,
+    backgroundColor: colors.primaryDark,
+    borderColor: colors.primaryDark,
     padding: spacing.lg,
     marginBottom: spacing.xl,
+    borderRadius: 22,
   },
 
   overviewHeader: {
@@ -614,7 +657,7 @@ const styles = StyleSheet.create({
   progressTrack: {
     height: 6,
     borderRadius: radius.full,
-    backgroundColor: colors.surface,
+    backgroundColor: "rgba(255,255,255,0.18)",
     overflow: "hidden",
     marginTop: spacing.md,
   },
@@ -622,7 +665,7 @@ const styles = StyleSheet.create({
   progressFill: {
     height: 6,
     borderRadius: radius.full,
-    backgroundColor: colors.primary,
+    backgroundColor: "#B7DCC8",
   },
 
   metricsGrid: {
@@ -637,10 +680,10 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     minWidth: 130,
     minHeight: 94,
-    backgroundColor: colors.surface,
+    backgroundColor: "rgba(255,255,255,0.98)",
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     padding: spacing.md,
   },
 
