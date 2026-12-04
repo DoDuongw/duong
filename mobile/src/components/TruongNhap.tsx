@@ -6,7 +6,6 @@ export function Input(props: TextInputProps) {
   const { multiplier } = useFontScale();
   const fontSize = Math.round((typography.body.fontSize ?? 18) * multiplier);
   const lineHeight = Math.round((typography.body.lineHeight ?? 28) * multiplier);
-
   return (
     <TextInput
       style={[styles.input, { fontSize, lineHeight }, props.style]}
@@ -19,14 +18,8 @@ export function Input(props: TextInputProps) {
 
 const styles = StyleSheet.create({
   input: {
-    width: '100%',
-    minHeight: 56,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    color: colors.text,
+    width: '100%', minHeight: 56, paddingHorizontal: spacing.lg, paddingVertical: spacing.md,
+    borderRadius: radius.md, borderWidth: 1, borderColor: colors.border,
+    backgroundColor: colors.surface, color: colors.text,
   },
 });
