@@ -263,13 +263,33 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['left', 'right']}>
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Button variant="ghost" onPress={() => router.dismissTo('/(tabs)/ho_so')}>
-            ← Quay lại
+          <Button variant="ghost" size="md" onPress={() => router.dismissTo('/(tabs)/ho_so')} style={styles.backButton}>
+            <Ionicons name="arrow-back" size={18} color={colors.primary} />
+            <Text style={styles.backText}>Hồ sơ</Text>
           </Button>
+          <View style={styles.pageHeadingRow}>
+            <View style={styles.pageHeadingCopy}>
+              <Text style={styles.eyebrow}>CÁ NHÂN HÓA TRẢI NGHIỆM</Text>
+              <Text style={styles.pageTitle}>Cài đặt</Text>
+              <Text style={styles.pageSubtitle}>Quản lý bảo mật, lời nhắc và cách MedReminder hoạt động trên thiết bị này.</Text>
+            </View>
+            <View style={styles.headerIcon}>
+              <Ionicons name="settings-outline" size={28} color={colors.primary} />
+            </View>
+          </View>
         </View>
-        <Text style={styles.pageTitle}>Cài đặt</Text>
+
+        <View style={styles.settingsGuide}>
+          <View style={styles.settingsGuideIcon}>
+            <Ionicons name="options-outline" size={21} color={colors.primary} />
+          </View>
+          <View style={styles.settingsGuideCopy}>
+            <Text style={styles.settingsGuideTitle}>Thiết lập theo nhu cầu của bạn</Text>
+            <Text style={styles.settingsGuideText}>Thay đổi cỡ chữ, thời gian nhắc lại hoặc kiểm tra quyền thông báo bất cứ lúc nào.</Text>
+          </View>
+        </View>
 
         {needsVerification ? (
           <Section title="Xác minh email" icon="✉️">
@@ -501,14 +521,26 @@ export default function SettingsScreen() {
 }
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  header: { marginBottom: 4 },
-  pageTitle: { fontSize: 26, fontWeight: '800', color: colors.text, marginBottom: spacing.lg },
-  muted: { ...typography.body, color: colors.muted, marginBottom: 4 },
+  scroll: { width: '100%', maxWidth: 780, alignSelf: 'center', padding: 18, paddingBottom: 44 },
+  header: { marginBottom: 15 },
+  backButton: { alignSelf: 'flex-start', flexDirection: 'row', gap: 6, paddingHorizontal: 4, marginBottom: 12 },
+  backText: { color: colors.primary, fontSize: 13, fontWeight: '800' },
+  pageHeadingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  pageHeadingCopy: { flex: 1 },
+  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: '900', letterSpacing: 1.2, marginBottom: 4 },
+  pageTitle: { fontSize: 28, lineHeight: 35, fontWeight: '900', color: colors.text },
+  pageSubtitle: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
+  headerIcon: { width: 58, height: 58, borderRadius: 20, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  settingsGuide: { flexDirection: 'row', alignItems: 'flex-start', gap: 11, padding: 15, backgroundColor: colors.primarySoft, borderRadius: 17, borderWidth: 1, borderColor: '#D7E8DC', marginBottom: 17 },
+  settingsGuideIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
+  settingsGuideCopy: { flex: 1 },
+  settingsGuideTitle: { color: colors.primaryDark, fontSize: 14, fontWeight: '900' },
+  settingsGuideText: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 4 },
+  muted: { ...typography.bodySm, color: colors.muted, marginBottom: 5, lineHeight: 21 },
   label: { ...typography.bodySm, fontWeight: '700', color: colors.text, marginTop: spacing.sm, marginBottom: 6 },
   hint: { ...typography.caption, color: colors.muted, marginTop: spacing.sm, lineHeight: 18 },
   code: { ...typography.caption, color: colors.text, marginTop: 4, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
-  tokenBox: { marginTop: spacing.sm, padding: spacing.sm, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  tokenBox: { marginTop: spacing.sm, padding: spacing.md, borderRadius: 15, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface2 },
   tokenText: { ...typography.caption, color: colors.text, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace', marginTop: 4 },
   mt: { marginTop: spacing.sm },
   scaleRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
@@ -521,7 +553,7 @@ const styles = StyleSheet.create({
   pwWrap: {
     position: 'relative',
     justifyContent: 'center',
-    borderRadius: 14,
+    borderRadius: 15,
     backgroundColor: colors.surface,
   },
   pwInput: {
@@ -531,10 +563,10 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingLeft: spacing.md,
     paddingRight: 70,
-    borderRadius: 14,
-    borderWidth: 2,
+    borderRadius: 15,
+    borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     color: colors.text,
   },
   pwEye: {
