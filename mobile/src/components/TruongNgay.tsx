@@ -73,9 +73,22 @@ function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelCo
     if (scrollTimer.current) clearTimeout(scrollTimer.current);
   }, []);
 
-  // Commit the centered row after scrolling settles. Using onScroll + debounce
-  // works on both native ScrollView and Expo Web, where momentum-end events
-  // are not consistently emitted.
+  function commitOffset(rawOffset: number) {
+    const index = clamp(
+      Math.round(rawOffset / WHEEL_ITEM_HEIGHT),
+      0,
+      Math.max(0, values.length - 1),
+    );
+    const next = values[index];
+    const snappedOffset = index * WHEEL_ITEM_HEIGHT;
+
+    // Align the chosen value with the highlighted center row.
+    if (Math.abs(rawOffset - snappedOffset) > 1) {
+      scrollRef.current?.scrollTo({ y: snappedOffset, animated: true });
+    }
+    if (next && next !== selected) onSelect(next);
+  }
+
   function handleScroll(event: any) {
     const rawOffset =
       event?.nativeEvent?.contentOffset?.y ??
@@ -87,14 +100,17 @@ function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelCo
     latestOffset.current = offset;
     if (scrollTimer.current) clearTimeout(scrollTimer.current);
     scrollTimer.current = setTimeout(() => {
-      const index = clamp(
-        Math.round(latestOffset.current / WHEEL_ITEM_HEIGHT),
-        0,
-        Math.max(0, values.length - 1),
-      );
-      const next = values[index];
-      if (next && next !== selected) onSelect(next);
+      commitOffset(latestOffset.current);
     }, 140);
+  }
+
+  function handleMomentumEnd(event: any) {
+    const rawOffset = Number(event?.nativeEvent?.contentOffset?.y ?? latestOffset.current);
+    if (Number.isFinite(rawOffset)) {
+      if (scrollTimer.current) clearTimeout(scrollTimer.current);
+      latestOffset.current = rawOffset;
+      commitOffset(rawOffset);
+    }
   }
 
   return (
@@ -113,6 +129,7 @@ function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelCo
           contentContainerStyle={styles.wheelContent}
           onScroll={handleScroll}
           scrollEventThrottle={16}
+          onMomentumScrollEnd={handleMomentumEnd}
         >
           {values.map((item) => {
             const active = item === selected;
