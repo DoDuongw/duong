@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Button, Notice, StateView, Text } from "../../components";
-import { colors, spacing, typography, radius } from "../../theme";
+import { colors, radius } from "../../theme";
 import { getNotificationHistory } from "../../services/diem_cuoi";
 import type { NotificationHistoryItem } from "../../types";
 import { formatDateTime } from "../../utils/ngay_gio";
