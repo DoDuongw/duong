@@ -22,14 +22,14 @@ import { Text, DateField, isValidYmd } from '../components';
 type IconName = keyof typeof Ionicons.glyphMap;
 type Audience = 'elder' | 'family';
 
-const NAVY = '#0C4A6E';
+const NAVY = colors.primaryDark;
 const PRIMARY = colors.primary || '#0284C7';
 const INK = colors.text || '#0F172A';
 const MUTED = colors.muted || '#475569';
 const BORDER = colors.border || '#E2E8F0';
 const BG = colors.bg || '#F8FAFC';
-const TINT = '#E8F3FB';
-const SUCCESS = '#16A34A';
+const TINT = colors.primarySoft;
+const SUCCESS = colors.success;
 const WHITE = '#FFFFFF';
 
 const AUDIENCES: Record<
@@ -634,7 +634,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   brandText: { color: WHITE, fontSize: 19, fontWeight: '800', letterSpacing: -0.4 },
-  brandCaption: { color: '#BAE6FD', fontSize: 8, fontWeight: '800', letterSpacing: 1, marginTop: 2 },
+  brandCaption: { color: '#D6EAE0', fontSize: 8, fontWeight: '800', letterSpacing: 1, marginTop: 2 },
   topLogin: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
   topLoginText: { color: WHITE, fontSize: 13, fontWeight: '700' },
   heroPill: {
@@ -648,9 +648,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.11)',
     marginBottom: 10,
   },
-  heroPillText: { color: '#BAE6FD', fontSize: 10, fontWeight: '800', letterSpacing: 0.8 },
+  heroPillText: { color: '#D6EAE0', fontSize: 10, fontWeight: '800', letterSpacing: 0.8 },
   heroTitle: { color: WHITE, fontSize: 30, lineHeight: 37, fontWeight: '900', letterSpacing: -0.8, marginBottom: 8 },
-  heroTitleAccent: { color: '#7DD3FC' },
+  heroTitleAccent: { color: '#B8DCCB' },
   heroDescription: { color: '#D5EAF5', fontSize: 14, lineHeight: 21, marginBottom: 14 },
   heroActions: { gap: 10 },
   primaryButton: {
@@ -818,7 +818,7 @@ const styles = StyleSheet.create({
   sectionDescriptionLight: { color: '#D5EAF5' },
 
   benefitSection: {
-    backgroundColor: '#EEF6FB',
+    backgroundColor: '#EAF3ED',
     borderRadius: 16,
     marginHorizontal: 16,
     paddingHorizontal: 12,
@@ -829,12 +829,12 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: 'auto',
   },
-  audienceTabs: { flexDirection: 'row', backgroundColor: '#DCE8F0', borderRadius: 12, padding: 3, gap: 4, marginTop: 10 },
+  audienceTabs: { flexDirection: 'row', backgroundColor: '#DCEBE2', borderRadius: 12, padding: 3, gap: 4, marginTop: 10 },
   audienceTab: { flex: 1, minHeight: 42, borderRadius: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 5 },
   audienceTabActive: { backgroundColor: NAVY },
   audienceTabText: { color: MUTED, fontSize: 12, fontWeight: '700' },
   audienceTabTextActive: { color: WHITE },
-  benefitList: { backgroundColor: WHITE, borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: '#DCE8F0', marginTop: 10 },
+  benefitList: { backgroundColor: WHITE, borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: '#DCEBE2', marginTop: 10 },
   benefitItem: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#EDF2F6' },
   benefitIcon: { width: 38, height: 38, borderRadius: 11, backgroundColor: TINT, alignItems: 'center', justifyContent: 'center' },
   benefitCopy: { flex: 1 },
@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
   stepItem: { flexDirection: 'row', gap: 12, minHeight: 72 },
   stepRail: { width: 40, alignItems: 'center' },
   stepIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: NAVY, alignItems: 'center', justifyContent: 'center', zIndex: 1 },
-  stepConnector: { flex: 1, width: 2, backgroundColor: '#C6DCE9', marginVertical: 2 },
+  stepConnector: { flex: 1, width: 2, backgroundColor: '#C6DCCF', marginVertical: 2 },
   stepContent: { flex: 1, paddingTop: 1, paddingBottom: 12 },
   stepTitle: { color: INK, fontSize: 15, fontWeight: '800', marginBottom: 2 },
   stepText: { color: MUTED, fontSize: 13, lineHeight: 19 },
