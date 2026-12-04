@@ -5,7 +5,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, Button, StateView, Notice, Segmented, HistoryPanel, Text } from "../../components";
+import { Button, StateView, Notice, Segmented, HistoryPanel, Text } from "../../components";
 import { colors, spacing, typography, radius } from "../../theme";
 import { discontinueMedication, listMedications } from "../../services/diem_cuoi";
 import { useOwnerView } from "../../hooks/useXemChuSoHuu";
