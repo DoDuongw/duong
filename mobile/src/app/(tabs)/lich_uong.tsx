@@ -14,7 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, StateView, Button, Notice, ReasonDialog, Text } from "../../components";
+import { StateView, Button, Notice, ReasonDialog, Text } from "../../components";
 import { colors, spacing, typography } from "../../theme";
 import { useAuth } from "../../hooks/useXacThuc";
 import { useOwnerView } from "../../hooks/useXemChuSoHuu";
