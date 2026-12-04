@@ -9,6 +9,7 @@ import { colors, spacing, typography, radius } from "../theme";
 import { updateProfile } from "../services/diem_cuoi";
 import { isValidYmd } from "../components/TruongNgay";
 import { isInternalMedEmail } from "../services/firebase";
+import { todayYmd } from "../utils/ngay_gio";
 
 export default function PersonalInfoScreen() {
   const { user, profile, refreshProfile, timezone: ctxTimezone } = useAuth();
@@ -111,7 +112,7 @@ export default function PersonalInfoScreen() {
           <Text style={styles.helper}>Dùng để người thân liên hệ; có thể để trống nếu không muốn khai.</Text>
           <Text style={styles.label}>Địa chỉ</Text>
           <Input value={address} onChangeText={setAddress} placeholder="Số nhà, đường, quận/huyện..." />
-          <DateField label="Ngày sinh" value={dateOfBirth} onChange={setDateOfBirth} />
+          <DateField label="Ngày sinh" value={dateOfBirth} onChange={setDateOfBirth} maxDate={todayYmd(timezone)} />
           <Text style={styles.helper}>Ngày sinh là thông tin bắt buộc và không được lớn hơn ngày hiện tại.</Text>
         </Section>
 
