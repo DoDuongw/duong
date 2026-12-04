@@ -107,22 +107,85 @@ export default function DoseDetailScreen() {
           <View style={{ width: 40 }} />
         </View>
 
-        <Card style={[styles.infoCard, !final && canAct ? styles.infoHighlight : null]}>
-          {dose.anh_url ? <Image source={{ uri: dose.anh_url }} style={styles.medImage} resizeMode="cover" /> : null}
-          <Text style={styles.medName}>{dose.ten_thuoc ?? '(thuốc đã xóa)'}</Text>
-          {dose.lieu_luong ? <Text style={styles.rowText}>Liều: {dose.lieu_luong}</Text> : null}
-          <Text style={styles.rowText}>
-            <Text style={styles.bold}>Giờ uống: </Text>
-            {formatDateTime(dose.thoi_gian_du_kien, viewTimezone)}
-          </Text>
-          {dose.huong_dan ? <Text style={styles.muted}>Hướng dẫn: {dose.huong_dan}</Text> : null}
-          {dose.thoi_gian_xac_nhan ? <Text style={styles.rowText}>Đã xác nhận lúc: {formatDateTime(dose.thoi_gian_xac_nhan, viewTimezone)}</Text> : null}
-          {dose.ly_do_khong_uong ? <Text style={styles.rowText}>Lý do không thể uống: {dose.ly_do_khong_uong}</Text> : null}
-          {dose.hoan_den ? <Text style={styles.rowText}>Nhắc lại lúc: {formatDateTime(dose.hoan_den, viewTimezone)}</Text> : null}
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{statusLabel}{dose.xac_nhan_tre ? ' (muộn)' : ''}</Text>
+        <View style={styles.doseHero}>
+          <View style={styles.doseHeroTop}>
+            <View style={styles.heroEyebrowRow}>
+              <View style={styles.heroDot} />
+              <Text style={styles.heroEyebrow}>CHI TIẾT LẦN UỐNG</Text>
+            </View>
+            <View style={styles.heroStatus}>
+              <Text style={styles.heroStatusText}>{statusLabel}{dose.xac_nhan_tre ? " (muộn)" : ""}</Text>
+            </View>
           </View>
-        </Card>
+          <View style={styles.heroMedicineRow}>
+            <View style={styles.heroImageWrap}>
+              {dose.anh_url ? (
+                <Image source={{ uri: dose.anh_url }} style={styles.medImage} resizeMode="cover" />
+              ) : (
+                <Ionicons name="medkit-outline" size={32} color="#DDEFE5" />
+              )}
+            </View>
+            <View style={styles.heroMedicineCopy}>
+              <Text style={styles.medName}>{dose.ten_thuoc ?? "(thuốc đã xóa)"}</Text>
+              <Text style={styles.heroDoseText}>{dose.lieu_luong || "Liều dùng theo lịch"}</Text>
+            </View>
+          </View>
+          <View style={styles.timeHero}>
+            <View style={styles.timeHeroIcon}>
+              <Ionicons name="alarm-outline" size={20} color="#FFFFFF" />
+            </View>
+            <View style={styles.timeHeroCopy}>
+              <Text style={styles.timeHeroLabel}>THỜI GIAN DỰ KIẾN</Text>
+              <Text style={styles.timeHeroValue}>{formatDateTime(dose.thoi_gian_du_kien, viewTimezone)}</Text>
+            </View>
+          </View>
+        </View>
+
+        <View style={styles.detailPanel}>
+          <View style={styles.panelHeading}>
+            <View style={styles.panelHeadingIcon}>
+              <Ionicons name="document-text-outline" size={19} color={colors.primary} />
+            </View>
+            <View style={styles.panelHeadingCopy}>
+              <Text style={styles.panelTitle}>Thông tin liều thuốc</Text>
+              <Text style={styles.panelSubtitle}>Hướng dẫn và trạng thái ghi nhận</Text>
+            </View>
+          </View>
+          {dose.huong_dan ? (
+            <View style={styles.instructionBox}>
+              <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+              <Text style={styles.instructionText}>{dose.huong_dan}</Text>
+            </View>
+          ) : null}
+          {dose.thoi_gian_xac_nhan ? (
+            <View style={styles.detailRow}>
+              <View style={styles.detailRowIcon}>
+                <Ionicons name="checkmark-circle-outline" size={17} color={colors.success} />
+              </View>
+              <View style={styles.detailRowCopy}>
+                <Text style={styles.detailLabel}>Thời gian xác nhận</Text>
+                <Text style={styles.detailValue}>{formatDateTime(dose.thoi_gian_xac_nhan, viewTimezone)}</Text>
+              </View>
+            </View>
+          ) : null}
+          {dose.hoan_den ? (
+            <View style={styles.detailRow}>
+              <View style={styles.detailRowIcon}>
+                <Ionicons name="time-outline" size={17} color={colors.warning} />
+              </View>
+              <View style={styles.detailRowCopy}>
+                <Text style={styles.detailLabel}>Thời gian nhắc lại</Text>
+                <Text style={styles.detailValue}>{formatDateTime(dose.hoan_den, viewTimezone)}</Text>
+              </View>
+            </View>
+          ) : null}
+          {dose.ly_do_khong_uong ? (
+            <View style={styles.reasonBox}>
+              <Text style={styles.reasonLabel}>Lý do không thể uống</Text>
+              <Text style={styles.reasonText}>{dose.ly_do_khong_uong}</Text>
+            </View>
+          ) : null}
+        </View>
 
         {success ? (
           <Card style={styles.successCard}>
@@ -146,8 +209,11 @@ export default function DoseDetailScreen() {
           </Card>
         ) : (
           <View style={styles.actions}>
-            <Button block loading={busy && !reasonOpen} disabled={busy} onPress={() => void run(() => confirmDose(dose.id, newClientRequestId()), 'Đã xác nhận uống thuốc')}>
-              Đã uống
+            <Text style={styles.actionsTitle}>Thao tác xác nhận</Text>
+            <Text style={styles.actionsHint}>Chọn đúng tình trạng thực tế của lần uống này.</Text>
+            <Button block loading={busy && !reasonOpen} disabled={busy} onPress={() => void run(() => confirmDose(dose.id, newClientRequestId()), "Đã xác nhận uống thuốc")}>
+              <Ionicons name="checkmark-circle-outline" size={20} color="#FFFFFF" />
+              <Text style={styles.actionButtonText}>Đã uống thuốc</Text>
             </Button>
             <Button
               block
@@ -156,7 +222,7 @@ export default function DoseDetailScreen() {
               onPress={() => void run(() => snoozeDose(dose.id), snoozeMessage)}
               style={styles.actionBtn}
             >
-              {snoozeLeft > 0 ? `Nhắc lại sau (${snoozeLeft} lần còn lại)` : 'Nhắc lại sau'}
+              {snoozeLeft > 0 ? "Nhắc lại sau (" + snoozeLeft + " lần còn lại)" : "Nhắc lại sau"}
             </Button>
             {snoozeLeft <= 0 ? <Text style={styles.mutedSmall}>Đã nhắc lại tối đa {snoozeMax} lần cho lần uống này.</Text> : null}
             <Button
@@ -193,26 +259,55 @@ export default function DoseDetailScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: spacing.lg },
-  backBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 20, fontWeight: '800', color: colors.text },
-  infoCard: { marginBottom: spacing.md },
-  infoHighlight: { borderColor: '#f0c98a', borderWidth: 2, backgroundColor: '#fffcf2' },
-  medImage: { width: '100%', height: 160, borderRadius: 12, backgroundColor: colors.surface2, marginBottom: spacing.sm },
-  medName: { ...typography.h2, color: colors.text, marginBottom: spacing.xs },
-  rowText: { ...typography.body, color: colors.text, marginTop: 4 },
-  bold: { fontWeight: '700' },
+  scroll: { width: "100%", maxWidth: 700, alignSelf: "center", padding: 18, paddingBottom: 42 },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 17 },
+  backBtn: { width: 43, height: 43, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
+  title: { color: colors.text, fontSize: 20, fontWeight: "900" },
+  doseHero: { backgroundColor: colors.primaryDark, borderRadius: 23, padding: 19, marginBottom: 15 },
+  doseHeroTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
+  heroEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 7 },
+  heroDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#B7DCC8" },
+  heroEyebrow: { color: "#D8E9DF", fontSize: 10, fontWeight: "900", letterSpacing: 1.2 },
+  heroStatus: { backgroundColor: "rgba(255,255,255,0.14)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 6 },
+  heroStatusText: { color: "#FFFFFF", fontSize: 11, fontWeight: "800" },
+  heroMedicineRow: { flexDirection: "row", alignItems: "center", gap: 14, marginTop: 19 },
+  heroImageWrap: { width: 69, height: 69, borderRadius: 20, backgroundColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  medImage: { width: "100%", height: "100%" },
+  heroMedicineCopy: { flex: 1 },
+  medName: { color: "#FFFFFF", fontSize: 21, lineHeight: 28, fontWeight: "900" },
+  heroDoseText: { color: "#DCEBE2", fontSize: 14, fontWeight: "700", marginTop: 5 },
+  timeHero: { flexDirection: "row", alignItems: "center", gap: 11, marginTop: 20, padding: 13, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.11)" },
+  timeHeroIcon: { width: 39, height: 39, borderRadius: 13, backgroundColor: "rgba(255,255,255,0.13)", alignItems: "center", justifyContent: "center" },
+  timeHeroCopy: { flex: 1 },
+  timeHeroLabel: { color: "#C6DFD1", fontSize: 9, letterSpacing: 1.1, fontWeight: "900" },
+  timeHeroValue: { color: "#FFFFFF", fontSize: 15, lineHeight: 21, fontWeight: "800", marginTop: 3 },
+  detailPanel: { backgroundColor: colors.surface, borderRadius: 21, borderWidth: 1, borderColor: colors.border, padding: 17, marginBottom: 15 },
+  panelHeading: { flexDirection: "row", alignItems: "center", gap: 10, paddingBottom: 12, marginBottom: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  panelHeadingIcon: { width: 38, height: 38, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  panelHeadingCopy: { flex: 1 },
+  panelTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  panelSubtitle: { color: colors.muted, fontSize: 11, marginTop: 2 },
+  instructionBox: { flexDirection: "row", alignItems: "flex-start", gap: 8, backgroundColor: colors.primarySoft, borderRadius: 13, padding: 12, marginBottom: 10 },
+  instructionText: { flex: 1, color: colors.primaryDark, fontSize: 13, lineHeight: 19, fontWeight: "600" },
+  detailRow: { flexDirection: "row", alignItems: "center", gap: 9, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  detailRowIcon: { width: 32, height: 32, borderRadius: 11, backgroundColor: colors.surface2, alignItems: "center", justifyContent: "center" },
+  detailRowCopy: { flex: 1 },
+  detailLabel: { color: colors.muted, fontSize: 11, fontWeight: "700" },
+  detailValue: { color: colors.text, fontSize: 13, fontWeight: "800", marginTop: 3 },
+  reasonBox: { backgroundColor: colors.dangerSoft, borderRadius: 13, padding: 12, marginTop: 10 },
+  reasonLabel: { color: colors.danger, fontSize: 12, fontWeight: "900" },
+  reasonText: { color: colors.text, fontSize: 13, lineHeight: 19, marginTop: 4 },
   muted: { ...typography.bodySm, color: colors.muted, marginTop: 4 },
   mutedSmall: { ...typography.caption, color: colors.muted, marginTop: 4 },
-  badge: { alignSelf: 'flex-start', marginTop: spacing.sm, backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border, borderRadius: 999, paddingHorizontal: spacing.sm, paddingVertical: 4 },
-  badgeText: { ...typography.bodySm, fontWeight: '700', color: colors.text },
-  successCard: { marginBottom: spacing.md, backgroundColor: '#f0fdf4', borderColor: '#86efac' },
-  successText: { ...typography.body, color: '#166534', fontWeight: '700' },
-  errorCard: { marginBottom: spacing.md, backgroundColor: '#fef2f2', borderColor: '#fca5a5' },
-  errorText: { ...typography.body, color: '#991b1b' },
+  successCard: { marginBottom: spacing.md, backgroundColor: colors.successSoft, borderColor: "#C9E4D2" },
+  successText: { ...typography.body, color: colors.success, fontWeight: "800" },
+  errorCard: { marginBottom: spacing.md, backgroundColor: colors.dangerSoft, borderColor: "#F0CECE" },
+  errorText: { ...typography.body, color: "#8F3838" },
   noticeCard: { marginBottom: spacing.md },
-  noticeTitle: { ...typography.body, fontWeight: '800', color: colors.text, marginBottom: 4 },
-  actions: { gap: 0 },
+  noticeTitle: { ...typography.body, fontWeight: "900", color: colors.text, marginBottom: 4 },
+  actions: { gap: 0, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 15 },
+  actionsTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  actionsHint: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 3, marginBottom: 13 },
+  actionButtonText: { color: "#FFFFFF", fontSize: 15, fontWeight: "900" },
   actionBtn: { marginTop: spacing.sm },
 });
