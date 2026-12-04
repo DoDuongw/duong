@@ -581,8 +581,8 @@ const styles = StyleSheet.create({
   inviteCard: {
     marginTop: spacing.sm,
     borderWidth: 1,
-    borderColor: '#b9d5ea',
-    backgroundColor: colors.primarySoft || '#eef6fc',
+    borderColor: colors.border,
+    backgroundColor: colors.primarySoft,
     borderRadius: radius.md,
     padding: spacing.md,
     alignItems: 'center',

@@ -1,5 +1,11 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, TouchableOpacityProps, ActivityIndicator } from 'react-native';
+import {
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  TouchableOpacityProps,
+  ActivityIndicator,
+} from 'react-native';
 import { colors, radius, spacing, typography } from '../theme';
 import { useFontScale } from '../store/co_chu';
 
@@ -11,45 +17,67 @@ interface ButtonProps extends TouchableOpacityProps {
   children: React.ReactNode;
 }
 
-/** Normalize children so raw strings/numbers are never direct children of the pressable (RN View). */
+/** Keep plain text children safe inside React Native touchables. */
 function renderChildren(children: React.ReactNode, textStyle: any): React.ReactNode {
   if (children == null || typeof children === 'boolean') return null;
+
   if (typeof children === 'string' || typeof children === 'number') {
     return <Text style={textStyle}>{children}</Text>;
   }
+
   if (Array.isArray(children)) {
-    const nodes = children.map((child, i) => {
+    return children.map((child, index) => {
       if (child == null || typeof child === 'boolean') return null;
+
       if (typeof child === 'string' || typeof child === 'number') {
-        return <Text key={i} style={textStyle}>{child}</Text>;
+        return <Text key={index} style={textStyle}>{child}</Text>;
       }
+
       return child;
     });
-    return nodes;
   }
+
   return children;
 }
 
-export function Button({ variant = 'primary', size = 'lg', loading, block, disabled, children, style, ...props }: ButtonProps) {
+export function Button({
+  variant = 'primary',
+  size = 'lg',
+  loading,
+  block,
+  disabled,
+  children,
+  style,
+  ...props
+}: ButtonProps) {
   const { multiplier } = useFontScale();
   const fontSize = Math.round((typography.body.fontSize ?? 18) * multiplier);
-  const textStyle = [styles.text, styles[`${variant}Text` as const] as any, { fontSize }];
+  const textStyle = [
+    styles.text,
+    styles[`${variant}Text` as const],
+    { fontSize },
+  ];
+
+  const spinnerColor =
+    variant === 'primary' || variant === 'danger' ? '#FFFFFF' : colors.primary;
+
   return (
     <TouchableOpacity
       style={[
         styles.base,
         styles[variant],
         styles[size],
-        block && { alignSelf: 'stretch' },
+        block && styles.block,
         (disabled || loading) && styles.disabled,
         style,
       ]}
       disabled={disabled || loading}
-      activeOpacity={0.8}
+      activeOpacity={0.82}
+      accessibilityRole="button"
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? '#fff' : colors.primary} />
+        <ActivityIndicator color={spinnerColor} />
       ) : (
         renderChildren(children, textStyle)
       )}
@@ -60,18 +88,21 @@ export function Button({ variant = 'primary', size = 'lg', loading, block, disab
 const styles = StyleSheet.create({
   base: {
     minHeight: 56,
-    borderRadius: radius.sm,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
     paddingHorizontal: spacing.xl,
+  },
+  block: {
+    alignSelf: 'stretch',
   },
   primary: {
     backgroundColor: colors.primary,
   },
   secondary: {
     backgroundColor: colors.surface,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.border,
   },
   ghost: {
@@ -81,10 +112,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.danger,
   },
   md: {
-    minHeight: 48,
+    minHeight: 50,
   },
   lg: {
-    minHeight: 56,
+    minHeight: 58,
   },
   disabled: {
     opacity: 0.5,
@@ -94,15 +125,15 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   primaryText: {
-    color: '#fff',
+    color: '#FFFFFF',
   },
   secondaryText: {
-    color: colors.primary,
+    color: colors.primaryDark,
   },
   ghostText: {
-    color: colors.primary,
+    color: colors.primaryDark,
   },
   dangerText: {
-    color: '#fff',
+    color: '#FFFFFF',
   },
 });

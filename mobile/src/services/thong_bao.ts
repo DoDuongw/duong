@@ -40,7 +40,7 @@ export async function configureNotifications(): Promise<void> {
         sound: 'default',
         enableVibrate: true,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#12659c',
+        lightColor: '#477C69',
       });
       await Notifications.setNotificationChannelAsync('med-reminders', {
         name: 'Nhắc uống thuốc',
@@ -48,7 +48,7 @@ export async function configureNotifications(): Promise<void> {
         sound: 'default',
         enableVibrate: true,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#12659c',
+        lightColor: '#477C69',
       });
       // Channel mới: Android giữ nguyên importance/sound của channel đã tạo,
       // nên đổi id để bản cài cũ vẫn nhận được cấu hình heads-up + âm thanh.
@@ -58,7 +58,7 @@ export async function configureNotifications(): Promise<void> {
         sound: 'default',
         vibrationPattern: [0, 250, 250, 250],
         enableVibrate: true,
-        lightColor: '#12659c',
+        lightColor: '#477C69',
       });
     }
     await Notifications.setNotificationCategoryAsync(
