@@ -111,8 +111,8 @@ function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelCo
           bounces={false}
           nestedScrollEnabled
           contentContainerStyle={styles.wheelContent}
-          onMomentumScrollEnd={finishScroll}
-          onScrollEndDrag={finishScroll}
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
         >
           {values.map((item) => {
             const active = item === selected;
