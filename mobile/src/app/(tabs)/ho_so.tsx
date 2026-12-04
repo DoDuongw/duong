@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useAuth } from "../../hooks/useXacThuc";
 import { Button, Text } from "../../components";
-import { colors, spacing, typography, radius } from "../../theme";
+import { colors, radius } from "../../theme";
 import { isInternalMedEmail } from "../../services/firebase";
 
 interface MenuItem {
