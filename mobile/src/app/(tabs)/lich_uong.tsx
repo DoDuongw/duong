@@ -9,6 +9,7 @@ import {
   Platform,
   Image,
   Pressable,
+  useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
@@ -64,6 +65,8 @@ function monthTitle(y: number, m: number) {
 }
 
 export default function ScheduleScreen() {
+  const { width } = useWindowDimensions();
+  const wide = width >= 900;
   const { timezone } = useAuth();
   const { ownerId, isViewingOther, ownerName, ownerTimezone } = useOwnerView();
   const viewTimezone = ownerTimezone ?? timezone;
@@ -251,10 +254,11 @@ export default function ScheduleScreen() {
     return colors.primary;
   }
 
+
   return (
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[styles.scroll, wide && styles.scrollWide]}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -265,16 +269,18 @@ export default function ScheduleScreen() {
             tintColor={colors.primary}
           />
         }
+        showsVerticalScrollIndicator={false}
       >
         <View style={styles.pageHeader}>
-          <View>
-            <Text style={styles.pageTitle}>{isViewingOther ? `Lịch của ${ownerName}` : "Lịch"}</Text>
+          <View style={styles.headerCopy}>
+            <Text style={styles.eyebrow}>KẾ HOẠCH ĐIỀU TRỊ</Text>
+            <Text style={styles.pageTitle}>{isViewingOther ? "Lịch uống thuốc gia đình" : "Lịch uống thuốc"}</Text>
             <Text style={styles.pageSub}>
-              {isViewingOther ? "Chỉ xem — không thay đổi được" : "Chọn ngày để xem và xử lý lần uống thuốc"}
+              {isViewingOther ? "Đang xem lịch của " + ownerName + " · Chỉ xem" : "Chọn ngày để theo dõi và xác nhận các liều thuốc."}
             </Text>
           </View>
           <View style={styles.headerIcon}>
-            <Ionicons name="calendar" size={26} color={colors.primary} />
+            <Ionicons name="calendar-outline" size={27} color={colors.primary} />
           </View>
         </View>
 
@@ -283,13 +289,30 @@ export default function ScheduleScreen() {
             <Text style={{ color: colors.text }}>
               Đang xem lịch của {ownerName}. Bạn chỉ xem được, không thay đổi được lịch uống thuốc.
             </Text>
-            <Button variant="ghost" style={{ marginTop: 8, minHeight: 44 }} onPress={() => router.push("/nguoi_than")}>
-              ← Về danh sách người thân
+            <Button variant="ghost" size="md" style={styles.returnButton} onPress={() => router.push("/nguoi_than")}>
+              Về danh sách người thân
             </Button>
           </Notice>
         ) : null}
 
-        <Card style={styles.calendarCard}>
+        <View style={[styles.calendarCard, wide && styles.calendarCardWide]}>
+          <View style={styles.calendarHeading}>
+            <View>
+              <Text style={styles.sectionEyebrow}>LỊCH THEO THÁNG</Text>
+              <Text style={styles.sectionTitle}>Chọn ngày</Text>
+              <Text style={styles.calendarCaption}>
+                {monthLoading
+                  ? "Đang tải lịch tháng…"
+                  : monthSummary.total > 0
+                    ? monthSummary.total + " lần uống · " + monthSummary.confirmed + " đã hoàn thành"
+                    : "Chưa có lần uống trong tháng"}
+              </Text>
+            </View>
+            <Button variant="secondary" size="md" onPress={goToday} style={styles.todayButton}>
+              Hôm nay
+            </Button>
+          </View>
+
           <View style={styles.monthRow}>
             <Pressable
               onPress={() => changeMonth(-1)}
@@ -297,17 +320,10 @@ export default function ScheduleScreen() {
               accessibilityRole="button"
               accessibilityLabel="Tháng trước"
             >
-              <Ionicons name="chevron-back" size={24} color={colors.primary} />
+              <Ionicons name="chevron-back" size={21} color={colors.primary} />
             </Pressable>
             <View style={styles.monthCenter}>
               <Text style={styles.monthTitle}>{monthTitle(viewYear, viewMonth)}</Text>
-              <Text style={styles.monthSub}>
-                {monthLoading
-                  ? "Đang tải lịch tháng…"
-                  : monthSummary.total > 0
-                    ? `${monthSummary.total} lần uống • ${monthSummary.confirmed} đã uống`
-                    : "Chưa có lần uống trong tháng"}
-              </Text>
             </View>
             <Pressable
               onPress={() => changeMonth(1)}
@@ -315,30 +331,21 @@ export default function ScheduleScreen() {
               accessibilityRole="button"
               accessibilityLabel="Tháng sau"
             >
-              <Ionicons name="chevron-forward" size={24} color={colors.primary} />
+              <Ionicons name="chevron-forward" size={21} color={colors.primary} />
             </Pressable>
           </View>
 
-          <View style={styles.todayRow}>
-            <Button variant="secondary" size="md" onPress={goToday} style={styles.todayBtn}>
-              Hôm nay
-            </Button>
-            <Text style={styles.todayHint}>{formatTimezoneLabel(viewTimezone)}</Text>
-          </View>
-
           <View style={styles.weekRow}>
-            {WEEKDAYS.map((w) => (
-              <Text key={w} style={styles.weekday}>
-                {w}
-              </Text>
+            {WEEKDAYS.map((weekday) => (
+              <Text key={weekday} style={styles.weekday}>{weekday}</Text>
             ))}
           </View>
 
           <View style={styles.calendarGrid}>
             {calendarCells.map((day, index) => {
-              if (day === null) return <View key={`blank-${index}`} style={styles.dayCell} />;
+              if (day === null) return <View key={"blank-" + index} style={styles.dayCell} />;
               const cellDate = ymd(viewYear, viewMonth, day);
-              const isSelected = cellDate === effectiveDate;
+              const selected = cellDate === effectiveDate;
               const isTodayCell = cellDate === today;
               const item = monthDays[cellDate];
               const dotColor = dayDotColor(item);
@@ -346,197 +353,221 @@ export default function ScheduleScreen() {
                 <Pressable
                   key={cellDate}
                   onPress={() => chooseDay(day)}
-                  style={[styles.dayCell, isTodayCell && styles.dayToday, isSelected && styles.daySelected]}
+                  style={[
+                    styles.dayCell,
+                    isTodayCell && styles.dayToday,
+                    selected && styles.daySelected,
+                  ]}
                   accessibilityRole="button"
-                  accessibilityLabel={`${formatDisplayDate(cellDate)}${
-                    item?.total ? `, ${item.total} lần uống` : ""
-                  }`}
-                  accessibilityState={{ selected: isSelected }}
+                  accessibilityLabel={formatDisplayDate(cellDate) + (item?.total ? ", " + item.total + " lần uống" : "")}
+                  accessibilityState={{ selected }}
                 >
-                  <Text
-                    style={[
-                      styles.dayText,
-                      isTodayCell && styles.dayTodayText,
-                      isSelected && styles.daySelectedText,
-                    ]}
-                  >
+                  <Text style={[
+                    styles.dayText,
+                    isTodayCell && styles.dayTodayText,
+                    selected && styles.daySelectedText,
+                  ]}>
                     {day}
                   </Text>
                   {dotColor ? (
-                    <View
-                      style={[
-                        styles.dayDot,
-                        { backgroundColor: isSelected ? "#fff" : dotColor },
-                      ]}
-                    />
-                  ) : null}
+                    <View style={[
+                      styles.dayDot,
+                      { backgroundColor: selected ? "#FFFFFF" : dotColor },
+                    ]} />
+                  ) : <View style={styles.dayDotPlaceholder} />}
                 </Pressable>
               );
             })}
           </View>
 
-          <View style={styles.legendRow}>
-            <View style={[styles.legendDot, { backgroundColor: colors.success }]} />
-            <Text style={styles.legendText}>Đã uống đủ</Text>
-            <View style={[styles.legendDot, { backgroundColor: colors.primary }]} />
-            <Text style={styles.legendText}>Còn lại</Text>
-            <View style={[styles.legendDot, { backgroundColor: colors.danger }]} />
-            <Text style={styles.legendText}>Bỏ lỡ / không thể</Text>
+          <View style={styles.calendarFooter}>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: colors.success }]} />
+              <Text style={styles.legendText}>Đã uống đủ</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: colors.primary }]} />
+              <Text style={styles.legendText}>Còn liều</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: colors.danger }]} />
+              <Text style={styles.legendText}>Bỏ lỡ</Text>
+            </View>
           </View>
-        </Card>
+          <Text style={styles.timezoneText}>{formatTimezoneLabel(viewTimezone)}</Text>
+        </View>
 
-        <Card style={styles.selectedCard}>
-          <View style={styles.selectedHeader}>
-            <View style={{ flex: 1 }}>
+        <View style={styles.daySummaryCard}>
+          <View style={styles.daySummaryTop}>
+            <View style={styles.daySummaryCopy}>
+              <Text style={styles.sectionEyebrow}>CHI TIẾT NGÀY</Text>
               <Text style={styles.selectedDate}>{formatDisplayDate(effectiveDate)}</Text>
               <Text style={styles.selectedSub}>
                 {doses.length > 0
-                  ? `${doses.length} lần uống • ${confirmedCount} đã uống • ${remainingCount} chưa uống`
+                  ? doses.length + " lần uống · " + confirmedCount + " đã uống · " + remainingCount + " chưa uống"
                   : "Không có lần uống nào"}
               </Text>
             </View>
             <View style={styles.dayNav}>
-              <Pressable
-                onPress={() => shiftDate(-1)}
-                style={styles.dayNavBtn}
-                accessibilityRole="button"
-                accessibilityLabel="Ngày trước"
-              >
+              <Pressable onPress={() => shiftDate(-1)} style={styles.dayNavBtn} accessibilityRole="button" accessibilityLabel="Ngày trước">
                 <Ionicons name="chevron-back" size={20} color={colors.primary} />
               </Pressable>
-              <Pressable
-                onPress={() => shiftDate(1)}
-                style={styles.dayNavBtn}
-                accessibilityRole="button"
-                accessibilityLabel="Ngày sau"
-              >
+              <Pressable onPress={() => shiftDate(1)} style={styles.dayNavBtn} accessibilityRole="button" accessibilityLabel="Ngày sau">
                 <Ionicons name="chevron-forward" size={20} color={colors.primary} />
               </Pressable>
             </View>
           </View>
+
           {doses.length > 0 ? (
-            <View style={styles.progressTrack}>
-              <View
-                style={[
+            <View style={styles.progressArea}>
+              <View style={styles.progressTrack}>
+                <View style={[
                   styles.progressFill,
-                  { width: `${doses.length ? Math.round((confirmedCount / doses.length) * 100) : 0}%` },
-                ]}
-              />
+                  { width: (Math.round((confirmedCount / doses.length) * 100)) + "%" },
+                ]} />
+              </View>
+              <Text style={styles.progressLabel}>
+                {Math.round((confirmedCount / doses.length) * 100)}% hoàn thành
+              </Text>
             </View>
           ) : null}
+
           {!isToday ? (
-            <Button variant="ghost" size="md" onPress={goToday} style={{ marginTop: spacing.xs }}>
-              Quay về hôm nay
-            </Button>
+            <Pressable onPress={goToday} style={styles.backToday}>
+              <Ionicons name="today-outline" size={16} color={colors.primary} />
+              <Text style={styles.backTodayText}>Quay về hôm nay</Text>
+            </Pressable>
           ) : null}
-        </Card>
+        </View>
 
         {loading ? (
           <StateView state="loading" />
         ) : error ? (
           <StateView state="error" message={error} onRetry={loadDay} />
         ) : doses.length === 0 ? (
-          <Card style={styles.emptyCard}>
-            <Ionicons name="calendar-outline" size={42} color={colors.muted} />
+          <View style={styles.emptyCard}>
+            <View style={styles.emptyIcon}>
+              <Ionicons name="calendar-clear-outline" size={30} color={colors.primary} />
+            </View>
             <Text style={styles.emptyTitle}>Không có lần uống nào</Text>
             <Text style={styles.emptyText}>
               {isToday
                 ? "Hôm nay chưa có lịch uống thuốc. Bạn có thể thêm thuốc mới."
-                : `Ngày ${formatDisplayDate(effectiveDate)} chưa có lần uống nào.`}
+                : "Ngày " + formatDisplayDate(effectiveDate) + " chưa có lần uống nào."}
             </Text>
             {!isViewingOther ? (
-              <Button onPress={() => router.push("/them_thuoc")} style={{ marginTop: spacing.md }}>
-                + Thêm thuốc
+              <Button onPress={() => router.push("/them_thuoc")} style={styles.emptyAction}>
+                Thêm thuốc
               </Button>
             ) : null}
-          </Card>
+          </View>
         ) : (
-          BUOIS.map((b) =>
-            groups[b].length === 0 ? null : (
-              <View key={b} style={styles.group}>
-                <View style={styles.groupHeader}>
-                  <Text style={styles.groupTitle}>
-                    {BUOI_ICON[b]} {BUOI_LABEL[b]}
-                  </Text>
-                  <Text style={styles.groupCount}>{groups[b].length} lần</Text>
-                </View>
-                {groups[b].map((d) => (
-                  <Card key={d.id} style={styles.doseCard}>
-                    <TouchableOpacity
-                      style={styles.doseRow}
-                      onPress={() => {
-                        if (!isViewingOther) router.push(`/lan_uong/${d.id}?returnTo=${encodeURIComponent('/(tabs)/lich_uong')}` as any);
-                      }}
-                      activeOpacity={isViewingOther ? 1 : 0.75}
-                      disabled={isViewingOther}
-                      accessibilityRole="button"
-                    >
-                      <View style={styles.timeBadge}>
-                        <Text style={styles.doseTime}>{formatTime(d.thoi_gian_du_kien, viewTimezone)}</Text>
+          <View style={[styles.scheduleColumns, wide && styles.scheduleColumnsWide]}>
+            <View style={styles.scheduleMain}>
+              <View style={styles.doseListHeading}>
+                <Text style={styles.sectionTitle}>Các lần uống</Text>
+                <Text style={styles.doseListCount}>{doses.length} liều</Text>
+              </View>
+              {BUOIS.map((period) => {
+                if (groups[period].length === 0) return null;
+                return (
+                  <View key={period} style={styles.group}>
+                    <View style={styles.groupHeader}>
+                      <View style={styles.groupIcon}>
+                        <Text style={styles.groupEmoji}>{BUOI_ICON[period]}</Text>
                       </View>
-                      {d.anh_url ? (
-                        <Image source={{ uri: d.anh_url }} style={styles.doseThumb} />
-                      ) : (
-                        <View style={styles.doseThumbPlaceholder}>
-                          <Ionicons name="medkit-outline" size={20} color={colors.primary} />
-                        </View>
-                      )}
-                      <View style={{ flex: 1 }}>
-                        <Text style={styles.doseName}>{d.ten_thuoc || "Thuốc"}</Text>
-                        <Text style={styles.doseMeta}>
-                          {d.lieu_luong ? `${d.lieu_luong} • ` : ""}
-                          {DOSE_STATUS_ICON[d.trang_thai] || ""} {DOSE_STATUS_LABEL[d.trang_thai] || d.trang_thai}
-                          {d.xac_nhan_tre ? " (muộn)" : ""}
-                        </Text>
-                        {d.huong_dan ? (
-                          <Text style={styles.doseInstruction} numberOfLines={1}>
-                            {d.huong_dan}
-                          </Text>
+                      <View style={styles.groupHeadingCopy}>
+                        <Text style={styles.groupTitle}>{BUOI_LABEL[period]}</Text>
+                        <Text style={styles.groupCount}>{groups[period].length} lần uống</Text>
+                      </View>
+                    </View>
+
+                    {groups[period].map((dose) => (
+                      <View key={dose.id} style={styles.doseCard}>
+                        <TouchableOpacity
+                          style={styles.doseRow}
+                          onPress={() => {
+                            if (!isViewingOther) {
+                              router.push(("/lan_uong/" + dose.id + "?returnTo=" +
+                                encodeURIComponent("/(tabs)/lich_uong")) as any);
+                            }
+                          }}
+                          activeOpacity={isViewingOther ? 1 : 0.75}
+                          disabled={isViewingOther}
+                          accessibilityRole="button"
+                        >
+                          <View style={styles.timeBadge}>
+                            <Text style={styles.doseTime}>{formatTime(dose.thoi_gian_du_kien, viewTimezone)}</Text>
+                          </View>
+                          {dose.anh_url ? (
+                            <Image source={{ uri: dose.anh_url }} style={styles.doseThumb} />
+                          ) : (
+                            <View style={styles.doseThumbPlaceholder}>
+                              <Ionicons name="medkit-outline" size={20} color={colors.primary} />
+                            </View>
+                          )}
+                          <View style={styles.doseCopy}>
+                            <Text style={styles.doseName}>{dose.ten_thuoc || "Thuốc"}</Text>
+                            <Text style={styles.doseMeta}>
+                              {dose.lieu_luong ? dose.lieu_luong + " · " : ""}
+                              {DOSE_STATUS_ICON[dose.trang_thai] || ""} {DOSE_STATUS_LABEL[dose.trang_thai] || dose.trang_thai}
+                              {dose.xac_nhan_tre ? " (muộn)" : ""}
+                            </Text>
+                            {dose.huong_dan ? (
+                              <Text style={styles.doseInstruction} numberOfLines={1}>{dose.huong_dan}</Text>
+                            ) : null}
+                          </View>
+                          {!isViewingOther ? <Ionicons name="chevron-forward" size={18} color={colors.muted} /> : null}
+                        </TouchableOpacity>
+
+                        {canAct(dose) ? (
+                          <View style={styles.actionRow}>
+                            <Button size="md" loading={actingId === dose.id} disabled={!!actingId} onPress={() => actConfirm(dose)} style={styles.actionBtn}>
+                              Đã uống
+                            </Button>
+                            <Button variant="secondary" size="md" disabled={!!actingId} onPress={() => actSnooze(dose)} style={styles.actionBtn}>
+                              Hoãn
+                            </Button>
+                            <Button variant="secondary" size="md" disabled={!!actingId} onPress={() => { setCannotTarget(dose); setActionError(null); }} style={styles.actionBtn}>
+                              Không thể
+                            </Button>
+                          </View>
                         ) : null}
                       </View>
-                      {!isViewingOther ? (
-                        <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-                      ) : null}
-                    </TouchableOpacity>
-                    {canAct(d) ? (
-                      <View style={styles.actionRow}>
-                        <Button
-                          size="md"
-                          loading={actingId === d.id}
-                          disabled={!!actingId}
-                          onPress={() => actConfirm(d)}
-                          style={styles.actionBtn}
-                        >
-                          Đã uống
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          size="md"
-                          disabled={!!actingId}
-                          onPress={() => actSnooze(d)}
-                          style={styles.actionBtn}
-                        >
-                          Hoãn
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          size="md"
-                          disabled={!!actingId}
-                          onPress={() => {
-                            setCannotTarget(d);
-                            setActionError(null);
-                          }}
-                          style={styles.actionBtn}
-                        >
-                          Không thể
-                        </Button>
-                      </View>
-                    ) : null}
-                  </Card>
-                ))}
+                    ))}
+                  </View>
+                );
+              })}
+            </View>
+
+            <View style={styles.scheduleSide}>
+              <View style={styles.sideInfoCard}>
+                <View style={styles.sideInfoIcon}>
+                  <Ionicons name="time-outline" size={21} color={colors.primary} />
+                </View>
+                <Text style={styles.sideInfoTitle}>Tổng quan ngày</Text>
+                <View style={styles.sideMetricRow}>
+                  <Text style={styles.sideMetricLabel}>Tổng số liều</Text>
+                  <Text style={styles.sideMetricValue}>{doses.length}</Text>
+                </View>
+                <View style={styles.sideMetricRow}>
+                  <Text style={styles.sideMetricLabel}>Đã uống</Text>
+                  <Text style={[styles.sideMetricValue, { color: colors.success }]}>{confirmedCount}</Text>
+                </View>
+                <View style={styles.sideMetricRow}>
+                  <Text style={styles.sideMetricLabel}>Chưa uống</Text>
+                  <Text style={[styles.sideMetricValue, { color: colors.warning }]}>{remainingCount}</Text>
+                </View>
               </View>
-            ),
-          )
+              <View style={styles.sideNoteCard}>
+                <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
+                <Text style={styles.sideNoteTitle}>Lưu ý</Text>
+                <Text style={styles.sideNoteText}>
+                  Chọn một lần uống để xem chi tiết, hoãn nhắc hoặc ghi nhận tình trạng không thể uống.
+                </Text>
+              </View>
+            </View>
+          </View>
         )}
       </ScrollView>
 
@@ -555,59 +586,96 @@ export default function ScheduleScreen() {
   );
 }
 
+
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  pageHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.md },
-  pageTitle: { fontSize: 28, fontWeight: "900", color: colors.text, marginBottom: 2 },
-  pageSub: { ...typography.bodySm, color: colors.muted },
-  headerIcon: { width: 52, height: 52, borderRadius: 16, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
-  calendarCard: { marginBottom: spacing.md, padding: spacing.sm },
-  monthRow: { flexDirection: "row", alignItems: "center", marginBottom: spacing.xs },
-  monthNavBtn: { width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border },
+  scroll: { width: "100%", maxWidth: 780, alignSelf: "center", padding: 18, paddingBottom: 44 },
+  scrollWide: { maxWidth: 1440, paddingHorizontal: 32, paddingTop: 25 },
+  pageHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, marginBottom: 22 },
+  headerCopy: { flex: 1 },
+  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 5 },
+  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900" },
+  pageSub: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
+  headerIcon: { width: 54, height: 54, borderRadius: 18, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  returnButton: { alignSelf: "flex-start", marginTop: 7 },
+  calendarCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 17, marginBottom: 15 },
+  calendarCardWide: { padding: 23 },
+  calendarHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 15 },
+  sectionEyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.2, marginBottom: 4 },
+  sectionTitle: { color: colors.text, fontSize: 20, lineHeight: 26, fontWeight: "900" },
+  calendarCaption: { color: colors.muted, fontSize: 12, marginTop: 4 },
+  todayButton: { minWidth: 91 },
+  monthRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 },
+  monthNavBtn: { width: 40, height: 40, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface2 },
   monthCenter: { flex: 1, alignItems: "center" },
-  monthTitle: { ...typography.body, fontWeight: "900", color: colors.text },
-  monthSub: { ...typography.caption, color: colors.muted, textAlign: "center", marginTop: 2 },
-  todayRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.sm },
-  todayBtn: { minHeight: 44 },
-  todayHint: { ...typography.caption, color: colors.muted, flexShrink: 1, textAlign: "right", marginLeft: spacing.sm },
-  weekRow: { flexDirection: "row", marginBottom: 2 },
-  weekday: { width: "14.285%", textAlign: "center", ...typography.caption, fontWeight: "800", color: colors.muted },
+  monthTitle: { color: colors.text, fontSize: 17, fontWeight: "900" },
+  weekRow: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: 8, marginBottom: 7 },
+  weekday: { width: "14.285%", textAlign: "center", color: colors.muted, fontSize: 12, fontWeight: "800" },
   calendarGrid: { flexDirection: "row", flexWrap: "wrap" },
-  dayCell: { width: "14.285%", minHeight: 48, alignItems: "center", justifyContent: "center", borderRadius: 12, paddingVertical: 4 },
+  dayCell: { width: "14.285%", minHeight: 49, alignItems: "center", justifyContent: "center", borderRadius: 13, paddingVertical: 5 },
   dayToday: { borderWidth: 1.5, borderColor: colors.primary },
   daySelected: { backgroundColor: colors.primary },
-  dayText: { fontSize: 17, fontWeight: "700", color: colors.text },
+  dayText: { color: colors.text, fontSize: 15, fontWeight: "700" },
   dayTodayText: { color: colors.primaryDark, fontWeight: "900" },
-  daySelectedText: { color: "#fff", fontWeight: "900" },
-  dayDot: { width: 6, height: 6, borderRadius: 3, marginTop: 2 },
-  legendRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: spacing.sm, paddingHorizontal: 4 },
-  legendDot: { width: 8, height: 8, borderRadius: 4 },
-  legendText: { ...typography.caption, color: colors.muted, marginRight: spacing.xs },
-  selectedCard: { marginBottom: spacing.md },
-  selectedHeader: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  selectedDate: { ...typography.body, fontWeight: "900", color: colors.text, textTransform: "capitalize" },
-  selectedSub: { ...typography.bodySm, color: colors.muted, marginTop: 2 },
-  dayNav: { flexDirection: "row", gap: 6 },
-  dayNavBtn: { width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border },
-  progressTrack: { height: 8, borderRadius: 999, backgroundColor: colors.surface2, overflow: "hidden", marginTop: spacing.sm },
-  progressFill: { height: 8, borderRadius: 999, backgroundColor: colors.primary },
-  emptyCard: { alignItems: "center", paddingVertical: spacing.xl },
-  emptyTitle: { ...typography.body, fontWeight: "800", color: colors.text, marginTop: spacing.sm },
-  emptyText: { ...typography.bodySm, color: colors.muted, textAlign: "center", marginTop: 4 },
-  group: { marginBottom: spacing.md },
-  groupHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: spacing.xs, paddingHorizontal: 2 },
-  groupTitle: { ...typography.body, fontWeight: "900", color: colors.text },
-  groupCount: { ...typography.caption, color: colors.muted, fontWeight: "700" },
-  doseCard: { marginBottom: spacing.sm },
-  doseRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  timeBadge: { minWidth: 58, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 10, backgroundColor: colors.primarySoft, alignItems: "center" },
-  doseTime: { ...typography.bodySm, fontWeight: "900", color: colors.primaryDark },
-  doseThumb: { width: 44, height: 44, borderRadius: 10, backgroundColor: colors.surface2 },
-  doseThumbPlaceholder: { width: 44, height: 44, borderRadius: 10, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
-  doseName: { ...typography.body, fontWeight: "800", color: colors.text },
-  doseMeta: { ...typography.bodySm, color: colors.muted, marginTop: 1 },
-  doseInstruction: { ...typography.caption, color: colors.muted, marginTop: 2 },
-  actionRow: { flexDirection: "row", gap: spacing.xs, marginTop: spacing.sm },
-  actionBtn: { flex: 1 },
+  daySelectedText: { color: "#FFFFFF", fontWeight: "900" },
+  dayDot: { width: 5, height: 5, borderRadius: 3, marginTop: 3 },
+  dayDotPlaceholder: { width: 5, height: 5, marginTop: 3 },
+  calendarFooter: { flexDirection: "row", flexWrap: "wrap", gap: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, marginTop: 8 },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: 5 },
+  legendDot: { width: 7, height: 7, borderRadius: 4 },
+  legendText: { color: colors.muted, fontSize: 11 },
+  timezoneText: { color: colors.muted, fontSize: 11, marginTop: 10, textAlign: "right" },
+  daySummaryCard: { backgroundColor: colors.primaryDark, borderRadius: 20, padding: 18, marginBottom: 21 },
+  daySummaryTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  daySummaryCopy: { flex: 1 },
+  selectedDate: { color: "#FFFFFF", fontSize: 20, fontWeight: "900", textTransform: "capitalize" },
+  selectedSub: { color: "#D7E8DE", fontSize: 12, marginTop: 4 },
+  dayNav: { flexDirection: "row", gap: 7 },
+  dayNavBtn: { width: 39, height: 39, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.13)", alignItems: "center", justifyContent: "center" },
+  progressArea: { marginTop: 15, flexDirection: "row", alignItems: "center", gap: 10 },
+  progressTrack: { flex: 1, height: 8, borderRadius: 8, backgroundColor: "rgba(255,255,255,0.18)", overflow: "hidden" },
+  progressFill: { height: "100%", borderRadius: 8, backgroundColor: "#B6DCC7" },
+  progressLabel: { color: "#E2EFE7", fontSize: 11, fontWeight: "800" },
+  backToday: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 12, alignSelf: "flex-start" },
+  backTodayText: { color: "#FFFFFF", fontSize: 12, fontWeight: "800" },
+  emptyCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 28, alignItems: "center" },
+  emptyIcon: { width: 62, height: 62, borderRadius: 20, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 12 },
+  emptyTitle: { color: colors.text, fontSize: 19, fontWeight: "900" },
+  emptyText: { color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: "center", marginTop: 5 },
+  emptyAction: { marginTop: 16 },
+  scheduleColumns: { gap: 20 },
+  scheduleColumnsWide: { flexDirection: "row", alignItems: "flex-start", gap: 22 },
+  scheduleMain: { flex: 1.35, minWidth: 0 },
+  scheduleSide: { gap: 14 },
+  doseListHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 13 },
+  doseListCount: { color: colors.primaryDark, backgroundColor: colors.primarySoft, borderRadius: radius.full, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 5, fontSize: 12, fontWeight: "800" },
+  group: { marginBottom: 17 },
+  groupHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 9 },
+  groupIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  groupEmoji: { fontSize: 19 },
+  groupHeadingCopy: { flex: 1 },
+  groupTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  groupCount: { color: colors.muted, fontSize: 11, marginTop: 2 },
+  doseCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 17, padding: 13, marginBottom: 9 },
+  doseRow: { flexDirection: "row", alignItems: "center", gap: 10 },
+  timeBadge: { minWidth: 57, paddingVertical: 8, paddingHorizontal: 7, borderRadius: 11, backgroundColor: colors.primarySoft, alignItems: "center" },
+  doseTime: { color: colors.primaryDark, fontSize: 13, fontWeight: "900" },
+  doseThumb: { width: 43, height: 43, borderRadius: 13, backgroundColor: colors.surface2 },
+  doseThumbPlaceholder: { width: 43, height: 43, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  doseCopy: { flex: 1, minWidth: 0 },
+  doseName: { color: colors.text, fontSize: 14, fontWeight: "900" },
+  doseMeta: { color: colors.muted, fontSize: 11, marginTop: 3 },
+  doseInstruction: { color: colors.muted, fontSize: 11, marginTop: 3 },
+  actionRow: { flexDirection: "row", gap: 7, marginTop: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 11 },
+  actionBtn: { flex: 1, minWidth: 0, paddingHorizontal: 6 },
+  sideInfoCard: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 17, minWidth: 260 },
+  sideInfoIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 10 },
+  sideInfoTitle: { color: colors.text, fontSize: 16, fontWeight: "900", marginBottom: 12 },
+  sideMetricRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: colors.border },
+  sideMetricLabel: { color: colors.muted, fontSize: 13 },
+  sideMetricValue: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  sideNoteCard: { backgroundColor: colors.primarySoft, borderRadius: 18, borderWidth: 1, borderColor: "#D7E8DC", padding: 16, minWidth: 260 },
+  sideNoteTitle: { color: colors.primaryDark, fontSize: 14, fontWeight: "900", marginTop: 7 },
+  sideNoteText: { color: colors.muted, fontSize: 12, lineHeight: 19, marginTop: 4 },
 });
+
