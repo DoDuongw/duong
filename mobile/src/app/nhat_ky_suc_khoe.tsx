@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { View, StyleSheet, ScrollView, RefreshControl, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, RefreshControl, Pressable, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Card, Button, Input, StateView, Text, Notice } from "../components";
@@ -22,6 +22,8 @@ const ANSWER_OPTIONS: { value: HealthAnswer; label: string; color: string; bg: s
 
 export default function HealthJournalScreen() {
   const { timezone, user, initializing } = useAuth();
+  const { width } = useWindowDimensions();
+  const wide = width >= 960;
   const params = useLocalSearchParams<{ logId?: string | string[]; answer?: string | string[] }>();
   const autoLogId = Array.isArray(params.logId) ? params.logId[0] : params.logId;
   const autoAnswerParam = Array.isArray(params.answer) ? params.answer[0] : params.answer;
@@ -89,6 +91,8 @@ export default function HealthJournalScreen() {
   );
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const answeredCount = items.filter((item) => !!item.cau_tra_loi).length;
+  const pendingCount = items.length - answeredCount;
 
   function onRefresh() {
     setRefreshing(true);
@@ -115,10 +119,32 @@ export default function HealthJournalScreen() {
             ← Quay lại
           </Button>
         </View>
-        <Text style={styles.pageTitle}>Nhật ký sức khỏe</Text>
-        <Text style={styles.pageSub}>
-          Sau khi bạn xác nhận uống thuốc 10 phút, hệ thống gửi câu hỏi thăm và lưu lại tại đây.
-        </Text>
+        <View style={styles.pageHeader}>
+          <View style={styles.pageHeaderCopy}>
+            <Text style={styles.eyebrow}>THEO DÕI HẰNG NGÀY</Text>
+            <Text style={styles.pageTitle}>Nhật ký sức khỏe</Text>
+            <Text style={styles.pageSub}>
+              Sau khi xác nhận uống thuốc 10 phút, hệ thống sẽ gửi câu hỏi thăm và lưu câu trả lời tại đây.
+            </Text>
+          </View>
+          <View style={styles.headerIcon}>
+            <Text style={styles.headerIconText}>♥</Text>
+          </View>
+        </View>
+        <View style={styles.summaryGrid}>
+          <View style={styles.summaryTile}>
+            <Text style={styles.summaryValue}>{total}</Text>
+            <Text style={styles.summaryLabel}>Tổng nhật ký</Text>
+          </View>
+          <View style={styles.summaryTile}>
+            <Text style={[styles.summaryValue, { color: colors.success }]}>{answeredCount}</Text>
+            <Text style={styles.summaryLabel}>Đã trả lời trang này</Text>
+          </View>
+          <View style={styles.summaryTile}>
+            <Text style={[styles.summaryValue, { color: colors.warning }]}>{pendingCount}</Text>
+            <Text style={styles.summaryLabel}>Chờ phản hồi trang này</Text>
+          </View>
+        </View>
 
         {notice ? (
           <Notice tone={notice.tone} icon={notice.tone === "success" ? "✅" : "⚠️"}>
@@ -139,15 +165,22 @@ export default function HealthJournalScreen() {
           </Card>
         ) : (
           <>
-            <Card style={styles.summaryCard}>
-              <Text style={styles.summaryText}>
-                📝 {total} mục — trang {page}/{totalPages}
-              </Text>
-            </Card>
-
-            {items.map((item) => (
-              <HealthLogCard key={item.id} item={item} timezone={timezone} onAnswered={handleAnswered} />
-            ))}
+            <View style={styles.listHeading}>
+              <View>
+                <Text style={styles.listTitle}>Các lần hỏi thăm</Text>
+                <Text style={styles.listSubtitle}>Trang {page}/{totalPages}</Text>
+              </View>
+              <View style={styles.listCount}>
+                <Text style={styles.listCountText}>{items.length} mục</Text>
+              </View>
+            </View>
+            <View style={[styles.logGrid, wide && styles.logGridWide]}>
+              {items.map((item) => (
+                <View key={item.id} style={[styles.logCardWrap, wide && styles.logCardWrapWide]}>
+                  <HealthLogCard item={item} timezone={timezone} onAnswered={handleAnswered} />
+                </View>
+              ))}
+            </View>
 
             <View style={styles.pagination}>
               <Button variant="secondary" disabled={page <= 1} onPress={() => setPage((p) => Math.max(1, p - 1))} style={styles.pageBtn}>
@@ -274,45 +307,57 @@ function HealthLogCard({
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  header: { marginBottom: 4 },
-  pageTitle: { fontSize: 26, fontWeight: "800", color: colors.text, marginBottom: 4 },
-  pageSub: { ...typography.body, color: colors.muted, marginBottom: spacing.lg },
+  scroll: { width: "100%", maxWidth: 800, alignSelf: "center", padding: 18, paddingBottom: 44 },
+  scrollWide: { maxWidth: 1280, paddingHorizontal: 30, paddingTop: 25 },
+  header: { marginBottom: 6 },
+  pageHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 17 },
+  pageHeaderCopy: { flex: 1 },
+  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.2, marginBottom: 5 },
+  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900" },
+  pageSub: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5, marginBottom: 0 },
+  headerIcon: { width: 58, height: 58, borderRadius: 20, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  headerIconText: { color: colors.primary, fontSize: 30, fontWeight: "900" },
+  summaryGrid: { flexDirection: "row", gap: 10, marginBottom: 18 },
+  summaryTile: { flex: 1, minWidth: 0, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 13 },
+  summaryValue: { color: colors.text, fontSize: 24, fontWeight: "900" },
+  summaryLabel: { color: colors.muted, fontSize: 11, lineHeight: 16, marginTop: 3 },
   summaryCard: { marginBottom: spacing.md },
-  summaryText: { ...typography.body, fontWeight: "700", color: colors.text },
-  empty: { ...typography.body, color: colors.muted, textAlign: "center", fontWeight: "700" },
-  emptyHint: { ...typography.bodySm, color: colors.muted, textAlign: "center", marginTop: 4 },
-  logCard: { marginBottom: spacing.md },
-  logTop: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm, marginBottom: 4 },
+  summaryText: { ...typography.body, fontWeight: "800", color: colors.text },
+  empty: { ...typography.body, color: colors.muted, textAlign: "center", fontWeight: "800" },
+  emptyHint: { ...typography.bodySm, color: colors.muted, textAlign: "center", marginTop: 5 },
+  listHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 4, marginBottom: 13 },
+  listTitle: { color: colors.text, fontSize: 20, fontWeight: "900" },
+  listSubtitle: { color: colors.muted, fontSize: 12, marginTop: 3 },
+  listCount: { backgroundColor: colors.primarySoft, paddingHorizontal: 11, paddingVertical: 6, borderRadius: radius.full },
+  listCountText: { color: colors.primaryDark, fontSize: 11, fontWeight: "800" },
+  logGrid: { gap: 0 },
+  logGridWide: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between" },
+  logCardWrap: { width: "100%" },
+  logCardWrapWide: { width: "48.8%" },
+  logCard: { marginBottom: spacing.md, borderRadius: 19 },
+  logTop: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm, marginBottom: 7 },
   medName: { ...typography.h3, color: colors.text, flex: 1 },
-  statusPill: { borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 3, borderWidth: 1 },
-  statusDone: { backgroundColor: colors.successSoft, borderColor: colors.success },
-  statusPending: { backgroundColor: colors.warningSoft, borderColor: colors.warning },
+  statusPill: { borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 5, borderWidth: 1 },
+  statusDone: { backgroundColor: colors.successSoft, borderColor: "#C9E4D2" },
+  statusPending: { backgroundColor: colors.warningSoft, borderColor: "#EBDDBF" },
   statusText: { ...typography.caption, fontWeight: "800" },
   statusTextDone: { color: colors.success },
   statusTextPending: { color: colors.warning },
-  time: { ...typography.bodySm, color: colors.primaryDark, fontWeight: "700", marginTop: 2 },
-  meta: { ...typography.bodySm, color: colors.muted, marginTop: 2 },
-  question: { ...typography.body, color: colors.text, marginTop: spacing.sm },
-  answerForm: { marginTop: spacing.sm },
-  answerPrompt: { ...typography.bodySm, fontWeight: "700", color: colors.text, marginBottom: 6 },
+  time: { ...typography.bodySm, color: colors.primaryDark, fontWeight: "800", marginTop: 2 },
+  meta: { ...typography.bodySm, color: colors.muted, marginTop: 3 },
+  question: { ...typography.body, color: colors.text, marginTop: spacing.md, backgroundColor: colors.surface2, padding: 12, borderRadius: 13 },
+  answerForm: { marginTop: spacing.md },
+  answerPrompt: { ...typography.bodySm, fontWeight: "800", color: colors.text, marginBottom: 9 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
-  chip: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: 10,
-    borderRadius: radius.full,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  chipText: { ...typography.bodySm, color: colors.text, fontWeight: "600" },
+  chip: { paddingHorizontal: spacing.md, paddingVertical: 10, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  chipText: { ...typography.bodySm, color: colors.text, fontWeight: "700" },
   noteInput: { marginTop: spacing.sm },
   saveBtn: { marginTop: spacing.sm },
   error: { ...typography.bodySm, color: colors.danger, marginTop: spacing.xs },
-  answerBox: { marginTop: spacing.sm, borderWidth: 1.5, borderRadius: radius.md, padding: spacing.md },
-  answerLabel: { ...typography.body, fontWeight: "800" },
-  answerNote: { ...typography.bodySm, color: colors.text, marginTop: 4 },
-  answerAt: { ...typography.caption, color: colors.muted, marginTop: 4 },
-  pagination: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm },
+  answerBox: { marginTop: spacing.md, borderWidth: 1, borderRadius: 15, padding: spacing.md },
+  answerLabel: { ...typography.body, fontWeight: "900" },
+  answerNote: { ...typography.bodySm, color: colors.text, marginTop: 5 },
+  answerAt: { ...typography.caption, color: colors.muted, marginTop: 5 },
+  pagination: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.md },
   pageBtn: { flex: 1 },
 });
