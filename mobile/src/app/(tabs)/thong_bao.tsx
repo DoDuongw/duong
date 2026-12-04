@@ -1,9 +1,9 @@
 import { useCallback, useState } from "react";
-import { View, StyleSheet, ScrollView, RefreshControl, Pressable } from "react-native";
+import { View, StyleSheet, ScrollView, RefreshControl, Pressable, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Card, Button, Notice, StateView, Text } from "../../components";
+import { Button, Notice, StateView, Text } from "../../components";
 import { colors, spacing, typography, radius } from "../../theme";
 import { getNotificationHistory } from "../../services/diem_cuoi";
 import type { NotificationHistoryItem } from "../../types";
@@ -21,17 +21,19 @@ const KIND_META: Record<string, { icon: keyof typeof Ionicons.glyphMap; label: s
   sync: { icon: "sync-outline", label: "Đồng bộ", tone: colors.muted },
 };
 
-function errorLabel(loi: string | null): string {
-  if (!loi) return "Chưa gửi được";
-  if (loi === "no_active_device") return "Chưa có thiết bị nhận thông báo";
-  if (loi === "token_invalid") return "Thiết bị không còn hợp lệ";
-  if (loi === "FIREBASE_NOT_CONFIGURED") return "Máy chủ chưa cấu hình Firebase";
-  if (loi === "DeviceNotRegistered") return "Thiết bị chưa đăng ký nhận push";
-  return loi;
+function errorLabel(error: string | null): string {
+  if (!error) return "Chưa gửi được";
+  if (error === "no_active_device") return "Chưa có thiết bị nhận thông báo";
+  if (error === "token_invalid") return "Thiết bị không còn hợp lệ";
+  if (error === "FIREBASE_NOT_CONFIGURED") return "Máy chủ chưa cấu hình Firebase";
+  if (error === "DeviceNotRegistered") return "Thiết bị chưa đăng ký nhận push";
+  return error;
 }
 
 export default function NotificationsScreen() {
   const { timezone } = useAuth();
+  const { width } = useWindowDimensions();
+  const wide = width >= 900;
   const [items, setItems] = useState<NotificationHistoryItem[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -42,9 +44,9 @@ export default function NotificationsScreen() {
   const load = useCallback(async () => {
     try {
       setError(null);
-      const res = await getNotificationHistory({ page, pageSize: PAGE_SIZE });
-      setItems(res?.items || []);
-      setTotal(res?.total || 0);
+      const result = await getNotificationHistory({ page, pageSize: PAGE_SIZE });
+      setItems(result?.items || []);
+      setTotal(result?.total || 0);
     } catch (e: any) {
       setError(e?.message || "Không thể tải lịch sử thông báo");
     } finally {
@@ -53,20 +55,14 @@ export default function NotificationsScreen() {
     }
   }, [page]);
 
-  useFocusEffect(
-    useCallback(() => {
-      setLoading(true);
-      void load();
-    }, [load]),
-  );
+  useFocusEffect(useCallback(() => {
+    setLoading(true);
+    void load();
+  }, [load]));
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const failedCount = items.filter((item) => item.trang_thai !== "sent").length;
-
-  function onRefresh() {
-    setRefreshing(true);
-    void load();
-  }
+  const sentCount = items.length - failedCount;
 
   function openItem(item: NotificationHistoryItem) {
     if (item.loai === "wellness_check") {
@@ -74,113 +70,158 @@ export default function NotificationsScreen() {
       return;
     }
     if (item.lan_uong_thuoc_id) {
-      router.push(`/lan_uong/${item.lan_uong_thuoc_id}?returnTo=${encodeURIComponent('/(tabs)/thong_bao')}` as any);
+      router.push(("/lan_uong/" + item.lan_uong_thuoc_id + "?returnTo=" +
+        encodeURIComponent("/(tabs)/thong_bao")) as any);
     }
   }
 
   return (
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>
       <ScrollView
-        contentContainerStyle={styles.scroll}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
+        contentContainerStyle={[styles.scroll, wide && styles.scrollWide]}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(); }} tintColor={colors.primary} />}
+        showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.pageTitle}>Thông báo</Text>
-        <Text style={styles.pageSub}>Toàn bộ thông báo push đã được tạo cho bạn, kể cả lần gửi chưa thành công.</Text>
+        <View style={styles.header}>
+          <View style={styles.headerCopy}>
+            <Text style={styles.eyebrow}>TRUNG TÂM CẬP NHẬT</Text>
+            <Text style={styles.pageTitle}>Thông báo</Text>
+            <Text style={styles.pageSub}>Theo dõi lời nhắc thuốc, cảnh báo và những lần hỏi thăm sức khỏe.</Text>
+          </View>
+          <View style={styles.headerIllustration}>
+            <Ionicons name="notifications" size={29} color={colors.primary} />
+          </View>
+        </View>
+
+        <View style={styles.summaryGrid}>
+          <View style={styles.summaryCard}>
+            <View style={styles.summaryIcon}>
+              <Ionicons name="notifications-outline" size={19} color={colors.primary} />
+            </View>
+            <Text style={styles.summaryValue}>{total}</Text>
+            <Text style={styles.summaryLabel}>Tổng thông báo</Text>
+          </View>
+          <View style={styles.summaryCard}>
+            <View style={[styles.summaryIcon, styles.successIcon]}>
+              <Ionicons name="checkmark-circle-outline" size={19} color={colors.success} />
+            </View>
+            <Text style={styles.summaryValue}>{sentCount}</Text>
+            <Text style={styles.summaryLabel}>Đã gửi trong trang</Text>
+          </View>
+          <View style={styles.summaryCard}>
+            <View style={[styles.summaryIcon, styles.warningIcon]}>
+              <Ionicons name="alert-circle-outline" size={19} color={colors.warning} />
+            </View>
+            <Text style={styles.summaryValue}>{failedCount}</Text>
+            <Text style={styles.summaryLabel}>Gửi chưa thành công</Text>
+          </View>
+        </View>
+
+        {failedCount > 0 ? (
+          <View style={styles.warningBlock}>
+            <Notice tone="warning" icon="⚠️">
+              Có {failedCount} thông báo chưa gửi thành công trong trang hiện tại. Kiểm tra quyền thông báo trên thiết bị của bạn.
+            </Notice>
+            <Button variant="secondary" size="md" onPress={() => router.push("/cai_dat" as any)} style={styles.settingsButton}>
+              <Ionicons name="settings-outline" size={18} color={colors.primary} />
+              <Text style={styles.settingsButtonText}>Mở cài đặt thông báo</Text>
+            </Button>
+          </View>
+        ) : null}
+
+        <View style={styles.listHeader}>
+          <View>
+            <Text style={styles.listTitle}>Dòng thời gian</Text>
+            <Text style={styles.listSubtitle}>Trang {page} / {totalPages}</Text>
+          </View>
+          <View style={styles.pageCount}>
+            <Text style={styles.pageCountText}>{items.length} mục</Text>
+          </View>
+        </View>
 
         {loading ? (
           <StateView state="loading" />
         ) : error ? (
           <StateView state="error" message={error} onRetry={load} />
         ) : items.length === 0 ? (
-          <Card>
-            <Text style={styles.empty}>Chưa có thông báo nào</Text>
-            <Text style={styles.emptyHint}>
-              Các nhắc uống thuốc, cảnh báo và câu hỏi thăm sức khỏe bạn nhận được sẽ được lưu tại đây.
-            </Text>
-          </Card>
+          <View style={styles.emptyState}>
+            <View style={styles.emptyIcon}>
+              <Ionicons name="mail-open-outline" size={32} color={colors.primary} />
+            </View>
+            <Text style={styles.emptyTitle}>Bạn chưa có thông báo nào</Text>
+            <Text style={styles.emptyText}>Khi có nhắc uống thuốc, cảnh báo hoặc câu hỏi sức khỏe, thông tin sẽ xuất hiện tại đây.</Text>
+          </View>
         ) : (
-          <>
-            {failedCount > 0 ? (
-              <>
-                <Notice tone="warning" icon="⚠️">
-                  Trong trang này có {failedCount} thông báo chưa gửi được. Vào Hồ sơ → Cài đặt → “Bật / kiểm tra thông báo đẩy” để nhận push.
-                </Notice>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onPress={() => router.push("/cai_dat" as any)}
-                  style={styles.settingsBtn}
-                >
-                  Mở cài đặt thông báo
-                </Button>
-              </>
-            ) : null}
-            <Card style={styles.summaryCard}>
-              <Text style={styles.summaryText}>
-                🔔 {total} thông báo — trang {page}/{totalPages}
-              </Text>
-            </Card>
+          <View style={[styles.timeline, wide && styles.timelineWide]}>
+            {items.map((item, index) => {
+              const meta = KIND_META[item.loai] || {
+                icon: "notifications-outline" as const,
+                label: "Thông báo",
+                tone: colors.muted,
+              };
+              const canOpen = item.loai === "wellness_check" || !!item.lan_uong_thuoc_id;
+              const sent = item.trang_thai === "sent";
 
-            <View style={styles.list}>
-              {items.map((item) => {
-                const meta = KIND_META[item.loai] || {
-                  icon: "notifications-outline" as const,
-                  label: "Thông báo",
-                  tone: colors.muted,
-                };
-                const canOpen = item.loai === "wellness_check" || !!item.lan_uong_thuoc_id;
-                return (
+              return (
+                <View key={item.id} style={styles.timelineEntry}>
+                  <View style={styles.timelineRail}>
+                    <View style={[styles.timelineIcon, { backgroundColor: meta.tone + "18" }]}>
+                      <Ionicons name={meta.icon} size={21} color={meta.tone} />
+                    </View>
+                    {index !== items.length - 1 ? <View style={styles.timelineLine} /> : null}
+                  </View>
+
                   <Pressable
-                    key={item.id}
                     onPress={() => openItem(item)}
                     disabled={!canOpen}
-                    style={({ pressed }) => [styles.item, pressed && canOpen && styles.itemPressed]}
-                    accessibilityRole={canOpen ? "button" : undefined}
+                    style={({ pressed }) => [styles.notificationCard, pressed && canOpen && styles.cardPressed]}
                   >
-                    <View style={[styles.iconWrap, { backgroundColor: `${meta.tone}18` }]}>
-                      <Ionicons name={meta.icon} size={24} color={meta.tone} />
-                    </View>
-                    <View style={styles.itemBody}>
-                      <View style={styles.itemTop}>
-                        <Text style={styles.itemKind}>{meta.label}</Text>
-                        <Text style={styles.itemTime}>{formatDateTime(item.gui_luc, timezone)}</Text>
+                    <View style={styles.notificationTop}>
+                      <View style={styles.kindPill}>
+                        <Text style={[styles.kindText, { color: meta.tone }]}>{meta.label}</Text>
                       </View>
-                      <Text style={styles.itemTitle} numberOfLines={2}>{item.tieu_de}</Text>
-                      <Text style={styles.itemText} numberOfLines={4}>{item.noi_dung}</Text>
-                      {item.trang_thai !== "sent" ? (
-                        <Text style={styles.itemError}>⚠️ {errorLabel(item.loi)}</Text>
-                      ) : null}
-                      {canOpen ? (
-                        <Text style={styles.itemAction}>
-                          {item.loai === "wellness_check" ? "Trả lời câu hỏi →" : "Xem chi tiết →"}
+                      <Text style={styles.timeText}>{formatDateTime(item.gui_luc, timezone)}</Text>
+                    </View>
+                    <Text style={styles.notificationTitle}>{item.tieu_de}</Text>
+                    <Text style={styles.notificationBody}>{item.noi_dung}</Text>
+
+                    <View style={styles.notificationFooter}>
+                      <View style={[styles.deliveryStatus, sent ? styles.delivered : styles.failed]}>
+                        <Ionicons
+                          name={sent ? "checkmark-circle" : "alert-circle"}
+                          size={14}
+                          color={sent ? colors.success : colors.warning}
+                        />
+                        <Text style={[styles.deliveryText, sent ? styles.deliveredText : styles.failedText]}>
+                          {sent ? "Đã gửi" : errorLabel(item.loi)}
                         </Text>
+                      </View>
+                      {canOpen ? (
+                        <View style={styles.openDetail}>
+                          <Text style={styles.openDetailText}>
+                            {item.loai === "wellness_check" ? "Trả lời" : "Xem chi tiết"}
+                          </Text>
+                          <Ionicons name="arrow-forward" size={15} color={colors.primary} />
+                        </View>
                       ) : null}
                     </View>
                   </Pressable>
-                );
-              })}
-            </View>
-
-            <View style={styles.pagination}>
-              <Button
-                variant="secondary"
-                disabled={page <= 1}
-                onPress={() => setPage((p) => Math.max(1, p - 1))}
-                style={styles.pageBtn}
-              >
-                ← Trước
-              </Button>
-              <Button
-                variant="secondary"
-                disabled={page >= totalPages}
-                onPress={() => setPage((p) => Math.min(totalPages, p + 1))}
-                style={styles.pageBtn}
-              >
-                Sau →
-              </Button>
-            </View>
-          </>
+                </View>
+              );
+            })}
+          </View>
         )}
+
+        {!loading && !error && total > 0 ? (
+          <View style={styles.pagination}>
+            <Button variant="secondary" size="md" disabled={page <= 1} onPress={() => setPage((value) => Math.max(1, value - 1))} style={styles.pageButton}>
+              Trang trước
+            </Button>
+            <Button variant="secondary" size="md" disabled={page >= totalPages} onPress={() => setPage((value) => Math.min(totalPages, value + 1))} style={styles.pageButton}>
+              Trang sau
+            </Button>
+          </View>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -188,41 +229,56 @@ export default function NotificationsScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  pageTitle: { fontSize: 26, fontWeight: "800", color: colors.text, marginBottom: 4 },
-  pageSub: { ...typography.body, color: colors.muted, marginBottom: spacing.lg },
-  summaryCard: { marginBottom: spacing.md },
-  summaryText: { ...typography.body, fontWeight: "700", color: colors.text },
-  settingsBtn: { marginBottom: spacing.md },
-  empty: { ...typography.body, color: colors.muted, textAlign: "center", fontWeight: "700" },
-  emptyHint: { ...typography.bodySm, color: colors.muted, textAlign: "center", marginTop: 4 },
-  list: { gap: spacing.sm },
-  item: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: spacing.md,
-  },
-  itemPressed: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
-  iconWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.md,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  itemBody: { flex: 1 },
-  itemTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
-  itemKind: { ...typography.caption, fontWeight: "800", color: colors.primaryDark, flexShrink: 1 },
-  itemTime: { ...typography.caption, color: colors.muted },
-  itemTitle: { ...typography.body, fontWeight: "800", color: colors.text, marginTop: 2 },
-  itemText: { ...typography.bodySm, color: colors.muted, marginTop: 2 },
-  itemError: { ...typography.caption, color: colors.warning, fontWeight: "700", marginTop: 6 },
-  itemAction: { ...typography.caption, color: colors.primary, fontWeight: "700", marginTop: 6 },
-  pagination: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.lg },
-  pageBtn: { flex: 1 },
+  scroll: { width: "100%", maxWidth: 780, alignSelf: "center", padding: 18, paddingBottom: 44 },
+  scrollWide: { maxWidth: 1100, paddingHorizontal: 30, paddingTop: 25 },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, marginBottom: 23 },
+  headerCopy: { flex: 1 },
+  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 5 },
+  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900", letterSpacing: -0.6 },
+  pageSub: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5, maxWidth: 580 },
+  headerIllustration: { width: 62, height: 62, borderRadius: 21, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  summaryGrid: { flexDirection: "row", gap: 10, marginBottom: 20 },
+  summaryCard: { flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 17, borderWidth: 1, borderColor: colors.border, padding: 12 },
+  summaryIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 10 },
+  successIcon: { backgroundColor: colors.successSoft },
+  warningIcon: { backgroundColor: colors.warningSoft },
+  summaryValue: { color: colors.text, fontSize: 25, fontWeight: "900" },
+  summaryLabel: { color: colors.muted, fontSize: 11, marginTop: 3 },
+  warningBlock: { marginBottom: 15 },
+  settingsButton: { alignSelf: "flex-start", flexDirection: "row", gap: 6, marginTop: -5 },
+  settingsButtonText: { color: colors.primaryDark, fontSize: 13, fontWeight: "800" },
+  listHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 5, marginBottom: 15 },
+  listTitle: { color: colors.text, fontSize: 20, fontWeight: "900" },
+  listSubtitle: { color: colors.muted, fontSize: 12, marginTop: 3 },
+  pageCount: { backgroundColor: colors.primarySoft, borderRadius: radius.full, paddingHorizontal: 11, paddingVertical: 7 },
+  pageCountText: { color: colors.primaryDark, fontSize: 12, fontWeight: "800" },
+  timeline: { gap: 0 },
+  timelineWide: { maxWidth: 900 },
+  timelineEntry: { flexDirection: "row", gap: 10, minHeight: 120 },
+  timelineRail: { width: 42, alignItems: "center" },
+  timelineIcon: { width: 40, height: 40, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  timelineLine: { flex: 1, width: 2, backgroundColor: "#D8E6DD", marginTop: 6, marginBottom: 4 },
+  notificationCard: { flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 15, marginBottom: 13 },
+  cardPressed: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+  notificationTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
+  kindPill: { backgroundColor: colors.surface2, borderRadius: radius.full, paddingHorizontal: 9, paddingVertical: 5 },
+  kindText: { fontSize: 11, fontWeight: "800" },
+  timeText: { color: colors.muted, fontSize: 11 },
+  notificationTitle: { color: colors.text, fontSize: 16, lineHeight: 22, fontWeight: "900", marginTop: 10 },
+  notificationBody: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 5 },
+  notificationFooter: { borderTopWidth: 1, borderTopColor: colors.border, marginTop: 12, paddingTop: 10, flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
+  deliveryStatus: { flexDirection: "row", alignItems: "center", gap: 5 },
+  delivered: { },
+  failed: { },
+  deliveryText: { fontSize: 11, fontWeight: "800" },
+  deliveredText: { color: colors.success },
+  failedText: { color: colors.warning },
+  openDetail: { flexDirection: "row", alignItems: "center", gap: 4 },
+  openDetailText: { color: colors.primary, fontSize: 12, fontWeight: "800" },
+  emptyState: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 28, alignItems: "center" },
+  emptyIcon: { width: 66, height: 66, borderRadius: 21, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 14 },
+  emptyTitle: { color: colors.text, fontSize: 18, fontWeight: "900" },
+  emptyText: { color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: "center", marginTop: 6, maxWidth: 430 },
+  pagination: { flexDirection: "row", gap: 10, marginTop: 20 },
+  pageButton: { flex: 1 },
 });
