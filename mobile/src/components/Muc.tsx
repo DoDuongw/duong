@@ -1,7 +1,7 @@
 import { View, StyleSheet } from 'react-native';
 import { Card } from './The';
 import { Text } from './Chu';
-import { colors, spacing, typography } from '../theme';
+import { colors, spacing, typography, radius } from '../theme';
 
 interface SectionProps {
   title: string;
@@ -15,10 +15,16 @@ export function Section({ title, icon, description, children }: SectionProps) {
     <Card>
       <View style={styles.header}>
         <View style={styles.titleRow}>
-          {icon ? <Text style={styles.icon}>{icon}</Text> : null}
-          <Text style={styles.title}>{title}</Text>
+          {icon ? (
+            <View style={styles.iconWrap}>
+              <Text style={styles.icon}>{icon}</Text>
+            </View>
+          ) : null}
+          <View style={styles.headingCopy}>
+            <Text style={styles.title}>{title}</Text>
+            {description ? <Text style={styles.description}>{description}</Text> : null}
+          </View>
         </View>
-        {description ? <Text style={styles.description}>{description}</Text> : null}
       </View>
       {children}
     </Card>
@@ -27,23 +33,39 @@ export function Section({ title, icon, description, children }: SectionProps) {
 
 const styles = StyleSheet.create({
   header: {
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
+    paddingBottom: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.md,
+  },
+  iconWrap: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.md,
+    backgroundColor: colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   icon: {
-    fontSize: 21,
+    fontSize: 20,
+  },
+  headingCopy: {
+    flex: 1,
   },
   title: {
-    ...typography.h2,
+    ...typography.h3,
     color: colors.text,
+    fontWeight: '900',
   },
   description: {
-    ...typography.bodySm,
+    ...typography.caption,
     color: colors.muted,
-    marginTop: 4,
+    marginTop: 2,
+    lineHeight: 19,
   },
 });
