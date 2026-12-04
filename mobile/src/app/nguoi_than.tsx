@@ -12,6 +12,7 @@ import {
   Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { Card, Button, Input, StateView, Section, Notice, Segmented, RelativeUnconfirmedAlert, Text } from '../components';
 import { colors, spacing, typography, radius } from '../theme';
