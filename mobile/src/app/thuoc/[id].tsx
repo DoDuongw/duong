@@ -232,7 +232,7 @@ export default function MedicationDetailScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <View style={styles.header}>
             <TouchableOpacity onPress={() => router.dismissTo('/(tabs)/thuoc')} style={styles.backBtn}>
               <Ionicons name="arrow-back" size={22} color={colors.text} />
@@ -241,8 +241,30 @@ export default function MedicationDetailScreen() {
             <View style={{ width: 40 }} />
           </View>
 
+          <View style={styles.formIntro}>
+            <View style={styles.formIntroIcon}>
+              <Ionicons name="create-outline" size={24} color={colors.primary} />
+            </View>
+            <Text style={styles.formIntroTitle}>Chỉnh sửa thông tin thuốc</Text>
+            <Text style={styles.formIntroText}>
+              Cập nhật thông tin và lịch dùng thuốc. Khi thay đổi lịch, các liều sắp tới sẽ được điều chỉnh; lịch sử đã ghi nhận vẫn được giữ nguyên.
+            </Text>
+            <View style={[styles.activeBadge, !isActive && styles.inactiveBadge]}>
+              <View style={[styles.statusDot, !isActive && styles.inactiveDot]} />
+              <Text style={[styles.activeBadgeText, !isActive && styles.inactiveBadgeText]}>
+                {isActive ? "Thuốc đang sử dụng" : "Thuốc đã ngừng"}
+              </Text>
+            </View>
+          </View>
+
           <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>Thông tin thuốc</Text>
+            <View style={styles.cardHeading}>
+              <View style={styles.stepNumber}><Text style={styles.stepNumberText}>01</Text></View>
+              <View style={styles.cardHeadingCopy}>
+                <Text style={styles.sectionTitle}>Thông tin thuốc</Text>
+                <Text style={styles.sectionSubtitle}>Tên, liều dùng và hướng dẫn</Text>
+              </View>
+            </View>
             <Text style={styles.label}>Tên thuốc <Text style={styles.req}>*</Text></Text>
             <Input value={name} onChangeText={setName} placeholder="Ví dụ: Thuốc huyết áp" />
             {errors.name ? <Text style={styles.errText}>{errors.name}</Text> : null}
@@ -292,6 +314,13 @@ export default function MedicationDetailScreen() {
           </Card>
 
           <Card style={styles.card}>
+            <View style={styles.cardHeading}>
+              <View style={styles.stepNumber}><Text style={styles.stepNumberText}>02</Text></View>
+              <View style={styles.cardHeadingCopy}>
+                <Text style={styles.sectionTitle}>Lịch uống trong ngày</Text>
+                <Text style={styles.sectionSubtitle}>Các giờ nhắc thuốc đã thiết lập</Text>
+              </View>
+            </View>
             <View style={styles.timesHeader}>
               <Text style={styles.sectionTitle}>Giờ uống trong ngày</Text>
             </View>
@@ -324,7 +353,13 @@ export default function MedicationDetailScreen() {
           </Card>
 
           <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>Thời gian dùng thuốc</Text>
+            <View style={styles.cardHeading}>
+              <View style={styles.stepNumber}><Text style={styles.stepNumberText}>03</Text></View>
+              <View style={styles.cardHeadingCopy}>
+                <Text style={styles.sectionTitle}>Thời gian điều trị</Text>
+                <Text style={styles.sectionSubtitle}>Ngày bắt đầu và ngày kết thúc</Text>
+              </View>
+            </View>
             <DateField
               label="Ngày bắt đầu *"
               value={startDate}
@@ -362,22 +397,37 @@ export default function MedicationDetailScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: spacing.lg },
-  backBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 20, fontWeight: '800', color: colors.text },
-  card: { marginBottom: spacing.md },
-  label: { ...typography.bodySm, fontWeight: '700', color: colors.text, marginBottom: 6, marginTop: spacing.sm },
-  sectionTitle: { ...typography.body, fontWeight: '800', color: colors.text, marginBottom: spacing.xs },
-  muted: { ...typography.bodySm, color: colors.muted, marginBottom: spacing.xs },
+  scroll: { width: '100%', maxWidth: 760, alignSelf: 'center', padding: 18, paddingBottom: 44 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 17 },
+  backBtn: { width: 43, height: 43, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 20, fontWeight: '900', color: colors.text },
+  formIntro: { backgroundColor: colors.primaryDark, borderRadius: 22, padding: 20, marginBottom: 16 },
+  formIntroIcon: { width: 43, height: 43, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.13)', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  formIntroTitle: { color: '#FFFFFF', fontSize: 20, fontWeight: '900' },
+  formIntroText: { color: '#DCEBE2', fontSize: 13, lineHeight: 20, marginTop: 5 },
+  activeBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.13)', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 30, marginTop: 13 },
+  inactiveBadge: { backgroundColor: 'rgba(255,255,255,0.10)' },
+  statusDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#B7DCC8' },
+  inactiveDot: { backgroundColor: '#D7C7A8' },
+  activeBadgeText: { color: '#F0F7F2', fontSize: 11, fontWeight: '800' },
+  inactiveBadgeText: { color: '#E8E0D2' },
+  card: { marginBottom: 15, borderRadius: 21, padding: 19 },
+  cardHeading: { flexDirection: 'row', alignItems: 'center', gap: 11, marginBottom: 15, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
+  stepNumber: { width: 37, height: 37, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  stepNumberText: { color: colors.primary, fontSize: 12, fontWeight: '900' },
+  cardHeadingCopy: { flex: 1 },
+  sectionTitle: { ...typography.body, fontWeight: '900', color: colors.text, marginBottom: 1 },
+  sectionSubtitle: { color: colors.muted, fontSize: 11, marginTop: 2 },
+  label: { ...typography.bodySm, fontWeight: '800', color: colors.text, marginBottom: 7, marginTop: spacing.md },
+  muted: { ...typography.bodySm, color: colors.muted, marginBottom: spacing.xs, lineHeight: 20 },
   req: { color: colors.danger },
   mt: { marginTop: spacing.sm },
   timeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, marginBottom: spacing.xs },
   removeBtn: { padding: 10, marginTop: 30 },
-  errText: { color: colors.danger, fontSize: 13, fontWeight: '600', marginTop: 2 },
-  timesHeader: { marginBottom: 2 },
+  errText: { color: colors.danger, fontSize: 13, fontWeight: '700', marginTop: 3 },
+  timesHeader: { marginBottom: 5 },
   imagePreviewWrap: { marginTop: spacing.xs, marginBottom: spacing.sm, alignSelf: 'flex-start' },
-  imagePreview: { width: 140, height: 105, borderRadius: 12, backgroundColor: colors.bg },
+  imagePreview: { width: 160, height: 120, borderRadius: 15, backgroundColor: colors.bg },
   imageRemoveBtn: { position: 'absolute', top: -8, right: -8, backgroundColor: colors.surface, borderRadius: 13 },
   imageActions: { flexDirection: 'row', gap: spacing.sm },
 });
