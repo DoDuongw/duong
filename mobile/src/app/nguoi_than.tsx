@@ -217,14 +217,44 @@ export default function FamilyScreen() {
       <ScrollView
         contentContainerStyle={styles.scroll}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={colors.primary} />}
+        showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <Button variant="ghost" onPress={() => router.dismissTo('/cai_dat')}>
-            ← Quay lại
+          <Button variant="ghost" size="md" onPress={() => router.dismissTo('/cai_dat')} style={styles.backButton}>
+            <Ionicons name="arrow-back" size={18} color={colors.primary} />
+            <Text style={styles.backText}>Cài đặt</Text>
           </Button>
+          <View style={styles.pageHeadingRow}>
+            <View style={styles.pageHeadingCopy}>
+              <Text style={styles.eyebrow}>KẾT NỐI GIA ĐÌNH</Text>
+              <Text style={styles.pageTitle}>Người thân</Text>
+              <Text style={styles.pageSubtitle}>Kết nối để cùng theo dõi lịch uống thuốc và nhận cảnh báo cần thiết.</Text>
+            </View>
+            <View style={styles.headerIllustration}>
+              <Ionicons name="people-outline" size={29} color={colors.primary} />
+            </View>
+          </View>
         </View>
 
-        <Text style={styles.pageTitle}>Người thân</Text>
+        <View style={styles.connectionOverview}>
+          <View style={styles.connectionOverviewIcon}>
+            <Ionicons name="people-circle-outline" size={22} color={colors.primary} />
+          </View>
+          <View style={styles.connectionOverviewCopy}>
+            <Text style={styles.connectionOverviewValue}>{list.length}</Text>
+            <Text style={styles.connectionOverviewLabel}>Kết nối hiện tại</Text>
+          </View>
+          <View style={styles.connectionOverviewDivider} />
+          <View style={styles.connectionOverviewCopy}>
+            <Text style={styles.connectionOverviewValue}>{relatives.length}</Text>
+            <Text style={styles.connectionOverviewLabel}>Hồ sơ bạn đang theo dõi</Text>
+          </View>
+          <View style={styles.connectionOverviewDivider} />
+          <View style={styles.connectionOverviewCopy}>
+            <Text style={styles.connectionOverviewValue}>{owners.length}</Text>
+            <Text style={styles.connectionOverviewLabel}>Người thân theo dõi bạn</Text>
+          </View>
+        </View>
 
         <Segmented
           label="Chế độ xem"
@@ -304,8 +334,8 @@ export default function FamilyScreen() {
                   </Section>
                 ))}
 
-                <Section title="Mời người thân" icon="✉️">
-                  <Text style={styles.muted}>Tạo mã 6 chữ số rồi gửi cho người thân. Mã có hạn 15 phút.</Text>
+                        <Section title="Mời người thân" icon="✉️" description="Tạo mã dùng một lần để người thân kết nối với hồ sơ của bạn.">
+                  <Text style={styles.muted}>Mã gồm 6 chữ số và chỉ có hiệu lực trong 15 phút.</Text>
                   <Button block onPress={() => void handleCreateInvite()} loading={inviteBusy} style={{ marginTop: spacing.sm }}>
                     Tạo mã mời
                   </Button>
@@ -572,55 +602,46 @@ function RelativeSchedule({
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { padding: spacing.lg, paddingBottom: spacing.xxxl },
-  header: { marginBottom: 4 },
-  pageTitle: { fontSize: 26, fontWeight: '800', color: colors.text, marginBottom: spacing.md },
+  scroll: { width: "100%", maxWidth: 820, alignSelf: "center", padding: 18, paddingBottom: 44 },
+  header: { marginBottom: 15 },
+  backButton: { alignSelf: "flex-start", flexDirection: "row", gap: 6, paddingHorizontal: 4, marginBottom: 12 },
+  backText: { color: colors.primary, fontSize: 13, fontWeight: "800" },
+  pageHeadingRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  pageHeadingCopy: { flex: 1 },
+  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.2, marginBottom: 4 },
+  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900" },
+  pageSubtitle: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
+  headerIllustration: { width: 59, height: 59, borderRadius: 20, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  connectionOverview: { flexDirection: "row", alignItems: "center", gap: 9, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 13, marginBottom: 17 },
+  connectionOverviewIcon: { width: 41, height: 41, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  connectionOverviewCopy: { flex: 1, minWidth: 0 },
+  connectionOverviewValue: { color: colors.text, fontSize: 21, fontWeight: "900" },
+  connectionOverviewLabel: { color: colors.muted, fontSize: 10, lineHeight: 14, marginTop: 2 },
+  connectionOverviewDivider: { width: 1, height: 35, backgroundColor: colors.border },
   muted: { ...typography.bodySm, color: colors.muted, marginBottom: 4 },
-  mutedCenter: { ...typography.bodySm, color: colors.muted, textAlign: 'center', marginTop: 6 },
-  emptyTitle: { ...typography.body, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 4 },
-  inviteCard: {
-    marginTop: spacing.sm,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.primarySoft,
-    borderRadius: radius.md,
-    padding: spacing.md,
-    alignItems: 'center',
-  },
-  inviteLabel: { ...typography.body, fontWeight: '700', color: colors.text },
-  inviteCode: { fontSize: 40, fontWeight: '800', letterSpacing: 8, color: colors.primaryDark || colors.primary, marginVertical: 10 },
-  permRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
-  permLabel: { ...typography.body, color: colors.text, fontWeight: '700' },
-  permHint: { ...typography.caption, color: colors.muted, marginTop: 2, lineHeight: 18 },
-  dateRow: { flexDirection: 'row', gap: spacing.xs, marginBottom: spacing.sm },
+  mutedCenter: { ...typography.bodySm, color: colors.muted, textAlign: "center", marginTop: 6 },
+  emptyTitle: { ...typography.body, fontWeight: "900", color: colors.text, textAlign: "center", marginBottom: 4 },
+  inviteCard: { marginTop: spacing.md, borderWidth: 1, borderColor: "#CFE2D6", backgroundColor: colors.primarySoft, borderRadius: 19, padding: 18, alignItems: "center" },
+  inviteLabel: { ...typography.body, fontWeight: "900", color: colors.primaryDark },
+  inviteCode: { fontSize: 42, fontWeight: "900", letterSpacing: 9, color: colors.primaryDark, marginVertical: 12 },
+  permRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
+  permLabel: { ...typography.bodySm, color: colors.text, fontWeight: "800" },
+  permHint: { ...typography.caption, color: colors.muted, marginTop: 3, lineHeight: 18 },
+  dateRow: { flexDirection: "row", gap: spacing.xs, marginBottom: spacing.sm },
   dateBtn: { minWidth: 52 },
   dateBtnMid: { flex: 1 },
-  buoiTitle: { ...typography.body, fontWeight: '800', color: colors.text, marginBottom: 4 },
-  doseCard: { marginBottom: spacing.xs },
-  doseRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  doseTime: { ...typography.body, fontWeight: '800', minWidth: 56, color: colors.primaryDark || colors.primary },
-  doseThumb: { width: 40, height: 40, borderRadius: 10, backgroundColor: colors.surface2 },
-  doseName: { ...typography.body, fontWeight: '700', color: colors.text },
-  doseMeta: { ...typography.bodySm, color: colors.muted },
-  alertRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingVertical: spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  alertIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.dangerSoft,
-  },
-  alertIconText: { color: colors.danger, fontWeight: '900', fontSize: 18 },
-  alertTitle: { ...typography.bodySm, fontWeight: '800', color: colors.text },
+  buoiTitle: { ...typography.body, fontWeight: "900", color: colors.text, marginBottom: 5 },
+  doseCard: { marginBottom: spacing.xs, borderRadius: 15 },
+  doseRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  doseTime: { ...typography.body, fontWeight: "900", minWidth: 56, color: colors.primaryDark },
+  doseThumb: { width: 42, height: 42, borderRadius: 12, backgroundColor: colors.surface2 },
+  doseName: { ...typography.bodySm, fontWeight: "800", color: colors.text },
+  doseMeta: { ...typography.caption, color: colors.muted },
+  alertRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
+  alertIcon: { width: 36, height: 36, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: colors.dangerSoft },
+  alertIconText: { color: colors.danger, fontWeight: "900", fontSize: 18 },
+  alertTitle: { ...typography.bodySm, fontWeight: "900", color: colors.text },
   alertMeta: { ...typography.caption, color: colors.muted, marginTop: 2 },
-  alertError: { ...typography.caption, color: colors.danger, marginTop: 2, fontWeight: '700' },
+  alertError: { ...typography.caption, color: colors.danger, marginTop: 2, fontWeight: "800" },
   alertArrow: { fontSize: 26, color: colors.muted, paddingHorizontal: 4 },
 });
