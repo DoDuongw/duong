@@ -21,8 +21,11 @@ export function StateView({
   if (state === 'loading') {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>Đang tải dữ liệu…</Text>
+        <View style={styles.loaderCircle}>
+          <ActivityIndicator size="large" color={colors.primary} />
+        </View>
+        <Text style={styles.loadingTitle}>Đang tải dữ liệu</Text>
+        <Text style={styles.muted}>Vui lòng chờ trong giây lát.</Text>
       </View>
     );
   }
@@ -72,6 +75,15 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginVertical: spacing.md,
   },
+  loaderCircle: {
+    width: 58,
+    height: 58,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.primarySoft,
+    marginBottom: spacing.xs,
+  },
   iconCircle: {
     width: 58,
     height: 58,
@@ -87,7 +99,7 @@ const styles = StyleSheet.create({
   icon: {
     color: colors.danger,
     fontSize: 30,
-    fontWeight: '800',
+    fontWeight: '900',
   },
   emptyIcon: {
     fontSize: 28,
@@ -97,9 +109,10 @@ const styles = StyleSheet.create({
     color: colors.text,
     textAlign: 'center',
   },
-  loadingText: {
+  loadingTitle: {
     ...typography.body,
-    color: colors.muted,
+    color: colors.text,
+    fontWeight: '800',
   },
   muted: {
     ...typography.bodySm,
