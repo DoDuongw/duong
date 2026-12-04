@@ -1,7 +1,7 @@
 import { View, StyleSheet } from "react-native";
 import { useState } from "react";
 import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "../../hooks/useXacThuc";
 import { DueBanner, Notice, Button, Text } from "../../components";
 import { isInternalMedEmail } from "../../services/firebase";
@@ -124,7 +124,7 @@ export default function TabsLayout() {
           title: "Thuốc",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <Ionicons name="medkit-outline" size={size} color={color as any} />
+              <MaterialCommunityIcons name="pill" size={size} color={color as any} />
             </View>
           ),
         }}

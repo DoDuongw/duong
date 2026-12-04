@@ -1,4 +1,4 @@
-import { View, StyleSheet, ScrollView, Pressable, Alert, Platform, useWindowDimensions } from "react-native";
+import { View, StyleSheet, ScrollView, Pressable, Alert, Platform, useWindowDimensions, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -20,6 +20,7 @@ const MENU: MenuItem[] = [
   { icon: "person-outline", title: "Thông tin cá nhân", subtitle: "Họ tên, ngày sinh, địa chỉ và múi giờ", route: "/thong_tin_ca_nhan", tone: colors.primary, group: "profile" },
   { icon: "heart-outline", title: "Tình trạng sức khỏe", subtitle: "Cân nặng, chiều cao và huyết áp", route: "/thong_tin_suc_khoe", tone: colors.danger, group: "care" },
   { icon: "pulse-outline", title: "Nhật ký sức khỏe", subtitle: "Xem lại các lần hỏi thăm sức khỏe", route: "/nhat_ky_suc_khoe", tone: colors.success, group: "care" },
+  { icon: "book-outline", title: "Hướng dẫn sử dụng", subtitle: "Cách dùng ứng dụng, công năng và lợi ích", route: "/huong_dan", tone: colors.primary, group: "settings" },
   { icon: "settings-outline", title: "Cài đặt ứng dụng", subtitle: "Bảo mật, cỡ chữ và thông báo", route: "/cai_dat", tone: colors.warning, group: "settings" },
 ];
 
@@ -31,13 +32,13 @@ function MenuRow({ item }: { item: MenuItem }) {
       accessibilityRole="button"
     >
       <View style={[styles.menuIcon, { backgroundColor: item.tone + "18" }]}>
-        <Ionicons name={item.icon} size={22} color={item.tone} />
+        <Ionicons name={item.icon} size={24} color={item.tone} />
       </View>
       <View style={styles.menuCopy}>
         <Text style={styles.menuTitle}>{item.title}</Text>
         <Text style={styles.menuSubtitle}>{item.subtitle}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={19} color={colors.muted} />
+      <Ionicons name="chevron-forward" size={20} color={colors.muted} />
     </Pressable>
   );
 }
@@ -97,7 +98,7 @@ export default function ProfileScreen() {
               </View>
               <View style={styles.identityFooter}>
                 <View style={styles.roleBadge}>
-                  <Ionicons name="shield-checkmark-outline" size={15} color={colors.primaryDark} />
+                  <Ionicons name="shield-checkmark-outline" size={16} color={colors.primaryDark} />
                   <Text style={styles.roleText}>{roleLabel}</Text>
                 </View>
                 <View style={styles.activeBadge}>
@@ -150,9 +151,13 @@ export default function ProfileScreen() {
 
             <View style={styles.helpCard}>
               <View style={styles.helpIcon}>
-                <Ionicons name="leaf-outline" size={21} color={colors.primary} />
+                <Image
+                  source={require("../../../assets/LOGO.png")}
+                  style={styles.helpLogo}
+                  resizeMode="contain"
+                />
               </View>
-              <Text style={styles.helpTitle}>MedReminder luôn đồng hành</Text>
+              <Text style={styles.helpTitle}>Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe</Text>
               <Text style={styles.helpText}>
                 Hãy cập nhật thông tin cá nhân và sức khỏe để việc theo dõi hằng ngày được thuận tiện hơn.
               </Text>
@@ -184,53 +189,54 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   scroll: { width: "100%", maxWidth: 780, alignSelf: "center", padding: 18, paddingBottom: 42 },
   scrollWide: { maxWidth: 1200, paddingHorizontal: 32, paddingTop: 26 },
-  pageHeader: { marginBottom: 22 },
-  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 5 },
-  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900" },
-  pageSubtitle: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
+  pageHeader: { marginBottom: 24 },
+  eyebrow: { color: colors.primary, fontSize: 12, fontWeight: "900", letterSpacing: 1.3, marginBottom: 6 },
+  pageTitle: { color: colors.text, fontSize: 32, lineHeight: 40, fontWeight: "900" },
+  pageSubtitle: { color: colors.muted, fontSize: 16, lineHeight: 24, marginTop: 6 },
   profileLayout: { gap: 18 },
   profileLayoutWide: { flexDirection: "row", alignItems: "flex-start", gap: 22 },
   profileMain: { width: "100%", gap: 17 },
   profileMainWide: { flex: 1.2, minWidth: 0 },
   profileSide: { width: "100%", gap: 17 },
   profileSideWide: { flex: 0.8, minWidth: 300 },
-  identityCard: { borderRadius: 23, backgroundColor: colors.primaryDark, padding: 22, overflow: "hidden" },
+  identityCard: { borderRadius: 24, backgroundColor: colors.primaryDark, padding: 24, overflow: "hidden" },
   identityTop: { flexDirection: "row", alignItems: "center", gap: 16 },
-  avatar: { width: 76, height: 76, borderRadius: 25, backgroundColor: "#DCEDE3", alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: "rgba(255,255,255,0.24)" },
-  avatarText: { color: colors.primaryDark, fontSize: 30, fontWeight: "900" },
+  avatar: { width: 82, height: 82, borderRadius: 28, backgroundColor: "#DCEDE3", alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: "rgba(255,255,255,0.24)" },
+  avatarText: { color: colors.primaryDark, fontSize: 32, fontWeight: "900" },
   identityCopy: { flex: 1 },
   helloLabel: { color: "#C6DFD1", fontSize: 13, fontWeight: "600" },
   name: { color: "#FFFFFF", fontSize: 23, lineHeight: 29, fontWeight: "900", marginTop: 2 },
   login: { color: "#D8E9DF", fontSize: 13, marginTop: 5 },
-  identityFooter: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 9, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.16)", marginTop: 20, paddingTop: 14 },
-  roleBadge: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: "#E2F0E7", borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 6 },
-  roleText: { color: colors.primaryDark, fontSize: 12, fontWeight: "800" },
-  activeBadge: { flexDirection: "row", alignItems: "center", gap: 6 },
-  activeDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#9FD4B2" },
-  activeText: { color: "#D6E9DE", fontSize: 12, fontWeight: "700" },
-  menuGroup: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 5 },
-  groupHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 8 },
-  groupTitle: { color: colors.text, fontSize: 17, fontWeight: "900" },
-  groupDescription: { color: colors.muted, fontSize: 12, marginTop: 3 },
-  groupIcon: { width: 39, height: 39, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  identityFooter: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.16)", marginTop: 20, paddingTop: 16 },
+  roleBadge: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: "#E2F0E7", borderRadius: radius.full, paddingHorizontal: 12, paddingVertical: 7 },
+  roleText: { color: colors.primaryDark, fontSize: 13, fontWeight: "800" },
+  activeBadge: { flexDirection: "row", alignItems: "center", gap: 7 },
+  activeDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#9FD4B2" },
+  activeText: { color: "#E4F1E9", fontSize: 14, fontWeight: "700" },
+  menuGroup: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, paddingHorizontal: 18, paddingTop: 18, paddingBottom: 6 },
+  groupHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 10 },
+  groupTitle: { color: colors.text, fontSize: 20, fontWeight: "900" },
+  groupDescription: { color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 4 },
+  groupIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
   groupIconMint: { backgroundColor: colors.successSoft },
   groupIconAmber: { backgroundColor: colors.warningSoft },
-  menuRow: { flexDirection: "row", alignItems: "center", gap: 11, paddingVertical: 13, borderTopWidth: 1, borderTopColor: "#EDF2EE" },
+  menuRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 15, borderTopWidth: 1, borderTopColor: "#EDF2EE" },
   menuPressed: { opacity: 0.68 },
-  menuIcon: { width: 43, height: 43, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  menuIcon: { width: 48, height: 48, borderRadius: 15, alignItems: "center", justifyContent: "center" },
   menuCopy: { flex: 1 },
-  menuTitle: { color: colors.text, fontSize: 14, fontWeight: "800" },
-  menuSubtitle: { color: colors.muted, fontSize: 12, lineHeight: 17, marginTop: 3 },
-  helpCard: { backgroundColor: "#EAF3ED", borderWidth: 1, borderColor: "#D7E8DC", borderRadius: 20, padding: 18 },
-  helpIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center", marginBottom: 12 },
-  helpTitle: { color: colors.primaryDark, fontSize: 16, fontWeight: "900" },
-  helpText: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 5 },
-  familyLink: { flexDirection: "row", alignItems: "center", gap: 7, marginTop: 14 },
-  familyLinkText: { color: colors.primary, fontSize: 13, fontWeight: "900" },
-  logoutCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: "#EBDADA", borderRadius: 20, padding: 16, gap: 13 },
+  menuTitle: { color: colors.text, fontSize: 16, fontWeight: "800" },
+  menuSubtitle: { color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 4 },
+  helpCard: { backgroundColor: "#EAF3ED", borderWidth: 1, borderColor: "#D7E8DC", borderRadius: 22, padding: 20 },
+  helpIcon: { width: 52, height: 52, borderRadius: 16, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center", marginBottom: 12, padding: 6, borderWidth: 1, borderColor: "#D7E8DC" },
+  helpLogo: { width: "100%", height: "100%" },
+  helpTitle: { color: colors.primaryDark, fontSize: 18, lineHeight: 25, fontWeight: "900" },
+  helpText: { color: colors.muted, fontSize: 15, lineHeight: 22, marginTop: 6 },
+  familyLink: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16 },
+  familyLinkText: { color: colors.primary, fontSize: 15, fontWeight: "900" },
+  logoutCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: "#EBDADA", borderRadius: 22, padding: 18, gap: 14 },
   logoutCopy: {},
-  logoutTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
-  logoutDescription: { color: colors.muted, fontSize: 12, marginTop: 3 },
-  logoutButton: { alignSelf: "flex-start", flexDirection: "row", gap: 6, minWidth: 135 },
-  logoutButtonText: { color: "#FFFFFF", fontSize: 13, fontWeight: "800" },
+  logoutTitle: { color: colors.text, fontSize: 18, fontWeight: "900" },
+  logoutDescription: { color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 4 },
+  logoutButton: { alignSelf: "flex-start", flexDirection: "row", gap: 6, minWidth: 140 },
+  logoutButtonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "800" },
 });

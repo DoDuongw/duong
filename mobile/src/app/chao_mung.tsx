@@ -10,6 +10,7 @@ import {
   Modal,
   Alert,
   useWindowDimensions,
+  Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -271,11 +272,17 @@ export default function WelcomeScreen() {
             <View style={styles.topBar}>
               <View style={styles.brandRow}>
                 <View style={styles.brandMark}>
-                  <Ionicons name="medkit" size={23} color={WHITE} />
+                  <Image
+                    source={require('../../assets/LOGO.png')}
+                    style={styles.brandLogo}
+                    resizeMode="contain"
+                  />
                 </View>
-                <View>
-                  <Text style={styles.brandText}>MedReminder</Text>
-                  <Text style={styles.brandCaption}>NHẮC THUỐC & THEO DÕI SỨC KHỎE</Text>
+                <View style={styles.brandTextWrap}>
+                  <Text style={styles.brandText} numberOfLines={2}>
+                    {'Nhắc thuốc &\ntheo dõi sức khỏe'}
+                  </Text>
+                  <Text style={styles.brandCaption} numberOfLines={1}>Ứng dụng miễn phí</Text>
                 </View>
               </View>
               <TouchableOpacity onPress={() => openAuth('login')} style={styles.topLogin} accessibilityRole="button">
@@ -609,12 +616,51 @@ const styles = StyleSheet.create({
   heroOrbOne: { position: "absolute", width: 300, height: 300, borderRadius: 150, top: -140, right: -90, backgroundColor: "rgba(184,220,203,0.15)" },
   heroOrbTwo: { position: "absolute", width: 210, height: 210, borderRadius: 105, bottom: -20, left: -130, backgroundColor: "rgba(184,220,203,0.10)" },
   topBar: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 31, gap: 10 },
-  brandRow: { flexDirection: "row", alignItems: "center", gap: 11, flex: 1 },
-  brandMark: { width: 45, height: 45, borderRadius: 15, backgroundColor: "rgba(255,255,255,0.15)", borderWidth: 1, borderColor: "rgba(255,255,255,0.22)", alignItems: "center", justifyContent: "center" },
-  brandText: { color: WHITE, fontSize: 20, fontWeight: "900", letterSpacing: -0.4 },
-  brandCaption: { color: "#D6EAE0", fontSize: 8, fontWeight: "800", letterSpacing: 0.9, marginTop: 4 },
-  topLogin: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: "rgba(255,255,255,0.32)" },
-  topLoginText: { color: WHITE, fontSize: 13, fontWeight: "800" },
+  brandRow: { flexDirection: "row", alignItems: "center", gap: 10, flex: 1, flexShrink: 1, minWidth: 0 },
+  brandMark: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: WHITE,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 4,
+    overflow: "hidden",
+    flexShrink: 0,
+  },
+  brandLogo: {
+    width: "100%",
+    height: "100%",
+  },
+  brandTextWrap: {
+    flex: 1,
+    minWidth: 0,
+    gap: 2,
+  },
+  brandText: {
+    color: WHITE,
+    fontSize: 16,
+    lineHeight: 21,
+    fontWeight: "700",
+    letterSpacing: 0,
+  },
+  brandCaption: {
+    color: "rgba(255,255,255,0.85)",
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: "500",
+    letterSpacing: 0,
+  },
+  topLogin: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: "rgba(255,255,255,0.20)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.38)",
+    flexShrink: 0,
+  },
+  topLoginText: { color: WHITE, fontSize: 12, fontWeight: "700" },
   heroPill: { alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 11, paddingVertical: 7, borderRadius: 30, backgroundColor: "rgba(255,255,255,0.11)", marginBottom: 15 },
   heroPillText: { color: "#D6EAE0", fontSize: 10, fontWeight: "900", letterSpacing: 0.8 },
   heroTitle: { color: WHITE, fontSize: 35, lineHeight: 43, fontWeight: "900", letterSpacing: -1.0, marginBottom: 10 },
@@ -628,8 +674,18 @@ const styles = StyleSheet.create({
   heroTrustRow: { flexDirection: "row", flexWrap: "wrap", gap: 14, marginTop: 15 },
   heroTrustItem: { flexDirection: "row", alignItems: "center", gap: 6 },
   heroTrustText: { color: "#E1EEE6", fontSize: 12, fontWeight: "700" },
-  secondaryLink: { alignItems: "flex-start", paddingVertical: 7 },
-  secondaryLinkText: { color: "#E4F0E8", fontSize: 13, fontWeight: "800", textDecorationLine: "underline" },
+  secondaryLink: {
+    minHeight: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "rgba(184,220,203,0.62)",
+    backgroundColor: "rgba(184,220,203,0.16)",
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  secondaryLinkText: { color: "#F3FAF6", fontSize: 13, fontWeight: "600" },
 
   previewOuter: { width: "100%", maxWidth: 650, alignSelf: "center", paddingHorizontal: 16, marginTop: -42 },
   previewOuterWide: { flex: 0.85, maxWidth: 520, alignSelf: "center", justifyContent: "center", paddingHorizontal: 18, marginTop: 0 },

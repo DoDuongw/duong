@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { View, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Card, Button, StateView, ReasonDialog, Text } from '../../components';
 import { colors, spacing, typography } from '../../theme';
 import { cannotTakeDose, confirmDose, getDose, newClientRequestId, snoozeDose } from '../../services/diem_cuoi';
@@ -122,7 +122,7 @@ export default function DoseDetailScreen() {
               {dose.anh_url ? (
                 <Image source={{ uri: dose.anh_url }} style={styles.medImage} resizeMode="cover" />
               ) : (
-                <Ionicons name="medkit-outline" size={32} color="#DDEFE5" />
+                <MaterialCommunityIcons name="pill" size={38} color="#DDEFE5" />
               )}
             </View>
             <View style={styles.heroMedicineCopy}>
@@ -132,7 +132,7 @@ export default function DoseDetailScreen() {
           </View>
           <View style={styles.timeHero}>
             <View style={styles.timeHeroIcon}>
-              <Ionicons name="alarm-outline" size={20} color="#FFFFFF" />
+              <Ionicons name="alarm-outline" size={22} color="#FFFFFF" />
             </View>
             <View style={styles.timeHeroCopy}>
               <Text style={styles.timeHeroLabel}>THỜI GIAN DỰ KIẾN</Text>
@@ -144,7 +144,7 @@ export default function DoseDetailScreen() {
         <View style={styles.detailPanel}>
           <View style={styles.panelHeading}>
             <View style={styles.panelHeadingIcon}>
-              <Ionicons name="document-text-outline" size={19} color={colors.primary} />
+              <Ionicons name="document-text-outline" size={22} color={colors.primary} />
             </View>
             <View style={styles.panelHeadingCopy}>
               <Text style={styles.panelTitle}>Thông tin liều thuốc</Text>
@@ -153,14 +153,14 @@ export default function DoseDetailScreen() {
           </View>
           {dose.huong_dan ? (
             <View style={styles.instructionBox}>
-              <Ionicons name="information-circle-outline" size={18} color={colors.primary} />
+              <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
               <Text style={styles.instructionText}>{dose.huong_dan}</Text>
             </View>
           ) : null}
           {dose.thoi_gian_xac_nhan ? (
             <View style={styles.detailRow}>
               <View style={styles.detailRowIcon}>
-                <Ionicons name="checkmark-circle-outline" size={17} color={colors.success} />
+                <Ionicons name="checkmark-circle-outline" size={20} color={colors.success} />
               </View>
               <View style={styles.detailRowCopy}>
                 <Text style={styles.detailLabel}>Thời gian xác nhận</Text>
@@ -171,7 +171,7 @@ export default function DoseDetailScreen() {
           {dose.hoan_den ? (
             <View style={styles.detailRow}>
               <View style={styles.detailRowIcon}>
-                <Ionicons name="time-outline" size={17} color={colors.warning} />
+                <Ionicons name="time-outline" size={20} color={colors.warning} />
               </View>
               <View style={styles.detailRowCopy}>
                 <Text style={styles.detailLabel}>Thời gian nhắc lại</Text>
@@ -262,41 +262,41 @@ const styles = StyleSheet.create({
   scroll: { width: "100%", maxWidth: 700, alignSelf: "center", padding: 18, paddingBottom: 42 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 17 },
   backBtn: { width: 43, height: 43, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
-  title: { color: colors.text, fontSize: 20, fontWeight: "900" },
-  doseHero: { backgroundColor: colors.primaryDark, borderRadius: 23, padding: 19, marginBottom: 15 },
+  title: { color: colors.text, fontSize: 22, fontWeight: "900" },
+  doseHero: { backgroundColor: colors.primaryDark, borderRadius: 24, padding: 20, marginBottom: 16 },
   doseHeroTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
   heroEyebrowRow: { flexDirection: "row", alignItems: "center", gap: 7 },
-  heroDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#B7DCC8" },
-  heroEyebrow: { color: "#D8E9DF", fontSize: 10, fontWeight: "900", letterSpacing: 1.2 },
-  heroStatus: { backgroundColor: "rgba(255,255,255,0.14)", borderRadius: 20, paddingHorizontal: 10, paddingVertical: 6 },
-  heroStatusText: { color: "#FFFFFF", fontSize: 11, fontWeight: "800" },
-  heroMedicineRow: { flexDirection: "row", alignItems: "center", gap: 14, marginTop: 19 },
-  heroImageWrap: { width: 69, height: 69, borderRadius: 20, backgroundColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  heroDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#B7DCC8" },
+  heroEyebrow: { color: "#D8E9DF", fontSize: 12, fontWeight: "900", letterSpacing: 1.2 },
+  heroStatus: { backgroundColor: "rgba(255,255,255,0.14)", borderRadius: 20, paddingHorizontal: 12, paddingVertical: 7 },
+  heroStatusText: { color: "#FFFFFF", fontSize: 13, fontWeight: "800" },
+  heroMedicineRow: { flexDirection: "row", alignItems: "center", gap: 14, marginTop: 20 },
+  heroImageWrap: { width: 78, height: 78, borderRadius: 22, backgroundColor: "rgba(255,255,255,0.12)", alignItems: "center", justifyContent: "center", overflow: "hidden" },
   medImage: { width: "100%", height: "100%" },
   heroMedicineCopy: { flex: 1 },
-  medName: { color: "#FFFFFF", fontSize: 21, lineHeight: 28, fontWeight: "900" },
-  heroDoseText: { color: "#DCEBE2", fontSize: 14, fontWeight: "700", marginTop: 5 },
-  timeHero: { flexDirection: "row", alignItems: "center", gap: 11, marginTop: 20, padding: 13, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.11)" },
-  timeHeroIcon: { width: 39, height: 39, borderRadius: 13, backgroundColor: "rgba(255,255,255,0.13)", alignItems: "center", justifyContent: "center" },
+  medName: { color: "#FFFFFF", fontSize: 26, lineHeight: 34, fontWeight: "900" },
+  heroDoseText: { color: "#E6F1EA", fontSize: 16, lineHeight: 22, fontWeight: "700", marginTop: 6 },
+  timeHero: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, padding: 15, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.11)" },
+  timeHeroIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: "rgba(255,255,255,0.13)", alignItems: "center", justifyContent: "center" },
   timeHeroCopy: { flex: 1 },
-  timeHeroLabel: { color: "#C6DFD1", fontSize: 9, letterSpacing: 1.1, fontWeight: "900" },
-  timeHeroValue: { color: "#FFFFFF", fontSize: 15, lineHeight: 21, fontWeight: "800", marginTop: 3 },
-  detailPanel: { backgroundColor: colors.surface, borderRadius: 21, borderWidth: 1, borderColor: colors.border, padding: 17, marginBottom: 15 },
-  panelHeading: { flexDirection: "row", alignItems: "center", gap: 10, paddingBottom: 12, marginBottom: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
-  panelHeadingIcon: { width: 38, height: 38, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  timeHeroLabel: { color: "#D3E7DB", fontSize: 11, letterSpacing: 1.1, fontWeight: "900" },
+  timeHeroValue: { color: "#FFFFFF", fontSize: 17, lineHeight: 24, fontWeight: "800", marginTop: 4 },
+  detailPanel: { backgroundColor: colors.surface, borderRadius: 22, borderWidth: 1, borderColor: colors.border, padding: 18, marginBottom: 16 },
+  panelHeading: { flexDirection: "row", alignItems: "center", gap: 12, paddingBottom: 14, marginBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
+  panelHeadingIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
   panelHeadingCopy: { flex: 1 },
-  panelTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
-  panelSubtitle: { color: colors.muted, fontSize: 11, marginTop: 2 },
-  instructionBox: { flexDirection: "row", alignItems: "flex-start", gap: 8, backgroundColor: colors.primarySoft, borderRadius: 13, padding: 12, marginBottom: 10 },
-  instructionText: { flex: 1, color: colors.primaryDark, fontSize: 13, lineHeight: 19, fontWeight: "600" },
-  detailRow: { flexDirection: "row", alignItems: "center", gap: 9, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
-  detailRowIcon: { width: 32, height: 32, borderRadius: 11, backgroundColor: colors.surface2, alignItems: "center", justifyContent: "center" },
+  panelTitle: { color: colors.text, fontSize: 20, fontWeight: "900" },
+  panelSubtitle: { color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 3 },
+  instructionBox: { flexDirection: "row", alignItems: "flex-start", gap: 10, backgroundColor: colors.primarySoft, borderRadius: 14, padding: 14, marginBottom: 12 },
+  instructionText: { flex: 1, color: colors.primaryDark, fontSize: 15, lineHeight: 22, fontWeight: "600" },
+  detailRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
+  detailRowIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.surface2, alignItems: "center", justifyContent: "center" },
   detailRowCopy: { flex: 1 },
-  detailLabel: { color: colors.muted, fontSize: 11, fontWeight: "700" },
-  detailValue: { color: colors.text, fontSize: 13, fontWeight: "800", marginTop: 3 },
-  reasonBox: { backgroundColor: colors.dangerSoft, borderRadius: 13, padding: 12, marginTop: 10 },
-  reasonLabel: { color: colors.danger, fontSize: 12, fontWeight: "900" },
-  reasonText: { color: colors.text, fontSize: 13, lineHeight: 19, marginTop: 4 },
+  detailLabel: { color: colors.muted, fontSize: 13, fontWeight: "700" },
+  detailValue: { color: colors.text, fontSize: 16, lineHeight: 22, fontWeight: "800", marginTop: 3 },
+  reasonBox: { backgroundColor: colors.dangerSoft, borderRadius: 14, padding: 14, marginTop: 10 },
+  reasonLabel: { color: colors.danger, fontSize: 14, fontWeight: "900" },
+  reasonText: { color: colors.text, fontSize: 15, lineHeight: 22, marginTop: 5 },
   muted: { ...typography.bodySm, color: colors.muted, marginTop: 4 },
   mutedSmall: { ...typography.caption, color: colors.muted, marginTop: 4 },
   successCard: { marginBottom: spacing.md, backgroundColor: colors.successSoft, borderColor: "#C9E4D2" },
@@ -305,9 +305,9 @@ const styles = StyleSheet.create({
   errorText: { ...typography.body, color: "#8F3838" },
   noticeCard: { marginBottom: spacing.md },
   noticeTitle: { ...typography.body, fontWeight: "900", color: colors.text, marginBottom: 4 },
-  actions: { gap: 0, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 15 },
-  actionsTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
-  actionsHint: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 3, marginBottom: 13 },
-  actionButtonText: { color: "#FFFFFF", fontSize: 15, fontWeight: "900" },
+  actions: { gap: 0, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 16 },
+  actionsTitle: { color: colors.text, fontSize: 18, fontWeight: "900" },
+  actionsHint: { color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 4, marginBottom: 14 },
+  actionButtonText: { color: "#FFFFFF", fontSize: 16, fontWeight: "900" },
   actionBtn: { marginTop: spacing.sm },
 });

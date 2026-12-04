@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { Button, Text } from "../../components";
 import { colors, radius } from "../../theme";
@@ -85,7 +85,7 @@ function MetricCard({
   return (
     <View style={styles.metricCard}>
       <View style={[styles.metricIcon, { backgroundColor: palette.bg }]}>
-        <Ionicons name={icon} size={19} color={palette.icon} />
+        <Ionicons name={icon} size={22} color={palette.icon} />
       </View>
       <Text style={[styles.metricValue, { color: palette.value }]}>{value}</Text>
       <Text style={styles.metricLabel}>{label}</Text>
@@ -95,15 +95,18 @@ function MetricCard({
 
 function QuickLink({
   icon,
+  iconFamily = "ionicons",
   title,
   description,
   onPress,
 }: {
-  icon: IconName;
+  icon: any;
+  iconFamily?: "ionicons" | "material";
   title: string;
   description: string;
   onPress: () => void;
 }) {
+  const IconComp = iconFamily === "material" ? MaterialCommunityIcons : Ionicons;
   return (
     <Pressable
       onPress={onPress}
@@ -111,13 +114,13 @@ function QuickLink({
       accessibilityRole="button"
     >
       <View style={styles.quickIcon}>
-        <Ionicons name={icon} size={21} color={colors.primary} />
+        <IconComp name={icon} size={24} color={colors.primary} />
       </View>
       <View style={styles.quickCopy}>
         <Text style={styles.quickTitle}>{title}</Text>
         <Text style={styles.quickDescription}>{description}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+      <Ionicons name="chevron-forward" size={20} color={colors.muted} />
     </Pressable>
   );
 }
@@ -147,7 +150,7 @@ function DoseRow({
         {dose.anh_url ? (
           <Image source={{ uri: dose.anh_url }} style={styles.doseImage} />
         ) : (
-          <Ionicons name="medkit-outline" size={19} color={colors.primary} />
+          <MaterialCommunityIcons name="pill" size={22} color={colors.primary} />
         )}
       </View>
       <View style={styles.doseCopy}>
@@ -161,7 +164,7 @@ function DoseRow({
           {doseLabel(dose.trang_thai)}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" size={16} color={colors.muted} />
+      <Ionicons name="chevron-forward" size={18} color={colors.muted} />
     </Pressable>
   );
 }
@@ -284,26 +287,6 @@ export default function HomeScreen() {
           />
         }
       >
-        <View style={styles.topBar}>
-          <View style={styles.brand}>
-            <View style={styles.brandMark}>
-              <Ionicons name="leaf-outline" size={22} color="#FFFFFF" />
-            </View>
-            <View>
-              <Text style={styles.brandName}>MedReminder</Text>
-              <Text style={styles.brandCaption}>CHĂM SÓC SỨC KHỎE MỖI NGÀY</Text>
-            </View>
-          </View>
-          <Pressable
-            onPress={() => router.push("/(tabs)/thong_bao")}
-            style={styles.notificationButton}
-            accessibilityRole="button"
-            accessibilityLabel="Mở thông báo"
-          >
-            <Ionicons name="notifications-outline" size={23} color={colors.text} />
-          </Pressable>
-        </View>
-
         <View style={styles.greeting}>
           <View style={styles.greetingCopy}>
             <Text style={styles.dateLabel}>{dateLabel}</Text>
@@ -312,8 +295,18 @@ export default function HomeScreen() {
               Hãy cùng chăm sóc sức khỏe thật tốt hôm nay nhé.
             </Text>
           </View>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{initial}</Text>
+          <View style={styles.greetingActions}>
+            <Pressable
+              onPress={() => router.push("/(tabs)/thong_bao")}
+              style={styles.notificationButton}
+              accessibilityRole="button"
+              accessibilityLabel="Mở thông báo"
+            >
+              <Ionicons name="notifications-outline" size={26} color={colors.text} />
+            </Pressable>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>{initial}</Text>
+            </View>
           </View>
         </View>
 
@@ -326,7 +319,7 @@ export default function HomeScreen() {
               <Text style={styles.heroTitle}>Tiến độ uống thuốc</Text>
             </View>
             <View style={styles.todayBadge}>
-              <Ionicons name="calendar-outline" size={15} color="#E5F2EA" />
+              <Ionicons name="calendar-outline" size={18} color="#E5F2EA" />
               <Text style={styles.todayBadgeText}>Hôm nay</Text>
             </View>
           </View>
@@ -350,7 +343,7 @@ export default function HomeScreen() {
         {isWeb && !pushEnabled ? (
           <View style={styles.pushCard}>
             <View style={styles.pushIcon}>
-              <Ionicons name="notifications-outline" size={23} color={colors.primary} />
+              <Ionicons name="notifications-outline" size={26} color={colors.primary} />
             </View>
             <View style={styles.pushCopy}>
               <Text style={styles.pushTitle}>Bật thông báo nhắc thuốc</Text>
@@ -398,7 +391,7 @@ export default function HomeScreen() {
                     {next.anh_url ? (
                       <Image source={{ uri: next.anh_url }} style={styles.medicineImage} resizeMode="cover" />
                     ) : (
-                      <Ionicons name="medkit-outline" size={34} color={colors.primary} />
+                      <MaterialCommunityIcons name="pill" size={38} color={colors.primary} />
                     )}
                   </View>
                   <View style={styles.medicineCopy}>
@@ -417,12 +410,12 @@ export default function HomeScreen() {
                   block
                   style={styles.confirmButton}
                 >
-                  <Ionicons name="checkmark-circle-outline" size={21} color="#FFFFFF" />
+                  <Ionicons name="checkmark-circle-outline" size={24} color="#FFFFFF" />
                   <Text style={styles.confirmButtonText}>Đã uống thuốc</Text>
                 </Button>
                 <Pressable onPress={() => openDose(next.id)} style={styles.moreButton}>
                   <Text style={styles.moreButtonText}>Xem chi tiết / Nhắc lại sau</Text>
-                  <Ionicons name="chevron-forward" size={17} color={colors.primary} />
+                  <Ionicons name="chevron-forward" size={20} color={colors.primary} />
                 </Pressable>
               </View>
             ) : (
@@ -430,7 +423,7 @@ export default function HomeScreen() {
                 <View style={styles.completeIcon}>
                   <Ionicons
                     name={total === 0 ? "calendar-outline" : "checkmark-done-outline"}
-                    size={30}
+                    size={34}
                     color={colors.success}
                   />
                 </View>
@@ -466,7 +459,7 @@ export default function HomeScreen() {
                   style={styles.textAction}
                 >
                   <Text style={styles.textActionLabel}>Xem lịch</Text>
-                  <Ionicons name="chevron-forward" size={16} color={colors.primary} />
+                  <Ionicons name="chevron-forward" size={18} color={colors.primary} />
                 </Pressable>
               </View>
 
@@ -491,7 +484,7 @@ export default function HomeScreen() {
 
                     {periodDoses.length === 0 ? (
                       <View style={styles.periodEmpty}>
-                        <Ionicons name="leaf-outline" size={17} color={colors.muted} />
+                        <Ionicons name="leaf-outline" size={20} color={colors.muted} />
                         <Text style={styles.periodEmptyText}>Chưa có lịch trong buổi này</Text>
                       </View>
                     ) : (
@@ -542,7 +535,7 @@ export default function HomeScreen() {
                 />
               </View>
               <View style={styles.statsFootnote}>
-                <Ionicons name="information-circle-outline" size={17} color={colors.muted} />
+                <Ionicons name="information-circle-outline" size={20} color={colors.muted} />
                 <Text style={styles.statsFootnoteText}>
                   Số liệu được cập nhật khi xác nhận uống thuốc.
                 </Text>
@@ -563,7 +556,8 @@ export default function HomeScreen() {
                 onPress={() => router.push("/(tabs)/lich_uong")}
               />
               <QuickLink
-                icon="medkit-outline"
+                icon="pill"
+                iconFamily="material"
                 title="Danh sách thuốc"
                 description="Thông tin và lịch sử thuốc"
                 onPress={() => router.push("/(tabs)/thuoc")}
@@ -584,7 +578,7 @@ export default function HomeScreen() {
 
             <View style={styles.careNote}>
               <View style={styles.careNoteIcon}>
-                <Ionicons name="heart" size={19} color={colors.primary} />
+                <Ionicons name="heart" size={22} color={colors.primary} />
               </View>
               <Text style={styles.careNoteTitle}>Một lời nhắc nhỏ</Text>
               <Text style={styles.careNoteText}>
@@ -614,38 +608,10 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
 
-  topBar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: 27,
-  },
-  brand: { flexDirection: "row", alignItems: "center", gap: 11 },
-  brandMark: {
-    width: 44,
-    height: 44,
-    borderRadius: 15,
-    backgroundColor: colors.primary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  brandName: {
-    color: colors.text,
-    fontSize: 19,
-    fontWeight: "900",
-    letterSpacing: -0.5,
-  },
-  brandCaption: {
-    color: colors.muted,
-    fontSize: 9,
-    fontWeight: "800",
-    letterSpacing: 1.1,
-    marginTop: 3,
-  },
   notificationButton: {
-    width: 46,
-    height: 46,
-    borderRadius: 15,
+    width: 50,
+    height: 50,
+    borderRadius: 16,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
@@ -661,6 +627,11 @@ const styles = StyleSheet.create({
     marginBottom: 23,
   },
   greetingCopy: { flex: 1 },
+  greetingActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
   dateLabel: {
     color: colors.muted,
     fontSize: 13,
@@ -682,8 +653,8 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   avatar: {
-    width: 55,
-    height: 55,
+    width: 60,
+    height: 60,
     borderRadius: 20,
     backgroundColor: colors.primarySoft,
     borderWidth: 1,
@@ -691,7 +662,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarText: { color: colors.primaryDark, fontSize: 22, fontWeight: "900" },
+  avatarText: { color: colors.primaryDark, fontSize: 24, fontWeight: "900" },
 
   heroCard: {
     backgroundColor: colors.primaryDark,
@@ -727,12 +698,12 @@ const styles = StyleSheet.create({
   },
   heroEyebrow: {
     color: "#C6DFD1",
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 1.4,
     marginBottom: 7,
   },
-  heroTitle: { color: "#FFFFFF", fontSize: 21, fontWeight: "800" },
+  heroTitle: { color: "#FFFFFF", fontSize: 23, fontWeight: "800" },
   todayBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -742,7 +713,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
-  todayBadgeText: { color: "#E5F2EA", fontSize: 12, fontWeight: "700" },
+  todayBadgeText: { color: "#E5F2EA", fontSize: 13, fontWeight: "700" },
   heroProgressRow: {
     padding: 23,
     paddingTop: 24,
@@ -753,15 +724,15 @@ const styles = StyleSheet.create({
   heroProgressCopy: { flex: 1 },
   heroPercent: {
     color: "#FFFFFF",
-    fontSize: 43,
-    lineHeight: 50,
+    fontSize: 48,
+    lineHeight: 56,
     fontWeight: "900",
     letterSpacing: -1.5,
   },
   heroHint: {
     color: "#D6E9DE",
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 16,
+    lineHeight: 26,
     marginTop: 3,
     marginBottom: 15,
   },
@@ -777,17 +748,17 @@ const styles = StyleSheet.create({
     backgroundColor: "#B5DCC7",
   },
   progressCircle: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
+    width: 96,
+    height: 96,
+    borderRadius: 48,
     backgroundColor: "rgba(255,255,255,0.10)",
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.18)",
     alignItems: "center",
     justifyContent: "center",
   },
-  progressCircleValue: { color: "#FFFFFF", fontSize: 25, fontWeight: "900" },
-  progressCircleLabel: { color: "#D6E9DE", fontSize: 11, fontWeight: "600" },
+  progressCircleValue: { color: "#FFFFFF", fontSize: 28, fontWeight: "900" },
+  progressCircleLabel: { color: "#D6E9DE", fontSize: 12, fontWeight: "600" },
 
   pushCard: {
     flexDirection: "row",
@@ -801,19 +772,19 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   pushIcon: {
-    width: 43,
-    height: 43,
-    borderRadius: 14,
+    width: 48,
+    height: 48,
+    borderRadius: 15,
     backgroundColor: colors.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
   pushCopy: { flex: 1 },
-  pushTitle: { color: colors.text, fontSize: 16, fontWeight: "800" },
+  pushTitle: { color: colors.text, fontSize: 18, fontWeight: "800" },
   pushDescription: {
     color: colors.muted,
-    fontSize: 14,
-    lineHeight: 21,
+    fontSize: 16,
+    lineHeight: 28,
     marginTop: 4,
   },
   pushButton: { alignSelf: "flex-start", marginTop: 12 },
@@ -835,26 +806,26 @@ const styles = StyleSheet.create({
   sectionHeaderCopy: { flex: 1 },
   eyebrow: {
     color: colors.primary,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 1.2,
     fontWeight: "900",
     marginBottom: 5,
   },
   sectionTitle: {
     color: colors.text,
-    fontSize: 21,
-    lineHeight: 27,
+    fontSize: 23,
+    lineHeight: 30,
     fontWeight: "900",
     letterSpacing: -0.4,
   },
   sectionSubtitle: {
     color: colors.muted,
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 16,
+    lineHeight: 26,
     marginTop: 4,
   },
   textAction: { flexDirection: "row", alignItems: "center", gap: 2, paddingVertical: 7 },
-  textActionLabel: { color: colors.primary, fontSize: 13, fontWeight: "800" },
+  textActionLabel: { color: colors.primary, fontSize: 15, fontWeight: "800" },
 
   nextDoseCard: {
     backgroundColor: colors.surface,
@@ -883,11 +854,11 @@ const styles = StyleSheet.create({
   liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.warning },
   nextDoseLabelText: {
     color: colors.warning,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: "900",
     letterSpacing: 0.55,
   },
-  nextDoseTime: { color: colors.primaryDark, fontSize: 22, fontWeight: "900" },
+  nextDoseTime: { color: colors.primaryDark, fontSize: 24, fontWeight: "900" },
   nextMedicineRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -896,9 +867,9 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   medicineImageWrap: {
-    width: 72,
-    height: 72,
-    borderRadius: 20,
+    width: 80,
+    height: 80,
+    borderRadius: 22,
     backgroundColor: colors.primarySoft,
     alignItems: "center",
     justifyContent: "center",
@@ -906,25 +877,25 @@ const styles = StyleSheet.create({
   },
   medicineImage: { width: "100%", height: "100%" },
   medicineCopy: { flex: 1 },
-  medicineName: { color: colors.text, fontSize: 20, lineHeight: 26, fontWeight: "900" },
-  medicineDose: { color: colors.primary, fontSize: 15, fontWeight: "700", marginTop: 4 },
-  medicineInstruction: { color: colors.muted, fontSize: 13, lineHeight: 19, marginTop: 5 },
+  medicineName: { color: colors.text, fontSize: 22, lineHeight: 30, fontWeight: "900" },
+  medicineDose: { color: colors.primary, fontSize: 17, fontWeight: "700", marginTop: 4 },
+  medicineInstruction: { color: colors.muted, fontSize: 15, lineHeight: 24, marginTop: 5 },
   cardDivider: { height: 1, backgroundColor: colors.border, marginBottom: 16 },
   confirmButton: {
     backgroundColor: colors.primary,
     borderRadius: 15,
     gap: 8,
   },
-  confirmButtonText: { color: "#FFFFFF", fontSize: 17, fontWeight: "800" },
+  confirmButtonText: { color: "#FFFFFF", fontSize: 19, fontWeight: "800" },
   moreButton: {
-    minHeight: 43,
+    minHeight: 48,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 5,
     marginTop: 7,
   },
-  moreButtonText: { color: colors.primary, fontSize: 14, fontWeight: "700" },
+  moreButtonText: { color: colors.primary, fontSize: 16, fontWeight: "700" },
   completeCard: {
     alignItems: "center",
     padding: 22,
@@ -943,11 +914,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 13,
   },
-  completeTitle: { color: colors.text, fontSize: 18, fontWeight: "900", textAlign: "center" },
+  completeTitle: { color: colors.text, fontSize: 20, fontWeight: "900", textAlign: "center" },
   completeDescription: {
     color: colors.muted,
-    fontSize: 14,
-    lineHeight: 21,
+    fontSize: 16,
+    lineHeight: 28,
     textAlign: "center",
     marginTop: 7,
     marginBottom: 15,
@@ -966,27 +937,27 @@ const styles = StyleSheet.create({
   },
   periodHeader: { flexDirection: "row", alignItems: "center", gap: 11, marginBottom: 12 },
   periodIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 14,
+    width: 46,
+    height: 46,
+    borderRadius: 15,
     backgroundColor: colors.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
-  periodEmoji: { fontSize: 20 },
+  periodEmoji: { fontSize: 22 },
   periodHeadingCopy: { flex: 1 },
-  periodTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
-  periodSubtitle: { color: colors.muted, fontSize: 12, marginTop: 3 },
+  periodTitle: { color: colors.text, fontSize: 18, fontWeight: "900" },
+  periodSubtitle: { color: colors.muted, fontSize: 13, marginTop: 3 },
   periodCount: {
-    minWidth: 30,
-    height: 30,
+    minWidth: 34,
+    height: 34,
     paddingHorizontal: 8,
     borderRadius: 11,
     backgroundColor: colors.surface2,
     alignItems: "center",
     justifyContent: "center",
   },
-  periodCountText: { color: colors.primaryDark, fontSize: 13, fontWeight: "900" },
+  periodCountText: { color: colors.primaryDark, fontSize: 15, fontWeight: "900" },
   periodEmpty: {
     minHeight: 43,
     paddingTop: 10,
@@ -996,10 +967,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
   },
-  periodEmptyText: { color: colors.muted, fontSize: 13 },
+  periodEmptyText: { color: colors.muted, fontSize: 15 },
   doseList: { borderTopWidth: 1, borderTopColor: colors.border },
   doseRow: {
-    minHeight: 67,
+    minHeight: 72,
     flexDirection: "row",
     alignItems: "center",
     gap: 9,
@@ -1008,11 +979,11 @@ const styles = StyleSheet.create({
     borderBottomColor: "#EDF2EE",
   },
   doseTimeBox: { minWidth: 50 },
-  doseTime: { color: colors.primaryDark, fontSize: 14, fontWeight: "900" },
+  doseTime: { color: colors.primaryDark, fontSize: 16, fontWeight: "900" },
   doseIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
+    width: 42,
+    height: 42,
+    borderRadius: 14,
     backgroundColor: colors.primarySoft,
     alignItems: "center",
     justifyContent: "center",
@@ -1020,10 +991,10 @@ const styles = StyleSheet.create({
   },
   doseImage: { width: "100%", height: "100%" },
   doseCopy: { flex: 1, minWidth: 0 },
-  doseName: { color: colors.text, fontSize: 14, fontWeight: "800" },
-  doseMeta: { color: colors.muted, fontSize: 12, marginTop: 3 },
+  doseName: { color: colors.text, fontSize: 16, fontWeight: "800" },
+  doseMeta: { color: colors.muted, fontSize: 13, marginTop: 3 },
   statusPill: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: radius.full },
-  statusText: { fontSize: 10, fontWeight: "800" },
+  statusText: { fontSize: 12, fontWeight: "800" },
   pressed: { opacity: 0.72 },
 
   statsPanel: {
@@ -1035,7 +1006,7 @@ const styles = StyleSheet.create({
   },
   metricsGrid: { gap: 9 },
   metricCard: {
-    minHeight: 94,
+    minHeight: 100,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
@@ -1046,14 +1017,14 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   metricIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 13,
+    width: 46,
+    height: 46,
+    borderRadius: 15,
     alignItems: "center",
     justifyContent: "center",
   },
-  metricValue: { minWidth: 38, fontSize: 27, fontWeight: "900" },
-  metricLabel: { flex: 1, color: colors.text, fontSize: 14, fontWeight: "800" },
+  metricValue: { minWidth: 38, fontSize: 30, fontWeight: "900" },
+  metricLabel: { flex: 1, color: colors.text, fontSize: 16, fontWeight: "800" },
   statsFootnote: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -1063,7 +1034,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.border,
   },
-  statsFootnoteText: { flex: 1, color: colors.muted, fontSize: 12, lineHeight: 18 },
+  statsFootnoteText: { flex: 1, color: colors.muted, fontSize: 13, lineHeight: 24 },
 
   quickPanel: {
     backgroundColor: colors.surface,
@@ -1081,16 +1052,16 @@ const styles = StyleSheet.create({
     borderBottomColor: "#EDF2EE",
   },
   quickIcon: {
-    width: 42,
-    height: 42,
-    borderRadius: 14,
+    width: 46,
+    height: 46,
+    borderRadius: 15,
     backgroundColor: colors.primarySoft,
     alignItems: "center",
     justifyContent: "center",
   },
   quickCopy: { flex: 1 },
-  quickTitle: { color: colors.text, fontSize: 14, fontWeight: "800" },
-  quickDescription: { color: colors.muted, fontSize: 12, marginTop: 3 },
+  quickTitle: { color: colors.text, fontSize: 16, fontWeight: "800" },
+  quickDescription: { color: colors.muted, fontSize: 13, marginTop: 3 },
 
   careNote: {
     backgroundColor: "#EAF3ED",
@@ -1100,14 +1071,14 @@ const styles = StyleSheet.create({
     padding: 18,
   },
   careNoteIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
+    width: 42,
+    height: 42,
+    borderRadius: 14,
     backgroundColor: colors.surface,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 11,
   },
-  careNoteTitle: { color: colors.primaryDark, fontSize: 15, fontWeight: "900" },
-  careNoteText: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 5 },
+  careNoteTitle: { color: colors.primaryDark, fontSize: 17, fontWeight: "900" },
+  careNoteText: { color: colors.muted, fontSize: 15, lineHeight: 26, marginTop: 5 },
 });

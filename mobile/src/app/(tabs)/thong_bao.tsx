@@ -89,28 +89,28 @@ export default function NotificationsScreen() {
             <Text style={styles.pageSub}>Theo dõi lời nhắc thuốc, cảnh báo và những lần hỏi thăm sức khỏe.</Text>
           </View>
           <View style={styles.headerIllustration}>
-            <Ionicons name="notifications" size={29} color={colors.primary} />
+            <Ionicons name="notifications" size={30} color={colors.primary} />
           </View>
         </View>
 
         <View style={styles.summaryGrid}>
           <View style={styles.summaryCard}>
             <View style={styles.summaryIcon}>
-              <Ionicons name="notifications-outline" size={19} color={colors.primary} />
+              <Ionicons name="notifications-outline" size={22} color={colors.primary} />
             </View>
             <Text style={styles.summaryValue}>{total}</Text>
             <Text style={styles.summaryLabel}>Tổng thông báo</Text>
           </View>
           <View style={styles.summaryCard}>
             <View style={[styles.summaryIcon, styles.successIcon]}>
-              <Ionicons name="checkmark-circle-outline" size={19} color={colors.success} />
+              <Ionicons name="checkmark-circle-outline" size={22} color={colors.success} />
             </View>
             <Text style={styles.summaryValue}>{sentCount}</Text>
             <Text style={styles.summaryLabel}>Đã gửi trong trang</Text>
           </View>
           <View style={styles.summaryCard}>
             <View style={[styles.summaryIcon, styles.warningIcon]}>
-              <Ionicons name="alert-circle-outline" size={19} color={colors.warning} />
+              <Ionicons name="alert-circle-outline" size={22} color={colors.warning} />
             </View>
             <Text style={styles.summaryValue}>{failedCount}</Text>
             <Text style={styles.summaryLabel}>Gửi chưa thành công</Text>
@@ -233,52 +233,52 @@ const styles = StyleSheet.create({
   scrollWide: { maxWidth: 1100, paddingHorizontal: 30, paddingTop: 25 },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, marginBottom: 23 },
   headerCopy: { flex: 1 },
-  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 5 },
-  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900", letterSpacing: -0.6 },
-  pageSub: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5, maxWidth: 580 },
-  headerIllustration: { width: 62, height: 62, borderRadius: 21, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  eyebrow: { color: colors.primary, fontSize: 12, fontWeight: "900", letterSpacing: 1.3, marginBottom: 6 },
+  pageTitle: { color: colors.text, fontSize: 32, lineHeight: 40, fontWeight: "900", letterSpacing: -0.6 },
+  pageSub: { color: colors.muted, fontSize: 16, lineHeight: 24, marginTop: 6, maxWidth: 580 },
+  headerIllustration: { width: 66, height: 66, borderRadius: 22, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
   summaryGrid: { flexDirection: "row", gap: 10, marginBottom: 20 },
-  summaryCard: { flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 17, borderWidth: 1, borderColor: colors.border, padding: 12 },
-  summaryIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 10 },
+  summaryCard: { flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, paddingVertical: 16, paddingHorizontal: 10, alignItems: "center" },
+  summaryIcon: { width: 42, height: 42, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 10 },
   successIcon: { backgroundColor: colors.successSoft },
   warningIcon: { backgroundColor: colors.warningSoft },
-  summaryValue: { color: colors.text, fontSize: 25, fontWeight: "900" },
-  summaryLabel: { color: colors.muted, fontSize: 11, marginTop: 3 },
+  summaryValue: { color: colors.text, fontSize: 26, fontWeight: "900", textAlign: "center" },
+  summaryLabel: { color: colors.muted, fontSize: 13, lineHeight: 18, marginTop: 4, textAlign: "center" },
   warningBlock: { marginBottom: 15 },
   settingsButton: { alignSelf: "flex-start", flexDirection: "row", gap: 6, marginTop: -5 },
-  settingsButtonText: { color: colors.primaryDark, fontSize: 13, fontWeight: "800" },
+  settingsButtonText: { color: colors.primaryDark, fontSize: 14, fontWeight: "800" },
   listHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 5, marginBottom: 15 },
-  listTitle: { color: colors.text, fontSize: 20, fontWeight: "900" },
-  listSubtitle: { color: colors.muted, fontSize: 12, marginTop: 3 },
-  pageCount: { backgroundColor: colors.primarySoft, borderRadius: radius.full, paddingHorizontal: 11, paddingVertical: 7 },
-  pageCountText: { color: colors.primaryDark, fontSize: 12, fontWeight: "800" },
+  listTitle: { color: colors.text, fontSize: 22, fontWeight: "900" },
+  listSubtitle: { color: colors.muted, fontSize: 14, marginTop: 4 },
+  pageCount: { backgroundColor: colors.primarySoft, borderRadius: radius.full, paddingHorizontal: 12, paddingVertical: 8 },
+  pageCountText: { color: colors.primaryDark, fontSize: 13, fontWeight: "800" },
   timeline: { gap: 0 },
   timelineWide: { maxWidth: 900 },
-  timelineEntry: { flexDirection: "row", gap: 10, minHeight: 120 },
-  timelineRail: { width: 42, alignItems: "center" },
-  timelineIcon: { width: 40, height: 40, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  timelineEntry: { flexDirection: "row", gap: 12, minHeight: 120 },
+  timelineRail: { width: 46, alignItems: "center" },
+  timelineIcon: { width: 44, height: 44, borderRadius: 15, alignItems: "center", justifyContent: "center" },
   timelineLine: { flex: 1, width: 2, backgroundColor: "#D8E6DD", marginTop: 6, marginBottom: 4 },
-  notificationCard: { flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 15, marginBottom: 13 },
+  notificationCard: { flex: 1, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 16, marginBottom: 14 },
   cardPressed: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
   notificationTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
-  kindPill: { backgroundColor: colors.surface2, borderRadius: radius.full, paddingHorizontal: 9, paddingVertical: 5 },
-  kindText: { fontSize: 11, fontWeight: "800" },
-  timeText: { color: colors.muted, fontSize: 11 },
-  notificationTitle: { color: colors.text, fontSize: 16, lineHeight: 22, fontWeight: "900", marginTop: 10 },
-  notificationBody: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 5 },
-  notificationFooter: { borderTopWidth: 1, borderTopColor: colors.border, marginTop: 12, paddingTop: 10, flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
-  deliveryStatus: { flexDirection: "row", alignItems: "center", gap: 5 },
+  kindPill: { backgroundColor: colors.surface2, borderRadius: radius.full, paddingHorizontal: 10, paddingVertical: 6 },
+  kindText: { fontSize: 12, fontWeight: "800" },
+  timeText: { color: colors.muted, fontSize: 13 },
+  notificationTitle: { color: colors.text, fontSize: 18, lineHeight: 24, fontWeight: "900", marginTop: 10 },
+  notificationBody: { color: colors.muted, fontSize: 15, lineHeight: 22, marginTop: 6 },
+  notificationFooter: { borderTopWidth: 1, borderTopColor: colors.border, marginTop: 14, paddingTop: 12, flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 },
+  deliveryStatus: { flexDirection: "row", alignItems: "center", gap: 6 },
   delivered: { },
   failed: { },
-  deliveryText: { fontSize: 11, fontWeight: "800" },
+  deliveryText: { fontSize: 13, fontWeight: "800" },
   deliveredText: { color: colors.success },
   failedText: { color: colors.warning },
   openDetail: { flexDirection: "row", alignItems: "center", gap: 4 },
-  openDetailText: { color: colors.primary, fontSize: 12, fontWeight: "800" },
-  emptyState: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 28, alignItems: "center" },
-  emptyIcon: { width: 66, height: 66, borderRadius: 21, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 14 },
-  emptyTitle: { color: colors.text, fontSize: 18, fontWeight: "900" },
-  emptyText: { color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: "center", marginTop: 6, maxWidth: 430 },
+  openDetailText: { color: colors.primary, fontSize: 14, fontWeight: "800" },
+  emptyState: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 30, alignItems: "center" },
+  emptyIcon: { width: 72, height: 72, borderRadius: 22, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 14 },
+  emptyTitle: { color: colors.text, fontSize: 22, fontWeight: "900", textAlign: "center" },
+  emptyText: { color: colors.muted, fontSize: 16, lineHeight: 24, textAlign: "center", marginTop: 8, maxWidth: 430 },
   pagination: { flexDirection: "row", gap: 10, marginTop: 20 },
   pageButton: { flex: 1 },
 });

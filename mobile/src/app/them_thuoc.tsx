@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { Card, Button, DateField, Input, Text, TimeField } from '../components';
 import { colors, spacing, typography } from '../theme';
@@ -124,7 +124,7 @@ export default function MedicationNewScreen() {
 
           <View style={styles.formIntro}>
             <View style={styles.formIntroIcon}>
-              <Ionicons name="medkit-outline" size={25} color={colors.primary} />
+              <MaterialCommunityIcons name="pill" size={25} color="#FFFFFF" />
             </View>
             <Text style={styles.formIntroTitle}>Thiết lập thuốc mới</Text>
             <Text style={styles.formIntroText}>Nhập thông tin thuốc và các khung giờ sử dụng để tạo lịch nhắc phù hợp.</Text>

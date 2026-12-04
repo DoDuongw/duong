@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { StateView, Button, Notice, ReasonDialog, Text } from "../../components";
 import { colors, radius } from "../../theme";
 import { useAuth } from "../../hooks/useXacThuc";
@@ -400,20 +400,20 @@ export default function ScheduleScreen() {
         <View style={styles.daySummaryCard}>
           <View style={styles.daySummaryTop}>
             <View style={styles.daySummaryCopy}>
-              <Text style={styles.sectionEyebrow}>CHI TIẾT NGÀY</Text>
+              <Text style={styles.daySummaryEyebrow}>CHI TIẾT NGÀY</Text>
               <Text style={styles.selectedDate}>{formatDisplayDate(effectiveDate)}</Text>
               <Text style={styles.selectedSub}>
                 {doses.length > 0
                   ? doses.length + " lần uống · " + confirmedCount + " đã uống · " + remainingCount + " chưa uống"
-                  : "Không có lần uống nào"}
+                  : "Không có lịch uống nào trong ngày này"}
               </Text>
             </View>
             <View style={styles.dayNav}>
               <Pressable onPress={() => shiftDate(-1)} style={styles.dayNavBtn} accessibilityRole="button" accessibilityLabel="Ngày trước">
-                <Ionicons name="chevron-back" size={20} color={colors.primary} />
+                <Ionicons name="chevron-back" size={20} color="#FFFFFF" />
               </Pressable>
               <Pressable onPress={() => shiftDate(1)} style={styles.dayNavBtn} accessibilityRole="button" accessibilityLabel="Ngày sau">
-                <Ionicons name="chevron-forward" size={20} color={colors.primary} />
+                <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
               </Pressable>
             </View>
           </View>
@@ -434,7 +434,7 @@ export default function ScheduleScreen() {
 
           {!isToday ? (
             <Pressable onPress={goToday} style={styles.backToday}>
-              <Ionicons name="today-outline" size={16} color={colors.primary} />
+              <Ionicons name="today-outline" size={16} color="#FFFFFF" />
               <Text style={styles.backTodayText}>Quay về hôm nay</Text>
             </Pressable>
           ) : null}
@@ -503,7 +503,7 @@ export default function ScheduleScreen() {
                             <Image source={{ uri: dose.anh_url }} style={styles.doseThumb} />
                           ) : (
                             <View style={styles.doseThumbPlaceholder}>
-                              <Ionicons name="medkit-outline" size={20} color={colors.primary} />
+                              <MaterialCommunityIcons name="pill" size={20} color={colors.primary} />
                             </View>
                           )}
                           <View style={styles.doseCopy}>
@@ -593,29 +593,29 @@ const styles = StyleSheet.create({
   scrollWide: { maxWidth: 1440, paddingHorizontal: 32, paddingTop: 25 },
   pageHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, marginBottom: 22 },
   headerCopy: { flex: 1 },
-  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 5 },
-  pageTitle: { color: colors.text, fontSize: 28, lineHeight: 35, fontWeight: "900" },
-  pageSub: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
+  eyebrow: { color: colors.primary, fontSize: 12, fontWeight: "900", letterSpacing: 1.3, marginBottom: 6 },
+  pageTitle: { color: colors.text, fontSize: 32, lineHeight: 40, fontWeight: "900" },
+  pageSub: { color: colors.muted, fontSize: 16, lineHeight: 24, marginTop: 6 },
   headerIcon: { width: 54, height: 54, borderRadius: 18, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
   returnButton: { alignSelf: "flex-start", marginTop: 7 },
   calendarCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 17, marginBottom: 15 },
   calendarCardWide: { padding: 23 },
   calendarHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 10, marginBottom: 15 },
-  sectionEyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.2, marginBottom: 4 },
-  sectionTitle: { color: colors.text, fontSize: 20, lineHeight: 26, fontWeight: "900" },
-  calendarCaption: { color: colors.muted, fontSize: 12, marginTop: 4 },
+  sectionEyebrow: { color: colors.primary, fontSize: 12, fontWeight: "900", letterSpacing: 1.2, marginBottom: 5 },
+  sectionTitle: { color: colors.text, fontSize: 22, lineHeight: 28, fontWeight: "900" },
+  calendarCaption: { color: colors.muted, fontSize: 14, lineHeight: 20, marginTop: 4 },
   todayButton: { minWidth: 91 },
   monthRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 },
   monthNavBtn: { width: 40, height: 40, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface2 },
   monthCenter: { flex: 1, alignItems: "center" },
-  monthTitle: { color: colors.text, fontSize: 17, fontWeight: "900" },
+  monthTitle: { color: colors.text, fontSize: 19, fontWeight: "900" },
   weekRow: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: colors.border, paddingBottom: 8, marginBottom: 7 },
-  weekday: { width: "14.285%", textAlign: "center", color: colors.muted, fontSize: 12, fontWeight: "800" },
+  weekday: { width: "14.285%", textAlign: "center", color: colors.muted, fontSize: 13, fontWeight: "800" },
   calendarGrid: { flexDirection: "row", flexWrap: "wrap" },
-  dayCell: { width: "14.285%", minHeight: 49, alignItems: "center", justifyContent: "center", borderRadius: 13, paddingVertical: 5 },
+  dayCell: { width: "14.285%", minHeight: 52, alignItems: "center", justifyContent: "center", borderRadius: 13, paddingVertical: 6 },
   dayToday: { borderWidth: 1.5, borderColor: colors.primary },
   daySelected: { backgroundColor: colors.primary },
-  dayText: { color: colors.text, fontSize: 15, fontWeight: "700" },
+  dayText: { color: colors.text, fontSize: 16, fontWeight: "700" },
   dayTodayText: { color: colors.primaryDark, fontWeight: "900" },
   daySelectedText: { color: "#FFFFFF", fontWeight: "900" },
   dayDot: { width: 5, height: 5, borderRadius: 3, marginTop: 3 },
@@ -623,59 +623,60 @@ const styles = StyleSheet.create({
   calendarFooter: { flexDirection: "row", flexWrap: "wrap", gap: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, marginTop: 8 },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 5 },
   legendDot: { width: 7, height: 7, borderRadius: 4 },
-  legendText: { color: colors.muted, fontSize: 11 },
-  timezoneText: { color: colors.muted, fontSize: 11, marginTop: 10, textAlign: "right" },
-  daySummaryCard: { backgroundColor: colors.primaryDark, borderRadius: 20, padding: 18, marginBottom: 21 },
-  daySummaryTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  legendText: { color: colors.muted, fontSize: 13 },
+  timezoneText: { color: colors.muted, fontSize: 12, marginTop: 10, textAlign: "right" },
+  daySummaryCard: { backgroundColor: colors.primaryDark, borderRadius: 22, padding: 20, marginBottom: 21, borderWidth: 1, borderColor: "#3E7A5D" },
+  daySummaryTop: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: 12 },
   daySummaryCopy: { flex: 1 },
-  selectedDate: { color: "#FFFFFF", fontSize: 20, fontWeight: "900", textTransform: "capitalize" },
-  selectedSub: { color: "#D7E8DE", fontSize: 12, marginTop: 4 },
-  dayNav: { flexDirection: "row", gap: 7 },
-  dayNavBtn: { width: 39, height: 39, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.13)", alignItems: "center", justifyContent: "center" },
-  progressArea: { marginTop: 15, flexDirection: "row", alignItems: "center", gap: 10 },
-  progressTrack: { flex: 1, height: 8, borderRadius: 8, backgroundColor: "rgba(255,255,255,0.18)", overflow: "hidden" },
-  progressFill: { height: "100%", borderRadius: 8, backgroundColor: "#B6DCC7" },
-  progressLabel: { color: "#E2EFE7", fontSize: 11, fontWeight: "800" },
-  backToday: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 12, alignSelf: "flex-start" },
-  backTodayText: { color: "#FFFFFF", fontSize: 12, fontWeight: "800" },
+  daySummaryEyebrow: { color: "#D6EADF", fontSize: 13, fontWeight: "800", letterSpacing: 1.1, marginBottom: 6 },
+  selectedDate: { color: "#FFFFFF", fontSize: 26, lineHeight: 34, fontWeight: "900", textTransform: "capitalize" },
+  selectedSub: { color: "#EAF4EE", fontSize: 15, lineHeight: 22, marginTop: 8 },
+  dayNav: { flexDirection: "row", gap: 8, marginTop: 2 },
+  dayNavBtn: { width: 42, height: 42, borderRadius: 13, backgroundColor: "rgba(255,255,255,0.16)", borderWidth: 1, borderColor: "rgba(255,255,255,0.18)", alignItems: "center", justifyContent: "center" },
+  progressArea: { marginTop: 16, flexDirection: "row", alignItems: "center", gap: 12 },
+  progressTrack: { flex: 1, height: 10, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.18)", overflow: "hidden" },
+  progressFill: { height: "100%", borderRadius: 10, backgroundColor: "#C7E7D4" },
+  progressLabel: { color: "#FFFFFF", fontSize: 14, fontWeight: "800", minWidth: 94, textAlign: "right" },
+  backToday: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 14, alignSelf: "flex-start", backgroundColor: "rgba(255,255,255,0.12)", paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10 },
+  backTodayText: { color: "#FFFFFF", fontSize: 15, fontWeight: "800" },
   emptyCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 28, alignItems: "center" },
   emptyIcon: { width: 62, height: 62, borderRadius: 20, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 12 },
-  emptyTitle: { color: colors.text, fontSize: 19, fontWeight: "900" },
-  emptyText: { color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: "center", marginTop: 5 },
+  emptyTitle: { color: colors.text, fontSize: 21, fontWeight: "900" },
+  emptyText: { color: colors.muted, fontSize: 15, lineHeight: 23, textAlign: "center", marginTop: 6 },
   emptyAction: { marginTop: 16 },
   scheduleColumns: { gap: 20 },
   scheduleColumnsWide: { flexDirection: "row", alignItems: "flex-start", gap: 22 },
   scheduleMain: { flex: 1.35, minWidth: 0 },
   scheduleSide: { gap: 14 },
-  doseListHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 13 },
-  doseListCount: { color: colors.primaryDark, backgroundColor: colors.primarySoft, borderRadius: radius.full, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 5, fontSize: 12, fontWeight: "800" },
-  group: { marginBottom: 17 },
-  groupHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 9 },
-  groupIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
-  groupEmoji: { fontSize: 19 },
+  doseListHeading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 14 },
+  doseListCount: { color: colors.primaryDark, backgroundColor: colors.primarySoft, borderRadius: radius.full, overflow: "hidden", paddingHorizontal: 12, paddingVertical: 6, fontSize: 13, fontWeight: "800" },
+  group: { marginBottom: 18 },
+  groupHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
+  groupIcon: { width: 42, height: 42, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  groupEmoji: { fontSize: 20 },
   groupHeadingCopy: { flex: 1 },
-  groupTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
-  groupCount: { color: colors.muted, fontSize: 11, marginTop: 2 },
-  doseCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 17, padding: 13, marginBottom: 9 },
-  doseRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  timeBadge: { minWidth: 57, paddingVertical: 8, paddingHorizontal: 7, borderRadius: 11, backgroundColor: colors.primarySoft, alignItems: "center" },
-  doseTime: { color: colors.primaryDark, fontSize: 13, fontWeight: "900" },
-  doseThumb: { width: 43, height: 43, borderRadius: 13, backgroundColor: colors.surface2 },
-  doseThumbPlaceholder: { width: 43, height: 43, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  groupTitle: { color: colors.text, fontSize: 18, fontWeight: "900" },
+  groupCount: { color: colors.muted, fontSize: 14, marginTop: 2 },
+  doseCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 18, padding: 14, marginBottom: 10 },
+  doseRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  timeBadge: { minWidth: 64, paddingVertical: 10, paddingHorizontal: 8, borderRadius: 12, backgroundColor: "#E7F2EC", borderWidth: 1, borderColor: "#D2E6DA", alignItems: "center" },
+  doseTime: { color: colors.primaryDark, fontSize: 16, fontWeight: "900" },
+  doseThumb: { width: 50, height: 50, borderRadius: 14, backgroundColor: colors.surface2 },
+  doseThumbPlaceholder: { width: 50, height: 50, borderRadius: 14, backgroundColor: "#EEF6F1", borderWidth: 1, borderColor: "#DCEBE3", alignItems: "center", justifyContent: "center" },
   doseCopy: { flex: 1, minWidth: 0 },
-  doseName: { color: colors.text, fontSize: 14, fontWeight: "900" },
-  doseMeta: { color: colors.muted, fontSize: 11, marginTop: 3 },
-  doseInstruction: { color: colors.muted, fontSize: 11, marginTop: 3 },
+  doseName: { color: colors.text, fontSize: 18, lineHeight: 24, fontWeight: "900" },
+  doseMeta: { color: "#556A61", fontSize: 14, lineHeight: 20, marginTop: 4 },
+  doseInstruction: { color: colors.muted, fontSize: 13, lineHeight: 18, marginTop: 3 },
   actionRow: { flexDirection: "row", gap: 7, marginTop: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 11 },
   actionBtn: { flex: 1, minWidth: 0, paddingHorizontal: 6 },
   sideInfoCard: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 17, minWidth: 260 },
   sideInfoIcon: { width: 40, height: 40, borderRadius: 13, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 10 },
-  sideInfoTitle: { color: colors.text, fontSize: 16, fontWeight: "900", marginBottom: 12 },
-  sideMetricRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 9, borderTopWidth: 1, borderTopColor: colors.border },
-  sideMetricLabel: { color: colors.muted, fontSize: 13 },
-  sideMetricValue: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  sideInfoTitle: { color: colors.text, fontSize: 18, fontWeight: "900", marginBottom: 12 },
+  sideMetricRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.border },
+  sideMetricLabel: { color: colors.muted, fontSize: 14 },
+  sideMetricValue: { color: colors.text, fontSize: 18, fontWeight: "900" },
   sideNoteCard: { backgroundColor: colors.primarySoft, borderRadius: 18, borderWidth: 1, borderColor: "#D7E8DC", padding: 16, minWidth: 260 },
-  sideNoteTitle: { color: colors.primaryDark, fontSize: 14, fontWeight: "900", marginTop: 7 },
-  sideNoteText: { color: colors.muted, fontSize: 12, lineHeight: 19, marginTop: 4 },
+  sideNoteTitle: { color: colors.primaryDark, fontSize: 16, fontWeight: "900", marginTop: 7 },
+  sideNoteText: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
 });
 

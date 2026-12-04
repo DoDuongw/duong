@@ -4,7 +4,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Button, StateView, Notice, Segmented, HistoryPanel, Text } from "../../components";
 import { colors, radius } from "../../theme";
 import { discontinueMedication, listMedications } from "../../services/diem_cuoi";
@@ -121,32 +121,24 @@ export default function MedicationsScreen() {
         <View style={styles.overviewStrip}>
           <View style={styles.overviewItem}>
             <View style={styles.overviewIcon}>
-              <Ionicons name="medkit-outline" size={20} color={colors.primary} />
+              <MaterialCommunityIcons name="pill" size={22} color={colors.primary} />
             </View>
-            <View>
-              <Text style={styles.overviewValue}>{items.length}</Text>
-              <Text style={styles.overviewLabel}>Thuốc trong danh sách</Text>
-            </View>
+            <Text style={styles.overviewValue}>{items.length}</Text>
+            <Text style={styles.overviewLabel}>Tổng số thuốc</Text>
           </View>
-          <View style={styles.overviewDivider} />
           <View style={styles.overviewItem}>
             <View style={[styles.overviewIcon, styles.overviewIconMint]}>
-              <Ionicons name="checkmark-circle-outline" size={20} color={colors.success} />
+              <Ionicons name="checkmark-circle-outline" size={22} color={colors.success} />
             </View>
-            <View>
-              <Text style={styles.overviewValue}>{activeCount}</Text>
-              <Text style={styles.overviewLabel}>Đang sử dụng</Text>
-            </View>
+            <Text style={styles.overviewValue}>{activeCount}</Text>
+            <Text style={styles.overviewLabel}>Đang sử dụng</Text>
           </View>
-          <View style={styles.overviewDivider} />
           <View style={styles.overviewItem}>
             <View style={[styles.overviewIcon, styles.overviewIconAmber]}>
-              <Ionicons name="archive-outline" size={20} color={colors.warning} />
+              <Ionicons name="archive-outline" size={22} color={colors.warning} />
             </View>
-            <View>
-              <Text style={styles.overviewValue}>{discontinuedCount}</Text>
-              <Text style={styles.overviewLabel}>Đã ngừng</Text>
-            </View>
+            <Text style={styles.overviewValue}>{discontinuedCount}</Text>
+            <Text style={styles.overviewLabel}>Đã ngừng</Text>
           </View>
         </View>
 
@@ -174,7 +166,7 @@ export default function MedicationsScreen() {
         ) : items.length === 0 ? (
           <View style={styles.emptyState}>
             <View style={styles.emptyIcon}>
-              <Ionicons name="medkit-outline" size={31} color={colors.primary} />
+              <MaterialCommunityIcons name="pill" size={31} color={colors.primary} />
             </View>
             <Text style={styles.emptyTitle}>
               {tab === "active" ? "Chưa có thuốc đang dùng" : "Chưa có thuốc đã ngừng"}
@@ -206,7 +198,7 @@ export default function MedicationsScreen() {
                       {med.anh_url ? (
                         <Image source={{ uri: med.anh_url }} style={styles.medImage} resizeMode="cover" />
                       ) : (
-                        <Ionicons name="medkit-outline" size={29} color={colors.primary} />
+                        <MaterialCommunityIcons name="pill" size={29} color={colors.primary} />
                       )}
                     </View>
                     <View style={styles.medTitleWrap}>
@@ -230,21 +222,21 @@ export default function MedicationsScreen() {
 
                   <View style={styles.medInfoGrid}>
                     <View style={styles.medInfoItem}>
-                      <Ionicons name="flask-outline" size={16} color={colors.primary} />
+                      <MaterialCommunityIcons name="bottle-tonic-plus-outline" size={22} color={colors.primary} />
                       <View style={styles.medInfoCopy}>
                         <Text style={styles.medInfoLabel}>Liều dùng</Text>
                         <Text style={styles.medInfoValue}>{med.lieu_luong || "Chưa cập nhật"}</Text>
                       </View>
                     </View>
                     <View style={styles.medInfoItem}>
-                      <Ionicons name="time-outline" size={16} color={colors.primary} />
+                      <Ionicons name="time-outline" size={22} color={colors.primary} />
                       <View style={styles.medInfoCopy}>
                         <Text style={styles.medInfoLabel}>Giờ uống</Text>
                         <Text style={styles.medInfoValue}>{times || "Chưa có lịch"}</Text>
                       </View>
                     </View>
                     <View style={styles.medInfoItem}>
-                      <Ionicons name="calendar-outline" size={16} color={colors.primary} />
+                      <Ionicons name="calendar-outline" size={22} color={colors.primary} />
                       <View style={styles.medInfoCopy}>
                         <Text style={styles.medInfoLabel}>Thời gian dùng</Text>
                         <Text style={styles.medInfoValue}>
@@ -298,55 +290,54 @@ const styles = StyleSheet.create({
   scrollWide: { maxWidth: 1440, paddingHorizontal: 32, paddingTop: 26 },
   pageHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 15, marginBottom: 22, flexWrap: "wrap" },
   headerCopy: { flex: 1, minWidth: 230 },
-  eyebrow: { color: colors.primary, fontSize: 10, fontWeight: "900", letterSpacing: 1.3, marginBottom: 5 },
-  pageTitle: { color: colors.text, fontSize: 27, lineHeight: 34, fontWeight: "900", letterSpacing: -0.6 },
-  pageSub: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 5 },
-  addButton: { minWidth: 145, flexDirection: "row", gap: 5 },
-  addButtonText: { color: "#FFFFFF", fontSize: 14, fontWeight: "800" },
-  overviewStrip: { backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 14, flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 19 },
-  overviewItem: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
-  overviewIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center" },
+  eyebrow: { color: colors.primary, fontSize: 12, fontWeight: "900", letterSpacing: 1.3, marginBottom: 6 },
+  pageTitle: { color: colors.text, fontSize: 32, lineHeight: 40, fontWeight: "900", letterSpacing: -0.6 },
+  pageSub: { color: colors.muted, fontSize: 16, lineHeight: 24, marginTop: 6 },
+  addButton: { minWidth: 150, flexDirection: "row", gap: 6 },
+  addButtonText: { color: "#FFFFFF", fontSize: 15, fontWeight: "800" },
+  overviewStrip: { flexDirection: "row", gap: 10, marginBottom: 20 },
+  overviewItem: { flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 18, borderWidth: 1, borderColor: colors.border, paddingVertical: 16, paddingHorizontal: 10, alignItems: "center" },
+  overviewIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 10 },
   overviewIconMint: { backgroundColor: colors.successSoft },
   overviewIconAmber: { backgroundColor: colors.warningSoft },
-  overviewValue: { color: colors.text, fontSize: 19, fontWeight: "900" },
-  overviewLabel: { color: colors.muted, fontSize: 10, marginTop: 1 },
-  overviewDivider: { width: 1, height: 34, backgroundColor: colors.border },
+  overviewValue: { color: colors.text, fontSize: 24, fontWeight: "900", textAlign: "center" },
+  overviewLabel: { color: colors.muted, fontSize: 13, lineHeight: 18, marginTop: 4, textAlign: "center" },
   returnButton: { alignSelf: "flex-start", marginTop: 6 },
   tabWrap: { marginBottom: 17 },
   medGrid: { gap: 13 },
   medGridWide: { flexDirection: "row", flexWrap: "wrap", alignItems: "stretch" },
-  medCard: { width: "100%", backgroundColor: colors.surface, borderRadius: 20, borderWidth: 1, borderColor: colors.border, padding: 16 },
+  medCard: { width: "100%", backgroundColor: colors.surface, borderRadius: 22, borderWidth: 1, borderColor: colors.border, padding: 18 },
   medCardWide: { width: "48.8%" },
-  medCardTop: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 15 },
-  medArtwork: { width: 58, height: 58, borderRadius: 17, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  medCardTop: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 },
+  medArtwork: { width: 64, height: 64, borderRadius: 18, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", overflow: "hidden" },
   medImage: { width: "100%", height: "100%" },
   medTitleWrap: { flex: 1, minWidth: 0 },
-  medName: { color: colors.text, fontSize: 18, fontWeight: "900", lineHeight: 24 },
-  medStatus: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 5, paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.full, marginTop: 6 },
+  medName: { color: colors.text, fontSize: 20, fontWeight: "900", lineHeight: 26 },
+  medStatus: { flexDirection: "row", alignItems: "center", alignSelf: "flex-start", gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.full, marginTop: 7 },
   medStatusActive: { backgroundColor: colors.successSoft },
   medStatusStopped: { backgroundColor: colors.surface2 },
-  medStatusDot: { width: 6, height: 6, borderRadius: 3 },
+  medStatusDot: { width: 7, height: 7, borderRadius: 4 },
   activeDot: { backgroundColor: colors.success },
   stoppedDot: { backgroundColor: colors.muted },
-  medStatusText: { fontSize: 11, fontWeight: "800" },
+  medStatusText: { fontSize: 12, fontWeight: "800" },
   activeText: { color: colors.success },
   stoppedText: { color: colors.muted },
-  detailIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: colors.surface2, alignItems: "center", justifyContent: "center" },
-  medInfoGrid: { gap: 11, paddingVertical: 13, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border },
-  medInfoItem: { flexDirection: "row", alignItems: "flex-start", gap: 9 },
+  detailIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.surface2, alignItems: "center", justifyContent: "center" },
+  medInfoGrid: { gap: 14, paddingVertical: 16, borderTopWidth: 1, borderBottomWidth: 1, borderColor: colors.border },
+  medInfoItem: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
   medInfoCopy: { flex: 1 },
-  medInfoLabel: { color: colors.muted, fontSize: 11, fontWeight: "700" },
-  medInfoValue: { color: colors.text, fontSize: 13, fontWeight: "700", marginTop: 2 },
-  instructionBox: { flexDirection: "row", alignItems: "flex-start", gap: 7, backgroundColor: colors.surface2, borderRadius: 12, padding: 10, marginTop: 12 },
-  instructionText: { flex: 1, color: colors.muted, fontSize: 12, lineHeight: 18 },
-  cardActions: { flexDirection: "row", gap: 8, marginTop: 14 },
-  actionButton: { flex: 1, gap: 5, paddingHorizontal: 8 },
-  editButtonText: { color: colors.primaryDark, fontSize: 13, fontWeight: "800" },
-  emptyState: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 28, alignItems: "center" },
-  emptyIcon: { width: 68, height: 68, borderRadius: 22, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 14 },
-  emptyTitle: { color: colors.text, fontSize: 19, fontWeight: "900", textAlign: "center" },
-  emptyDescription: { color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: "center", marginTop: 6, maxWidth: 420 },
-  emptyAction: { flexDirection: "row", gap: 5, marginTop: 17 },
-  helperNote: { flexDirection: "row", alignItems: "flex-start", gap: 8, marginTop: 18, padding: 13, borderRadius: 14, backgroundColor: colors.primarySoft },
-  hint: { flex: 1, color: colors.muted, fontSize: 12, lineHeight: 18 },
+  medInfoLabel: { color: colors.muted, fontSize: 14, fontWeight: "700", marginBottom: 2 },
+  medInfoValue: { color: colors.text, fontSize: 17, lineHeight: 24, fontWeight: "800", marginTop: 2 },
+  instructionBox: { flexDirection: "row", alignItems: "flex-start", gap: 8, backgroundColor: colors.surface2, borderRadius: 12, padding: 12, marginTop: 12 },
+  instructionText: { flex: 1, color: colors.muted, fontSize: 14, lineHeight: 20 },
+  cardActions: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 14 },
+  actionButton: { flex: 1, minWidth: 140, gap: 6, paddingHorizontal: 8 },
+  editButtonText: { color: colors.primaryDark, fontSize: 14, fontWeight: "800" },
+  emptyState: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 30, alignItems: "center" },
+  emptyIcon: { width: 74, height: 74, borderRadius: 24, backgroundColor: colors.primarySoft, alignItems: "center", justifyContent: "center", marginBottom: 14 },
+  emptyTitle: { color: colors.text, fontSize: 22, fontWeight: "900", textAlign: "center" },
+  emptyDescription: { color: colors.muted, fontSize: 16, lineHeight: 24, textAlign: "center", marginTop: 8, maxWidth: 440 },
+  emptyAction: { flexDirection: "row", gap: 6, marginTop: 18 },
+  helperNote: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginTop: 18, padding: 14, borderRadius: 14, backgroundColor: colors.primarySoft },
+  hint: { flex: 1, color: colors.muted, fontSize: 14, lineHeight: 21 },
 });

@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useNavigation } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Button, StateView, Input, Notice, Text } from "../../components";
 import { colors, spacing, typography, radius } from "../../theme";
 import { useAuth } from "../../hooks/useXacThuc";
@@ -613,7 +613,7 @@ export default function AdminScreen() {
             </View>
             <View style={styles.overviewQuickCard}>
               <View style={[styles.overviewQuickIcon, styles.quickMint]}>
-                <Ionicons name="medkit-outline" size={20} color={colors.success} />
+                <MaterialCommunityIcons name="pill" size={20} color={colors.success} />
               </View>
               <Text style={styles.overviewQuickValue}>{summary.activeMedications}</Text>
               <Text style={styles.overviewQuickLabel}>Thuốc đang sử dụng</Text>
@@ -694,8 +694,8 @@ export default function AdminScreen() {
                 </View>
               </Panel>
 
-              <Panel title="Thuốc & kết nối" icon="medkit-outline" style={{ width: groupWidth }}>
-                <KpiLine icon="medkit-outline" label="Thuốc đang dùng" value={summary.activeMedications} />
+              <Panel title="Thuốc & kết nối" icon="pill" iconFamily="material" style={{ width: groupWidth }}>
+                <KpiLine icon="pill" iconFamily="material" label="Thuốc đang dùng" value={summary.activeMedications} />
                 <KpiLine icon="people-circle-outline" label="Kết nối người thân" value={summary.activeConnections} />
                 <KpiLine icon="time-outline" label="Liều trong 24 giờ" value={summary.doses24h} />
                 <KpiLine icon="hourglass-outline" label="Chưa xác nhận" value={unconfirmed24} tone={unconfirmed24 ? "warning" : "neutral"} />
@@ -932,11 +932,12 @@ export default function AdminScreen() {
 /* Thành phần con                                                      */
 /* ------------------------------------------------------------------ */
 
-function Panel({ title, icon, right, children, style }: { title: string; icon?: IconName; right?: ReactNode; children: ReactNode; style?: any }) {
+function Panel({ title, icon, iconFamily = "ionicons", right, children, style }: { title: string; icon?: any; iconFamily?: "ionicons" | "material"; right?: ReactNode; children: ReactNode; style?: any }) {
+  const IconComp = iconFamily === "material" ? MaterialCommunityIcons : Ionicons;
   return (
     <View style={[styles.panel, style]}>
       <View style={styles.panelHead}>
-        {icon ? <Ionicons name={icon} size={20} color={colors.primary} /> : null}
+        {icon ? <IconComp name={icon} size={20} color={colors.primary} /> : null}
         <Text style={styles.panelTitle}>{title}</Text>
         {right}
       </View>
@@ -945,12 +946,13 @@ function Panel({ title, icon, right, children, style }: { title: string; icon?: 
   );
 }
 
-function KpiLine({ icon, label, value, tone = "neutral", onPress }: { icon: IconName; label: string; value: number; tone?: Tone; onPress?: () => void }) {
+function KpiLine({ icon, iconFamily = "ionicons", label, value, tone = "neutral", onPress }: { icon: any; iconFamily?: "ionicons" | "material"; label: string; value: number; tone?: Tone; onPress?: () => void }) {
   const t = toneColors(tone);
+  const IconComp = iconFamily === "material" ? MaterialCommunityIcons : Ionicons;
   const content = (
     <>
       <View style={[styles.kpiIcon, { backgroundColor: t.bg, borderColor: t.border }]}>
-        <Ionicons name={icon} size={16} color={t.solid} />
+        <IconComp name={icon} size={16} color={t.solid} />
       </View>
       <Text style={styles.kpiLabel}>{label}</Text>
       <Text style={[styles.kpiValue, { color: t.value }]}>{value}</Text>
