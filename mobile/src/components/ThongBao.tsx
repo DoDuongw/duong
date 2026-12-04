@@ -10,65 +10,23 @@ interface NoticeProps {
 
 export function Notice({ tone = 'info', icon, children }: NoticeProps) {
   const toneStyles = {
-    success: {
-      borderColor: '#C9E4D2',
-      backgroundColor: colors.successSoft,
-      textColor: '#315B43',
-    },
-    error: {
-      borderColor: '#F0CECE',
-      backgroundColor: colors.dangerSoft,
-      textColor: '#8F3838',
-    },
-    info: {
-      borderColor: '#C9E0D4',
-      backgroundColor: colors.primarySoft,
-      textColor: colors.primaryDark,
-    },
-    warning: {
-      borderColor: '#EBDDBF',
-      backgroundColor: colors.warningSoft,
-      textColor: colors.warning,
-    },
+    success: { borderColor: '#C9E4D2', backgroundColor: colors.successSoft, textColor: '#315B43' },
+    error: { borderColor: '#F0CECE', backgroundColor: colors.dangerSoft, textColor: '#8F3838' },
+    info: { borderColor: '#C9E0D4', backgroundColor: colors.primarySoft, textColor: colors.primaryDark },
+    warning: { borderColor: '#EBDDBF', backgroundColor: colors.warningSoft, textColor: colors.warning },
   };
-
   const currentTone = toneStyles[tone];
 
   return (
-    <View
-      style={[
-        styles.notice,
-        {
-          borderColor: currentTone.borderColor,
-          backgroundColor: currentTone.backgroundColor,
-        },
-      ]}
-    >
-      {icon !== false ? (
-        <Text style={styles.icon}>{icon === undefined ? 'ℹ️' : icon}</Text>
-      ) : null}
-      <Text style={[styles.text, { color: currentTone.textColor }]}>
-        {children}
-      </Text>
+    <View style={[styles.notice, { borderColor: currentTone.borderColor, backgroundColor: currentTone.backgroundColor }]}>
+      {icon !== false ? <Text style={styles.icon}>{icon === undefined ? 'ℹ️' : icon}</Text> : null}
+      <Text style={[styles.text, { color: currentTone.textColor }]}>{children}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  notice: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    marginBottom: spacing.md,
-  },
-  icon: {
-    fontSize: 18,
-  },
-  text: {
-    ...typography.bodySm,
-    flex: 1,
-  },
+  notice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, borderWidth: 1, marginBottom: spacing.md },
+  icon: { fontSize: 18 },
+  text: { ...typography.bodySm, flex: 1 },
 });
