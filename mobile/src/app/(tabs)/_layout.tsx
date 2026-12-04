@@ -73,63 +73,82 @@ export default function TabsLayout() {
       <Tabs
       backBehavior="history"
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
+        headerShown: false,
+        tabBarActiveTintColor: colors.primaryDark,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          height: 68,
-          paddingBottom: 8,
+          backgroundColor: "#FFFFFF",
+          borderTopColor: "#DCE9E1",
+          borderTopWidth: 1,
+          height: 76,
+          paddingBottom: 9,
           paddingTop: 8,
+          elevation: 0,
+          shadowOpacity: 0,
         },
         tabBarLabelStyle: {
-          fontSize: 13,
-          fontWeight: "600",
+          fontSize: 11,
+          fontWeight: "800",
+          marginTop: 2,
         },
-        headerStyle: {
-          backgroundColor: colors.surface,
-          borderBottomWidth: 1,
-          borderBottomColor: colors.border,
+        tabBarItemStyle: {
+          paddingHorizontal: 2,
         },
-        headerTitleStyle: {
-          fontWeight: "700",
-          color: colors.text,
-        } as any,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: "Trang chủ",
-          tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color as any} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
+              <Ionicons name="home-outline" size={size} color={color as any} />
+            </View>
+          ),
         }}
       />
       <Tabs.Screen
         name="lich_uong"
         options={{
           title: "Lịch",
-          tabBarIcon: ({ color, size }) => <Ionicons name="calendar" size={size} color={color as any} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
+              <Ionicons name="calendar-outline" size={size} color={color as any} />
+            </View>
+          ),
         }}
       />
       <Tabs.Screen
         name="thuoc"
         options={{
           title: "Thuốc",
-          tabBarIcon: ({ color, size }) => <Ionicons name="medkit" size={size} color={color as any} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
+              <Ionicons name="medkit-outline" size={size} color={color as any} />
+            </View>
+          ),
         }}
       />
       <Tabs.Screen
         name="thong_bao"
         options={{
           title: "Thông báo",
-          tabBarIcon: ({ color, size }) => <Ionicons name="notifications" size={size} color={color as any} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
+              <Ionicons name="notifications-outline" size={size} color={color as any} />
+            </View>
+          ),
         }}
       />
       <Tabs.Screen
         name="van_hanh"
         options={{
           title: role === "admin" ? "Quản trị" : "Vận hành",
-          tabBarIcon: ({ color, size }) => <Ionicons name="shield-checkmark" size={size} color={color as any} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
+              <Ionicons name="shield-checkmark-outline" size={size} color={color as any} />
+            </View>
+          ),
           href: canAccessOps ? undefined : null,
         }}
       />
@@ -137,7 +156,11 @@ export default function TabsLayout() {
         name="ho_so"
         options={{
           title: "Hồ sơ",
-          tabBarIcon: ({ color, size }) => <Ionicons name="person-circle" size={size} color={color as any} />,
+          tabBarIcon: ({ color, size, focused }) => (
+            <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
+              <Ionicons name="person-circle-outline" size={size} color={color as any} />
+            </View>
+          ),
         }}
       />
       </Tabs>
@@ -146,6 +169,16 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
+  tabIconWrap: {
+    minWidth: 54,
+    minHeight: 31,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tabIconWrapActive: {
+    backgroundColor: colors.primarySoft,
+  },
   verifyWrap: { paddingHorizontal: spacing.md, paddingTop: spacing.sm, backgroundColor: colors.bg },
   verifyTitle: { fontWeight: "800", color: colors.text, marginBottom: 2 },
   verifyText: { color: colors.text, marginBottom: 6 },
