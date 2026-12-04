@@ -287,7 +287,7 @@ export default function SettingsScreen() {
           <Text style={styles.muted}>Quản trị viên không thể đổi mật khẩu thay bạn. Bạn phải xác nhận bằng mật khẩu hiện tại.</Text>
           {!showChangePassword ? (
             <>
-              {passwordNotice ? <Notice tone="success" icon={false}><Text style={{ color: '#166534', fontWeight: '700' }}>{passwordNotice}</Text></Notice> : null}
+              {passwordNotice ? <Notice tone="success" icon={false}><Text style={{ color: colors.success, fontWeight: '700' }}>{passwordNotice}</Text></Notice> : null}
               <Button
                 variant="secondary"
                 block
@@ -327,8 +327,8 @@ export default function SettingsScreen() {
                 visible={showConfirmPw}
                 onToggleVisible={() => setShowConfirmPw((v) => !v)}
               />
-              {passwordError ? <Notice tone="error" icon={false}><Text style={{ color: '#991b1b' }}>{passwordError}</Text></Notice> : null}
-              {passwordNotice ? <Notice tone="success" icon={false}><Text style={{ color: '#166534', fontWeight: '700' }}>{passwordNotice}</Text></Notice> : null}
+              {passwordError ? <Notice tone="error" icon={false}><Text style={{ color: '#8F3838' }}>{passwordError}</Text></Notice> : null}
+              {passwordNotice ? <Notice tone="success" icon={false}><Text style={{ color: colors.success, fontWeight: '700' }}>{passwordNotice}</Text></Notice> : null}
               <View style={styles.pwActions}>
                 <Button
                   variant="ghost"
@@ -431,13 +431,13 @@ export default function SettingsScreen() {
               </Text>
               {isWebPush ? (
                 <Notice tone="success" icon={false}>
-                  <Text style={{ color: '#166534' }}>
+                  <Text style={{ color: colors.success }}>
                     Đã đăng ký Web Push. Token FCM này được backend dùng để gửi thông báo qua Firebase Cloud Messaging.
                   </Text>
                 </Notice>
               ) : !isExpoToken ? (
                 <Notice tone="error" icon={false}>
-                  <Text style={{ color: '#991b1b' }}>
+                  <Text style={{ color: '#8F3838' }}>
                     Token này không phải Expo Push Token. Backend có thể không gửi được bằng Expo Push Service;
                     hãy kiểm tra lại projectId và dùng development build.
                   </Text>
@@ -469,7 +469,7 @@ export default function SettingsScreen() {
         <Section title="Thông báo cho người thân" icon="👨‍👩‍👧">
           <Text style={styles.muted}>Người thân sẽ nhận thông báo khi bạn bỏ lỡ một lần uống thuốc.</Text>
           {connLoading ? <Text style={styles.muted}>Đang tải…</Text> : null}
-          {!connLoading && connError ? <Notice tone="error" icon={false}><Text style={{ color: '#991b1b' }}>{connError}</Text></Notice> : null}
+          {!connLoading && connError ? <Notice tone="error" icon={false}><Text style={{ color: '#8F3838' }}>{connError}</Text></Notice> : null}
           {!connLoading && !connError && connections.length === 0 ? (
             <Text style={styles.muted}>
               Chưa có người thân kết nối. Mở “Người thân” để thêm.
@@ -534,7 +534,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 2,
     borderColor: colors.border,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     color: colors.text,
   },
   pwEye: {
