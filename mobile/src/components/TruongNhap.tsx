@@ -10,6 +10,7 @@ export function Input(props: TextInputProps) {
     <TextInput
       style={[styles.input, { fontSize, lineHeight }, props.style]}
       placeholderTextColor={colors.muted}
+      selectionColor={colors.primary}
       {...props}
     />
   );
@@ -21,11 +22,10 @@ const styles = StyleSheet.create({
     minHeight: 56,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    borderRadius: radius.sm,
-    borderWidth: 2,
+    borderRadius: radius.md,
+    borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
     color: colors.text,
   },
 });
-
