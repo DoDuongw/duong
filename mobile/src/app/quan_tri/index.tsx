@@ -502,7 +502,7 @@ export default function AdminScreen() {
       <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
         <View style={styles.scroll}>
           <Text style={styles.pageTitle}>Khu vực vận hành</Text>
-          <Notice tone="error"><Text style={{ color: "#991b1b" }}>Tài khoản của bạn không có quyền truy cập khu vực này.</Text></Notice>
+          <Notice tone="error"><Text style={{ color: "#8F3838" }}>Tài khoản của bạn không có quyền truy cập khu vực này.</Text></Notice>
           <Button variant="secondary" style={{ marginTop: spacing.sm }} onPress={() => router.replace("/(tabs)" as any)}>
             Về trang chủ
           </Button>
@@ -599,7 +599,7 @@ export default function AdminScreen() {
 
         {/* Thông báo chung */}
         {error ? <Notice tone="error"><Text style={{ color: "#991b1b", fontSize: 16 }}>{error}</Text></Notice> : null}
-        {notice ? <Notice tone="success"><Text style={{ color: "#166534", fontWeight: "700", fontSize: 16 }}>{notice}</Text></Notice> : null}
+        {notice ? <Notice tone="success"><Text style={{ color: colors.success, fontWeight: "700", fontSize: 16 }}>{notice}</Text></Notice> : null}
         {loading && !summary ? <StateView state="loading" /> : null}
 
         {/* ============================ TỔNG QUAN ============================ */}
@@ -1138,7 +1138,7 @@ const styles = StyleSheet.create({
   tabCountText: { fontSize: 13, fontWeight: "800", color: colors.text },
 
   /* panel */
-  panel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: spacing.md },
+  panel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md },
   panelHead: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: spacing.sm },
   panelTitle: { flex: 1, fontSize: 17, fontWeight: "800", color: colors.text },
   groupWrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
@@ -1159,7 +1159,7 @@ const styles = StyleSheet.create({
   /* cần xử lý */
   attentionRow: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: radius.md, padding: 12, marginBottom: spacing.xs, minHeight: 48 },
   attentionText: { flex: 1, fontSize: 15, lineHeight: 21, fontWeight: "700" },
-  okBox: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: "#f0fdf4", borderWidth: 1, borderColor: "#bbf7d0", borderRadius: radius.md, padding: 12 },
+  okBox: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: colors.successSoft, borderWidth: 1, borderColor: "#C9E4D2", borderRadius: radius.md, padding: 12 },
   okText: { flex: 1, fontSize: 15, fontWeight: "700", color: "#166534" },
 
   /* KPI */
@@ -1185,8 +1185,8 @@ const styles = StyleSheet.create({
 
   /* thẻ người dùng */
   userGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
-  userCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: spacing.md },
-  userCardLocked: { borderColor: "#fecaca", backgroundColor: "#fffafa" },
+  userCard: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md },
+  userCardLocked: { borderColor: "#F0CECE", backgroundColor: colors.dangerSoft },
   userTop: { flexDirection: "row", alignItems: "center", gap: 12 },
   avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primarySoft, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
   avatarText: { fontSize: 16, fontWeight: "800", color: colors.primaryDark ?? colors.primary },
@@ -1224,7 +1224,7 @@ const styles = StyleSheet.create({
   causeLabel: { flex: 1, fontSize: 15, fontWeight: "700", color: colors.text },
   causeCount: { fontSize: 15, fontWeight: "800", color: "#b91c1c" },
   causeHint: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 6 },
-  logRowError: { borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: "#fff7f7", borderWidth: 1, borderColor: "#fecaca", borderRadius: 14, padding: spacing.md, marginTop: spacing.xs },
+  logRowError: { borderLeftWidth: 4, borderLeftColor: colors.danger, backgroundColor: colors.dangerSoft, borderWidth: 1, borderColor: "#fecaca", borderRadius: 14, padding: spacing.md, marginTop: spacing.xs },
   logHead: { flexDirection: "row", justifyContent: "space-between", gap: 8, flexWrap: "wrap" },
   logTitle: { fontSize: 16, fontWeight: "800", color: colors.text, flex: 1 },
   logTime: { fontSize: 13, color: colors.muted },
