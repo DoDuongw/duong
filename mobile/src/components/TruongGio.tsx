@@ -7,7 +7,7 @@ import { Button } from "./Nut";
 
 const QUICK_TIMES = ["08:00", "12:00", "16:00", "20:00"];
 const HOURS = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, "0"));
-const MINUTES = Array.from({ length: 12 }, (_, index) => String(index * 5).padStart(2, "0"));
+const MINUTES = Array.from({ length: 60 }, (_, index) => String(index).padStart(2, "0"));
 const WHEEL_ITEM_HEIGHT = 44;
 
 function clamp(n: number, min: number, max: number) {
@@ -247,7 +247,7 @@ export function TimeField({
                   <TimeWheel
                     label="PHÚT"
                     values={MINUTES}
-                    selected={pad2(minute - (minute % 5))}
+                    selected={pad2(minute)}
                     onSelect={(next) => setTime(hour, Number(next))}
                   />
                 </View>
