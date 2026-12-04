@@ -238,7 +238,7 @@ export default function FamilyScreen() {
 
         {joinMessage ? (
           <Notice tone="success" icon={false}>
-            <Text style={{ color: '#166534', fontWeight: '700' }}>{joinMessage}</Text>
+            <Text style={{ color: colors.success, fontWeight: '700' }}>{joinMessage}</Text>
           </Notice>
         ) : null}
 
@@ -255,7 +255,7 @@ export default function FamilyScreen() {
               />
             ) : (
               <>
-                {permError ? <Notice tone="error" icon={false}><Text style={{ color: '#991b1b' }}>{permError}</Text></Notice> : null}
+                {permError ? <Notice tone="error" icon={false}><Text style={{ color: '#8F3838' }}>{permError}</Text></Notice> : null}
 
                 {list.length === 0 ? (
                   <Card>
@@ -309,7 +309,7 @@ export default function FamilyScreen() {
                   <Button block onPress={() => void handleCreateInvite()} loading={inviteBusy} style={{ marginTop: spacing.sm }}>
                     Tạo mã mời
                   </Button>
-                  {inviteError ? <Notice tone="error" icon={false}><Text style={{ color: '#991b1b' }}>{inviteError}</Text></Notice> : null}
+                  {inviteError ? <Notice tone="error" icon={false}><Text style={{ color: '#8F3838' }}>{inviteError}</Text></Notice> : null}
                   {invite ? (
                     <View style={styles.inviteCard}>
                       <Text style={styles.inviteLabel}>Mã mời của bạn</Text>
@@ -337,7 +337,7 @@ export default function FamilyScreen() {
               placeholder="000000"
               maxLength={6}
             />
-            {joinError ? <Notice tone="error" icon={false}><Text style={{ color: '#991b1b' }}>{joinError}</Text></Notice> : null}
+            {joinError ? <Notice tone="error" icon={false}><Text style={{ color: '#8F3838' }}>{joinError}</Text></Notice> : null}
             <Button block style={{ marginTop: spacing.sm }} disabled={joinCode.length !== 6} loading={joinBusy} onPress={() => void handleAcceptInvite()}>
               Kết nối
             </Button>
@@ -426,9 +426,9 @@ function PermissionRow({
         value={!!value}
         onValueChange={(next) => onChange(next)}
         disabled={!!disabled}
-        trackColor={{ false: '#cbd5e1', true: '#86efac' }}
-        thumbColor={Platform.OS === 'android' ? (value ? '#16a34a' : '#f8fafc') : undefined}
-        ios_backgroundColor="#cbd5e1"
+        trackColor={{ false: colors.border, true: '#A8CFB9' }}
+        thumbColor={Platform.OS === 'android' ? (value ? colors.success : '#FFFFFF') : undefined}
+        ios_backgroundColor={colors.border}
         accessibilityRole="switch"
         accessibilityLabel={label}
         accessibilityState={{ checked: !!value, disabled: !!disabled }}
@@ -581,8 +581,8 @@ const styles = StyleSheet.create({
   inviteCard: {
     marginTop: spacing.sm,
     borderWidth: 1,
-    borderColor: '#b9d5ea',
-    backgroundColor: colors.primarySoft || '#eef6fc',
+    borderColor: '#C9E0D4',
+    backgroundColor: colors.primarySoft,
     borderRadius: radius.md,
     padding: spacing.md,
     alignItems: 'center',
