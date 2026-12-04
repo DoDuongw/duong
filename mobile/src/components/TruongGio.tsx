@@ -44,20 +44,37 @@ type TimeWheelProps = {
 
 function TimeWheel({ label, values, selected, onSelect }: TimeWheelProps) {
   const scrollRef = useRef<ScrollView>(null);
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestOffset = useRef(0);
   const selectedIndex = Math.max(0, values.indexOf(selected));
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ y: selectedIndex * WHEEL_ITEM_HEIGHT, animated: false });
   }, [selectedIndex, values.length]);
 
-  function finishScroll(event: any) {
-    const index = clamp(
-      Math.round(event.nativeEvent.contentOffset.y / WHEEL_ITEM_HEIGHT),
-      0,
-      Math.max(0, values.length - 1),
-    );
-    const next = values[index];
-    if (next && next !== selected) onSelect(next);
+  useEffect(() => () => {
+    if (scrollTimer.current) clearTimeout(scrollTimer.current);
+  }, []);
+
+  function handleScroll(event: any) {
+    const rawOffset =
+      event?.nativeEvent?.contentOffset?.y ??
+      event?.nativeEvent?.target?.scrollTop ??
+      0;
+    const offset = Number(rawOffset);
+    if (!Number.isFinite(offset)) return;
+
+    latestOffset.current = offset;
+    if (scrollTimer.current) clearTimeout(scrollTimer.current);
+    scrollTimer.current = setTimeout(() => {
+      const index = clamp(
+        Math.round(latestOffset.current / WHEEL_ITEM_HEIGHT),
+        0,
+        Math.max(0, values.length - 1),
+      );
+      const next = values[index];
+      if (next && next !== selected) onSelect(next);
+    }, 140);
   }
 
   return (
