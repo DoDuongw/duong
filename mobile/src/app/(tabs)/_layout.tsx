@@ -74,22 +74,18 @@ export default function TabsLayout() {
       backBehavior="history"
       screenOptions={{
         headerShown: false,
+        tabBarShowLabel: false,
         tabBarActiveTintColor: colors.primaryDark,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
           backgroundColor: "#FFFFFF",
           borderTopColor: "#DCE9E1",
           borderTopWidth: 1,
-          height: 76,
-          paddingBottom: 9,
-          paddingTop: 8,
+          height: 82,
+          paddingBottom: 12,
+          paddingTop: 12,
           elevation: 0,
           shadowOpacity: 0,
-        },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: "800",
-          marginTop: 2,
         },
         tabBarItemStyle: {
           paddingHorizontal: 2,
@@ -102,7 +98,7 @@ export default function TabsLayout() {
           title: "Trang chủ",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <Ionicons name="home-outline" size={size} color={color as any} />
+              <Ionicons name="home-outline" size={30} color={color as any} />
             </View>
           ),
         }}
@@ -113,7 +109,7 @@ export default function TabsLayout() {
           title: "Lịch",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <Ionicons name="calendar-outline" size={size} color={color as any} />
+              <Ionicons name="calendar-outline" size={30} color={color as any} />
             </View>
           ),
         }}
@@ -124,7 +120,7 @@ export default function TabsLayout() {
           title: "Thuốc",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <MaterialCommunityIcons name="pill" size={size} color={color as any} />
+              <MaterialCommunityIcons name="pill" size={30} color={color as any} />
             </View>
           ),
         }}
@@ -135,7 +131,7 @@ export default function TabsLayout() {
           title: "Thông báo",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <Ionicons name="notifications-outline" size={size} color={color as any} />
+              <Ionicons name="notifications-outline" size={30} color={color as any} />
             </View>
           ),
         }}
@@ -146,7 +142,7 @@ export default function TabsLayout() {
           title: role === "admin" ? "Quản trị" : "Vận hành",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <Ionicons name="shield-checkmark-outline" size={size} color={color as any} />
+              <Ionicons name="shield-checkmark-outline" size={30} color={color as any} />
             </View>
           ),
           href: canAccessOps ? undefined : null,
@@ -158,7 +154,7 @@ export default function TabsLayout() {
           title: "Hồ sơ",
           tabBarIcon: ({ color, size, focused }) => (
             <View style={[styles.tabIconWrap, focused && styles.tabIconWrapActive]}>
-              <Ionicons name="person-circle-outline" size={size} color={color as any} />
+              <Ionicons name="person-circle-outline" size={32} color={color as any} />
             </View>
           ),
         }}
@@ -170,9 +166,9 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   tabIconWrap: {
-    minWidth: 54,
-    minHeight: 31,
-    borderRadius: 12,
+    minWidth: 62,
+    minHeight: 44,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
   },
