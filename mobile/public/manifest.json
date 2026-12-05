@@ -1,6 +1,6 @@
 {
   "short_name": "Nhắc Thuốc",
-  "name": "Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe",
+  "name": "Nhắc Thuốc - Nhắc uống thuốc và theo dõi sức khỏe",
   "description": "Nhắc lịch uống thuốc và theo dõi sức khỏe cho người thân.",
   "lang": "vi",
   "start_url": "/",
@@ -20,7 +20,7 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "/notification-icon.png",

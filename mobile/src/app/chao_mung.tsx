@@ -11,6 +11,7 @@ import {
   Alert,
   useWindowDimensions,
   Image,
+  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -105,6 +106,15 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
   { icon: 'checkmark-done-circle-outline', title: 'Theo dõi mỗi ngày', text: 'Nhận nhắc, xác nhận và xem lịch sử.' },
 ];
 
+// Thông tin hiển thị ở chân trang — cập nhật tại đây khi cần.
+const CONTACT = {
+  developerName: 'Đội ngũ phát triển DoDuongW & DauTrucLam',
+  developerNote: 'Ứng dụng nhắc uống thuốc & theo dõi sức khỏe dành người già, hướng đến sự đơn giản và an tâm mỗi ngày.',
+  email: 'atgdotungduong@gmail.com',
+  phone: '0375526086',
+  address: 'TP. Hà Nội, Việt Nam',
+};
+
 function SectionHeading({
   eyebrow,
   title,
@@ -160,6 +170,7 @@ export default function WelcomeScreen() {
   const { login, loginWithGoogle, register, startGuest, sendPasswordReset } = useAuth();
   const { width } = useWindowDimensions();
   const isWide = width >= 960;
+  const isWideWeb = isWide && Platform.OS === 'web';
   const [audience, setAudience] = useState<Audience>('elder');
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
   const [identifier, setIdentifier] = useState('');
@@ -452,72 +463,167 @@ export default function WelcomeScreen() {
           </View>
         </View>
 
-        {/* AUDIENCE */}
-        <View style={[styles.section, styles.benefitSection]}>
-          <SectionHeading
-            eyebrow="DÀNH CHO AI"
-            title="Cho người dùng và người thân"
-          />
-          <View style={styles.audienceTabs}>
-            {(Object.keys(AUDIENCES) as Audience[]).map((key) => {
-              const active = audience === key;
-              return (
-                <TouchableOpacity
-                  key={key}
-                  style={[styles.audienceTab, active && styles.audienceTabActive]}
-                  onPress={() => setAudience(key)}
-                  activeOpacity={0.85}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: active }}
-                >
-                  <Ionicons
-                    name={key === 'elder' ? 'person-outline' : 'people-outline'}
-                    size={16}
-                    color={active ? WHITE : MUTED}
-                  />
-                  <Text style={[styles.audienceTabText, active && styles.audienceTabTextActive]}>
-                    {AUDIENCES[key].tab}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+        {/* AUDIENCE + STEPS: cùng hàng trên web máy tính, mobile giữ nguyên dọc */}
+        <View style={[styles.desktopPair, isWideWeb && styles.desktopPairWide]}>
+          {/* AUDIENCE */}
+          <View style={[styles.section, styles.benefitSection, isWideWeb && styles.desktopPairCol, isWideWeb && styles.benefitSectionWide]}>
+            <SectionHeading
+              eyebrow="DÀNH CHO AI"
+              title="Cho người dùng và người thân"
+            />
+            <View style={styles.audienceTabs}>
+              {(Object.keys(AUDIENCES) as Audience[]).map((key) => {
+                const active = audience === key;
+                return (
+                  <TouchableOpacity
+                    key={key}
+                    style={[styles.audienceTab, active && styles.audienceTabActive]}
+                    onPress={() => setAudience(key)}
+                    activeOpacity={0.85}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: active }}
+                  >
+                    <Ionicons
+                      name={key === 'elder' ? 'person-outline' : 'people-outline'}
+                      size={16}
+                      color={active ? WHITE : MUTED}
+                    />
+                    <Text style={[styles.audienceTabText, active && styles.audienceTabTextActive]}>
+                      {AUDIENCES[key].tab}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+            <View style={styles.benefitList}>
+              {AUDIENCES[audience].items.slice(0, 2).map((item, index) => (
+                <View key={item.title} style={[styles.benefitItem, index === 1 && { borderBottomWidth: 0 }]}>
+                  <View style={styles.benefitIcon}>
+                    <Ionicons name={item.icon} size={20} color={PRIMARY} />
+                  </View>
+                  <View style={styles.benefitCopy}>
+                    <Text style={styles.benefitTitle}>{item.title}</Text>
+                    <Text style={styles.benefitText} numberOfLines={2}>{item.text}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
           </View>
-          <View style={styles.benefitList}>
-            {AUDIENCES[audience].items.slice(0, 2).map((item, index) => (
-              <View key={item.title} style={[styles.benefitItem, index === 1 && { borderBottomWidth: 0 }]}>
-                <View style={styles.benefitIcon}>
-                  <Ionicons name={item.icon} size={20} color={PRIMARY} />
+
+          {/* STEPS */}
+          <View style={[styles.section, isWideWeb && styles.desktopPairCol, { marginBottom: 18 }, isWideWeb && { marginBottom: 0 }]}>
+            <SectionHeading
+              eyebrow="BẮT ĐẦU NHANH"
+              title="3 bước sử dụng"
+            />
+            <View style={styles.stepsList}>
+              {STEPS.map((step, index) => (
+                <View key={step.title} style={styles.stepItem}>
+                  <View style={styles.stepRail}>
+                    <View style={styles.stepIcon}>
+                      <Ionicons name={step.icon} size={20} color={WHITE} />
+                    </View>
+                    {index !== STEPS.length - 1 && <View style={styles.stepConnector} />}
+                  </View>
+                  <View style={styles.stepContent}>
+                    <Text style={styles.stepTitle}>{step.title}</Text>
+                    <Text style={styles.stepText}>{step.text}</Text>
+                  </View>
                 </View>
-                <View style={styles.benefitCopy}>
-                  <Text style={styles.benefitTitle}>{item.title}</Text>
-                  <Text style={styles.benefitText} numberOfLines={2}>{item.text}</Text>
-                </View>
-              </View>
-            ))}
+              ))}
+            </View>
           </View>
         </View>
 
-        {/* STEPS */}
-        <View style={[styles.section, { marginBottom: 18 }]}>
-          <SectionHeading
-            eyebrow="BẮT ĐẦU NHANH"
-            title="3 bước sử dụng"
-          />
-          <View style={styles.stepsList}>
-            {STEPS.map((step, index) => (
-              <View key={step.title} style={styles.stepItem}>
-                <View style={styles.stepRail}>
-                  <View style={styles.stepIcon}>
-                    <Ionicons name={step.icon} size={20} color={WHITE} />
-                  </View>
-                  {index !== STEPS.length - 1 && <View style={styles.stepConnector} />}
+        {/* FOOTER / LIÊN HỆ */}
+        <View style={styles.footer}>
+          <View style={[styles.footerInner, isWide && styles.footerInnerWide]}>
+            <View style={[styles.footerBrand, isWide && styles.footerBrandWide]}>
+              <View style={styles.footerBrandRow}>
+                <View style={styles.footerLogo}>
+                  <Image
+                    source={require('../../assets/LOGO.png')}
+                    style={styles.footerLogoImage}
+                    resizeMode="contain"
+                    accessibilityLabel="Logo Nhắc Thuốc"
+                  />
                 </View>
-                <View style={styles.stepContent}>
-                  <Text style={styles.stepTitle}>{step.title}</Text>
-                  <Text style={styles.stepText}>{step.text}</Text>
+                <View>
+                  <Text style={styles.footerName}>Nhắc Thuốc</Text>
+                  <Text style={styles.footerTag}>Uống đúng giờ, sống an tâm</Text>
                 </View>
               </View>
-            ))}
+              <Text style={styles.footerMission}>{CONTACT.developerNote}</Text>
+            </View>
+
+            <View style={styles.footerCol}>
+              <Text style={styles.footerColTitle}>Nhà phát triển</Text>
+              <View style={styles.footerInfoRow}>
+                <View style={styles.footerInfoIcon}>
+                  <Ionicons name="people-outline" size={16} color="#BFE3D3" />
+                </View>
+                <View style={styles.footerInfoCopy}>
+                  <Text style={styles.footerInfoLabel}>Đơn vị phát triển</Text>
+                  <Text style={styles.footerInfoValue}>{CONTACT.developerName}</Text>
+                </View>
+              </View>
+              <View style={styles.footerInfoRow}>
+                <View style={styles.footerInfoIcon}>
+                  <Ionicons name="shield-checkmark-outline" size={16} color="#BFE3D3" />
+                </View>
+                <View style={styles.footerInfoCopy}>
+                  <Text style={styles.footerInfoLabel}>Mục tiêu</Text>
+                  <Text style={styles.footerInfoValue}>Chăm sóc sức khỏe gia đình </Text>
+                  <Text style={styles.footerInfoValue}>Phát triển vì sức khỏe cộng đồng</Text>
+                </View>
+              </View>
+            </View>
+            <View style={styles.footerCol}>
+              <Text style={styles.footerColTitle}>Liên hệ</Text>
+              <TouchableOpacity
+                style={styles.footerInfoRow}
+                activeOpacity={0.75}
+                onPress={() => Linking.openURL(`mailto:${CONTACT.email}`).catch(() => {})}
+                accessibilityRole="link"
+                accessibilityLabel={`Gửi email tới ${CONTACT.email}`}
+              >
+                <View style={styles.footerInfoIcon}>
+                  <Ionicons name="mail-outline" size={16} color="#BFE3D3" />
+                </View>
+                <View style={styles.footerInfoCopy}>
+                  <Text style={styles.footerInfoLabel}>Email</Text>
+                  <Text style={[styles.footerInfoValue, styles.footerInfoLink]}>{CONTACT.email}</Text>
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.footerInfoRow}
+                activeOpacity={0.75}
+                onPress={() => Linking.openURL(`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`).catch(() => {})}
+                accessibilityRole="link"
+                accessibilityLabel={`Gọi ${CONTACT.phone}`}
+              >
+                <View style={styles.footerInfoIcon}>
+                  <Ionicons name="call-outline" size={16} color="#BFE3D3" />
+                </View>
+                <View style={styles.footerInfoCopy}>
+                  <Text style={styles.footerInfoLabel}>Điện thoại</Text>
+                  <Text style={[styles.footerInfoValue, styles.footerInfoLink]}>{CONTACT.phone}</Text>
+                </View>
+              </TouchableOpacity>
+              <View style={styles.footerInfoRow}>
+                <View style={styles.footerInfoIcon}>
+                  <Ionicons name="location-outline" size={16} color="#BFE3D3" />
+                </View>
+                <View style={styles.footerInfoCopy}>
+                  <Text style={styles.footerInfoLabel}>Địa chỉ</Text>
+                  <Text style={styles.footerInfoValue}>{CONTACT.address}</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.footerDivider} />
+          <View style={[styles.footerBottom, isWide && styles.footerBottomWide]}>
           </View>
         </View>
         </ScrollView>
@@ -898,6 +1004,36 @@ const styles = StyleSheet.create({
   featureTitle: { color: INK, fontSize: 16, fontWeight: "900", marginBottom: 4 },
   featureText: { color: MUTED, fontSize: 13, lineHeight: 20 },
   benefitSection: { backgroundColor: "#EAF3ED", borderRadius: 22, marginHorizontal: 16, paddingHorizontal: 16, paddingTop: 18, paddingBottom: 16, marginTop: 26, maxWidth: 1080, alignSelf: "center", width: "auto" },
+  desktopPair: { width: "100%" },
+  desktopPairWide: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 24,
+    maxWidth: 1120,
+    alignSelf: "center",
+    paddingHorizontal: 20,
+    marginTop: 34,
+    marginBottom: 18,
+  },
+  desktopPairCol: {
+    flex: 1,
+    marginTop: 0,
+    marginHorizontal: 0,
+    paddingHorizontal: 0,
+    maxWidth: "100%",
+    width: "auto",
+    alignSelf: "auto",
+  },
+  benefitSectionWide: {
+    marginHorizontal: 0,
+    marginTop: 0,
+    paddingHorizontal: 18,
+    paddingTop: 20,
+    paddingBottom: 18,
+    maxWidth: "100%",
+    width: "auto",
+    alignSelf: "auto",
+  },
   audienceTabs: { flexDirection: "row", backgroundColor: "#DCEBE2", borderRadius: 14, padding: 4, gap: 4, marginTop: 10 },
   audienceTab: { flex: 1, minHeight: 45, borderRadius: 11, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, paddingHorizontal: 7 },
   audienceTabActive: { backgroundColor: NAVY },
@@ -917,4 +1053,94 @@ const styles = StyleSheet.create({
   stepContent: { flex: 1, paddingTop: 2, paddingBottom: 14 },
   stepTitle: { color: INK, fontSize: 15, fontWeight: "900", marginBottom: 3 },
   stepText: { color: MUTED, fontSize: 13, lineHeight: 20 },
+
+  footer: {
+    marginTop: 26,
+    backgroundColor: "#1F4D3F",
+    paddingTop: 28,
+    paddingBottom: 22,
+    paddingHorizontal: 20,
+    borderTopWidth: 1,
+    borderTopColor: "#2C6654",
+    marginBottom: -38,
+  },
+  footerInner: {
+    width: "100%",
+    maxWidth: 1120,
+    alignSelf: "center",
+    gap: 24,
+  },
+  footerInnerWide: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: 28,
+  },
+  footerBrand: { gap: 12, flexShrink: 1 },
+  footerBrandWide: { flex: 1.2, maxWidth: 360, paddingRight: 10 },
+  footerBrandRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  footerLogo: {
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 5,
+    overflow: "hidden",
+  },
+  footerLogoImage: {
+    width: "100%",
+    height: "100%",
+  },
+  footerName: { color: WHITE, fontSize: 22, fontWeight: "900", letterSpacing: -0.2 },
+  footerTag: { color: "#BFE3D3", fontSize: 12, fontWeight: "700", marginTop: 2 },
+  footerMission: { color: "#D6EBE2", fontSize: 13, lineHeight: 20, maxWidth: 340 },
+  footerCol: { gap: 12, flexShrink: 1 },
+  footerColWide: { flex: 1, minWidth: 0 },
+  footerColTitle: {
+    color: WHITE,
+    fontSize: 13,
+    fontWeight: "900",
+    letterSpacing: 0.6,
+    textTransform: "uppercase",
+    marginBottom: 2,
+  },
+  footerInfoRow: { flexDirection: "row", alignItems: "flex-start", gap: 10 },
+  footerInfoIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    backgroundColor: "rgba(255,255,255,0.08)",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 1,
+  },
+  footerInfoCopy: { flex: 1, minWidth: 0 },
+  footerInfoLabel: { color: "#9FCBB8", fontSize: 11, fontWeight: "700", marginBottom: 2 },
+  footerInfoValue: { color: "#ECF7F2", fontSize: 13, lineHeight: 19, fontWeight: "600" },
+  footerInfoLink: { textDecorationLine: "underline", textDecorationColor: "rgba(236,247,242,0.35)" },
+  footerDivider: {
+    height: 1,
+    backgroundColor: "rgba(255,255,255,0.14)",
+    maxWidth: 1120,
+    alignSelf: "center",
+    width: "100%",
+    marginTop: 22,
+    marginBottom: 14,
+  },
+  footerBottom: {
+    maxWidth: 1120,
+    alignSelf: "center",
+    width: "100%",
+    gap: 6,
+  },
+  footerBottomWide: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  footerCopy: { color: "#D6EBE2", fontSize: 12, fontWeight: "700" },
+  footerCopyMuted: { color: "#9FCBB8", fontSize: 11, fontWeight: "600" },
 });

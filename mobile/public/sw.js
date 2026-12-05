@@ -1,7 +1,7 @@
-/*
- * Service Worker — Web Push (FCM for Web) cho bản Expo web của mobile/.
- * Backend gửi push khi tới giờ uống / mốc snooze / quá giờ / người thân bỏ lỡ.
- * Worker nhận push, hiển thị notification và bấm → mở đúng màn hình.
+﻿/*
+ * Service Worker - Web Push (FCM for Web) cho bản Expo web của mobile/.
+ * Backend gửi push khi tới giờ uống / nhắc lại / quá giờ / người thân bị lỡ.
+ * Worker nhận push, hiện notification và bấm để mở đúng màn hình.
  */
 
 self.addEventListener('install', () => {
@@ -14,8 +14,8 @@ self.addEventListener('activate', (event) => {
 
 /**
  * Đọc payload push. Hỗ trợ cả hai dạng:
- * - FCM: `{ data: { ... }, notification: { ... }, from, messageId }`
- * - Web Push thường: `{ title, body, ... }`
+ * - FCM: { data: { ... }, notification: { ... }, from, messageId }
+ * - Web Push thường: { title, body, ... }
  */
 function readPayload(event) {
   if (!event.data) return {};
@@ -65,7 +65,7 @@ self.addEventListener('push', (event) => {
     badge: '/notification-icon.png',
     tag: data.tag, // gộp notification cùng tag, tránh chồng chéo
     renotify: Boolean(data.tag),
-    // Trình duyệt/OS quyết định âm thanh; đặt silent=false để không bị tắt tiếng
+    // Tránh duyệt/OS quyết định âm thanh; đặt silent=false để không bị tắt tiếng
     // và thêm rung cho thiết bị hỗ trợ. Không thể phát file âm thanh tuỳ chỉnh
     // từ service worker khi tab đã đóng.
     silent: false,
@@ -110,7 +110,7 @@ self.addEventListener('notificationclick', (event) => {
             const navigated = await client.navigate(url);
             if (navigated) return navigated.focus();
           } catch {
-            // Không điều khiển được cửa sổ này → thử cửa sổ khác / mở cửa sổ mới.
+            // Không điều khiển được cửa sổ này -> thử cửa sổ khác / mở cửa sổ mới.
           }
         }
       }
