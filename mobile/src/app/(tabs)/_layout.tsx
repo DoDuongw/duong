@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Tabs } from "expo-router";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useAuth } from "../../hooks/useXacThuc";
+import { useCanhBaoNguoiThan } from "../../hooks/useCanhBaoNguoiThan";
 import { DueBanner, Notice, Button, Text } from "../../components";
 import { isInternalMedEmail } from "../../services/firebase";
 import { colors, spacing } from "../../theme";
@@ -64,6 +65,7 @@ function EmailVerificationBanner() {
 
 export default function TabsLayout() {
   const { user, profile } = useAuth();
+  useCanhBaoNguoiThan();
   const role = profile?.vai_tro;
   const canAccessOps = role === "admin" || role === "manager";
   return (

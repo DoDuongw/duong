@@ -98,8 +98,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginWithGoogle = useCallback(async () => {
     setError(null);
     try {
-      await firebaseSignInWithGoogle();
-      await loadProfile();
+      const firebaseUser = await firebaseSignInWithGoogle();
+      const displayName = firebaseUser?.displayName?.trim() || undefined;
+
+      // Tạo hồ sơ kèm tên Google (nếu chưa có hồ sơ trên máy chủ).
+      await loadProfile(displayName ? { ho_ten: displayName } : undefined);
+
+      // `onAuthChange` có thể đã tạo hồ sơ trước khi popup trả về, khiến tên ở
+      // bước trên bị bỏ qua. Chỉ bổ sung khi hồ sơ còn trống tên để không ghi đè
+      // tên người dùng đã tự đặt.
+      if (displayName) {
+        try {
+          const current = await getProfile();
+          if (!current.ho_ten) {
+            setProfile(await syncProfile({ ho_ten: displayName }));
+          }
+        } catch {
+          // best-effort
+        }
+      }
+
       void registerDevicePushToken();
     } catch (e) {
       const message = firebaseAuthMessage(e);

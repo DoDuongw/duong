@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 import { getTodayDoses } from '../services/diem_cuoi';
+import { scheduleDoseReminders } from '../services/nhac_cuc_bo';
 import { firstDueDose } from '../utils/trang_thai_lieu';
 import type { DoseWithMedication } from '../types';
 
@@ -23,7 +24,11 @@ export function useDueReminder(enabled = true): DueReminderState {
     if (!enabled) return;
     try {
       const today = await getTodayDoses();
-      setDoses(today?.doses || []);
+      const list = today?.doses || [];
+      setDoses(list);
+      // Expo Go không nhận push từ xa: hẹn thông báo cục bộ trên máy.
+      // Trên web/dev/preview build hàm này tự bỏ qua.
+      void scheduleDoseReminders(list);
     } catch {
       // silent
     }

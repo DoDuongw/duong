@@ -148,11 +148,19 @@ router.get('/alerts', async (req: Request, res: Response, next: NextFunction) =>
     const userId = currentUserId(req);
     // Dotted path với alias tiếng Việt: không dùng dạng object `{ quyen: { ... } }`.
     const conns = await KetNoiNguoiThan.find({
-      nguoi_than_id: userId,
       trang_thai: 'active',
       'quyen.canh_bao_nguoi_than': true,
+      $or: [{ chu_so_huu_id: userId }, { nguoi_than_id: userId }],
     });
-    const ownerIds = conns.map((c) => c.chu_so_huu_id.toString());
+    // Cảnh báo có thể đi theo cả hai chiều kết nối (tuỳ ai tạo mã mời), nên lấy
+    // "bên còn lại" của mỗi kết nối làm chủ hồ sơ của lần uống.
+    const ownerIds = Array.from(
+      new Set(
+        conns.map((c) =>
+          c.chu_so_huu_id.toString() === userId ? c.nguoi_than_id.toString() : c.chu_so_huu_id.toString(),
+        ),
+      ),
+    );
     if (ownerIds.length === 0) {
       ok(res, []);
       return;

@@ -668,14 +668,28 @@ export async function notifyRelativeAlert(
   const maxAttempts = deps.maxAttempts ?? DEFAULT_MAX_ATTEMPTS;
 
   // Dotted path với alias tiếng Việt: không dùng dạng object `{ quyen: { ... } }`.
+  // Hỗ trợ cả hai chiều kết nối: người uống thuốc có thể là chủ hồ sơ (người tạo
+  // mã mời) hoặc là người thân (người nhập mã), tuỳ cách hai bên kết nối.
+  const doseOwnerId = ctx.dose.nguoi_dung_id.toString();
   const connections = await KetNoiNguoiThan.find({
-    chu_so_huu_id: ctx.dose.nguoi_dung_id,
     trang_thai: 'active',
     'quyen.canh_bao_nguoi_than': true,
+    $or: [{ chu_so_huu_id: ctx.dose.nguoi_dung_id }, { nguoi_than_id: ctx.dose.nguoi_dung_id }],
   });
   if (connections.length === 0) return { status: 'skipped', reason: 'no_relative' };
 
-  const relativeIds = Array.from(new Set(connections.map((conn) => conn.nguoi_than_id.toString())));
+  const relativeIds = Array.from(
+    new Set(
+      connections
+        .map((conn) =>
+          conn.chu_so_huu_id.toString() === doseOwnerId
+            ? conn.nguoi_than_id.toString()
+            : conn.chu_so_huu_id.toString(),
+        )
+        .filter((id) => id !== doseOwnerId),
+    ),
+  );
+  if (relativeIds.length === 0) return { status: 'skipped', reason: 'no_relative' };
   // Theo dõi thành công theo từng người nhận: người thân đăng ký thiết bị muộn vẫn
   // nhận được cảnh báo nếu người thân khác đã nhận trước đó.
   const sentHistories = await LichSuThongBao.find({

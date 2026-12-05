@@ -295,7 +295,7 @@ export default function FamilyScreen() {
                   </Card>
                 ) : null}
 
-                {relatives.length > 0 ? (
+                {relatives.length > 0 || alerts.length > 0 ? (
                   <FamilyAlertsCard alerts={alerts} loading={alertsLoading} />
                 ) : null}
 
@@ -415,7 +415,11 @@ function FamilyAlertsCard({ alerts, loading }: { alerts: FamilyAlertItem[]; load
                   <Text style={styles.alertMeta}>Lý do: {alert.ly_do_khong_uong}</Text>
                 ) : null}
                 {alert.deliveryStatus !== 'sent' ? (
-                  <Text style={styles.alertError}>Push chưa gửi được — cảnh báo vẫn được lưu tại đây.</Text>
+                  <Text style={styles.alertError}>
+                    {alert.deliveryError === 'no_active_device'
+                      ? 'Chưa gửi push: thiết bị chưa đăng ký nhận thông báo. Trên Expo Go, hãy mở app để nhận thông báo cục bộ.'
+                      : 'Push chưa gửi được — cảnh báo vẫn được lưu tại đây.'}
+                  </Text>
                 ) : null}
               </View>
               <Text style={styles.alertArrow}>›</Text>

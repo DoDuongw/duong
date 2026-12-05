@@ -558,31 +558,37 @@ export default function WelcomeScreen() {
               </View>
 
               <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.modalScroll} contentContainerStyle={styles.modalScrollContent}>
-                {authMode === 'login' ? (
-                  <View style={styles.googleGroup}>
-                    <TouchableOpacity
-                      style={[styles.googleBtn, (googleLoading || loading) && styles.googleBtnDisabled]}
-                      onPress={handleGoogleLogin}
-                      disabled={googleLoading || loading}
-                      activeOpacity={0.85}
-                      accessibilityRole="button"
-                      accessibilityLabel="Đăng nhập bằng Google"
-                    >
-                      <View style={styles.googleIconWrap}>
-                        <Ionicons name="logo-google" size={18} color="#4285F4" />
-                      </View>
-                      <Text style={styles.googleBtnText}>
-                        {googleLoading ? 'Đang kết nối Google…' : 'Tiếp tục với Google'}
-                      </Text>
-                      <View style={styles.googleBtnSpacer} />
-                    </TouchableOpacity>
-                    <View style={styles.orRow}>
-                      <View style={styles.orLine} />
-                      <Text style={styles.orText}>hoặc dùng email / số điện thoại</Text>
-                      <View style={styles.orLine} />
+                <View style={styles.googleGroup}>
+                  <TouchableOpacity
+                    style={[styles.googleBtn, (googleLoading || loading) && styles.googleBtnDisabled]}
+                    onPress={handleGoogleLogin}
+                    disabled={googleLoading || loading}
+                    activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={authMode === 'register' ? 'Đăng ký bằng Google' : 'Đăng nhập bằng Google'}
+                  >
+                    <View style={styles.googleIconWrap}>
+                      <Ionicons name="logo-google" size={18} color="#4285F4" />
                     </View>
+                    <Text style={styles.googleBtnText}>
+                      {googleLoading
+                        ? 'Đang kết nối Google…'
+                        : authMode === 'register'
+                          ? 'Đăng ký với Google'
+                          : 'Tiếp tục với Google'}
+                    </Text>
+                    <View style={styles.googleBtnSpacer} />
+                  </TouchableOpacity>
+                  <View style={styles.orRow}>
+                    <View style={styles.orLine} />
+                    <Text style={styles.orText}>
+                      {authMode === 'register'
+                        ? 'hoặc đăng ký bằng email / SĐT'
+                        : 'hoặc dùng email / số điện thoại'}
+                    </Text>
+                    <View style={styles.orLine} />
                   </View>
-                ) : null}
+                </View>
 
                 {authMode === 'register' ? (
                   <>

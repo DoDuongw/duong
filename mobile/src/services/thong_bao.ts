@@ -113,7 +113,7 @@ async function getPushTokenAsync(): Promise<TokenAttempt> {
       return {
         token: null,
         message:
-          'Expo Go không hỗ trợ thông báo đẩy từ xa (từ SDK 53). Hãy cài bản development/preview build (EAS) để nhận thông báo khi app đóng. Nhắc thuốc trong app vẫn hoạt động bình thường.',
+          'Expo Go không hỗ trợ thông báo đẩy từ xa (từ SDK 53). App sẽ dùng thông báo cục bộ trên máy để vẫn nhắc đúng giờ. Muốn nhận push cả khi app đóng hẳn, hãy cài bản development/preview build (EAS).',
       };
     }
 

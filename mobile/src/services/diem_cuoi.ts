@@ -270,7 +270,8 @@ export function getNotificationHistory(
 export function sendTestPush(): Promise<{
   sent: number;
   failed: number;
-  total: number;
+  /** Có thể thiếu ở backend cũ; luôn tính dự phòng `sent + failed`. */
+  total?: number;
   message: string;
   errors?: { token: string; error: string }[];
 }> {

@@ -14,6 +14,11 @@ import {
   updateNotificationSettings,
 } from "../services/diem_cuoi";
 import { enablePushNotifications, getCurrentPushToken } from "../services/thong_bao";
+import {
+  ensureLocalNotificationPermission,
+  isLocalReminderMode,
+  scheduleLocalTestNotification,
+} from "../services/nhac_cuc_bo";
 import { changeOwnPassword, isInternalMedEmail } from "../services/firebase";
 import { FONT_SCALE_LABEL } from "../utils/co_chu";
 import { useFontScale } from "../store/co_chu";
@@ -30,7 +35,7 @@ export default function SettingsScreen() {
   const [testPushResult, setTestPushResult] = useState<{
     sent: number;
     failed: number;
-    total: number;
+    total?: number;
     message: string;
     errors?: { token: string; error: string }[];
   } | null>(null);
@@ -127,6 +132,17 @@ export default function SettingsScreen() {
   async function handleRegisterPush() {
     try {
       setPushBusy(true);
+      // Expo Go: không có push từ xa, nhưng thông báo cục bộ vẫn chạy được.
+      if (isLocalReminderMode()) {
+        const ok = await ensureLocalNotificationPermission();
+        Alert.alert(
+          ok ? 'Đã bật thông báo trên thiết bị' : 'Chưa có quyền thông báo',
+          ok
+            ? 'Expo Go không nhận push từ xa, nên app dùng thông báo cục bộ trên máy. App sẽ tự hẹn thông báo cho các lần uống thuốc trong ngày. Bấm “Gửi thử thông báo” để kiểm tra ngay.'
+            : 'Mở Cài đặt điện thoại → Ứng dụng → Expo Go (hoặc Nhắc Thuốc) → Thông báo → bật “Cho phép thông báo”, rồi thử lại.',
+        );
+        return;
+      }
       const result = await enablePushNotifications({ requestPermission: true });
       if (!result.token) {
         Alert.alert(
@@ -158,6 +174,20 @@ export default function SettingsScreen() {
   async function handleSendTestPush() {
     try {
       setTestPushBusy(true);
+
+      // Expo Go: hẹn thông báo cục bộ vài giây để kiểm tra thông báo nổi,
+      // vì Expo Go không nhận được push từ xa.
+      if (isLocalReminderMode()) {
+        const ok = await scheduleLocalTestNotification(3);
+        Alert.alert(
+          ok ? 'Đã hẹn thông báo thử' : 'Chưa có quyền thông báo',
+          ok
+            ? 'Khoảng 3 giây nữa sẽ có thông báo nổi trên thiết bị.\n\nExpo Go không nhận được push từ xa, nên app dùng thông báo cục bộ để kiểm tra. Nếu đang mở app, bạn vẫn sẽ thấy banner nổi.'
+            : 'Hãy bật quyền thông báo cho ứng dụng rồi thử lại. Mở Cài đặt điện thoại → Ứng dụng → Expo Go (hoặc Nhắc Thuốc) → Thông báo.',
+        );
+        return;
+      }
+
       let registrationMessage: string | undefined;
 
       // Trên web, xin quyền thông báo phải nằm trong cú bấm nút (đặc biệt Safari
@@ -172,16 +202,18 @@ export default function SettingsScreen() {
       }
 
       let result = await sendTestPush();
+      let devicesTotal = result.total ?? result.sent + result.failed;
 
       // Máy chủ chưa thấy thiết bị nào của tài khoản này (thường gặp ở tài khoản
       // khách hoặc máy mới): thử đăng ký ngay rồi gửi lại để tự khắc phục.
-      if (result.total === 0 && Platform.OS !== 'web') {
+      if (devicesTotal === 0 && Platform.OS !== 'web') {
         const registration = await enablePushNotifications({ requestPermission: true });
         registrationMessage = registration.message;
         if (registration.token) {
           setPushToken(registration.token);
           setPushPlatform(registration.platform);
           result = await sendTestPush();
+          devicesTotal = result.total ?? result.sent + result.failed;
         } else {
           setTestPushResult(result);
           Alert.alert(
@@ -199,7 +231,7 @@ export default function SettingsScreen() {
             .map((item) => `${item.token}…: ${item.error}`)
             .join('\n')}`
         : '';
-      const summary = `${result.message}\n\nĐã gửi: ${result.sent}/${result.total} thiết bị.${errorDetail}`;
+      const summary = `${result.message}\n\nĐã gửi: ${result.sent}/${devicesTotal} thiết bị.${errorDetail}`;
       if (result.sent > 0) {
         Alert.alert(
           result.failed > 0 ? 'Đã gửi một phần' : 'Đã gửi thông báo thử',
@@ -460,7 +492,11 @@ export default function SettingsScreen() {
 
         <Section title="Thông báo đẩy" icon="🔔">
           <Text style={styles.muted}>
-            {isWebPush ? 'Nhắc uống thuốc ngay trên trình duyệt này (Web Push).' : 'Nhắc uống thuốc ngay trên thiết bị này.'}
+            {isWebPush
+              ? 'Nhắc uống thuốc ngay trên trình duyệt này (Web Push).'
+              : isLocalReminderMode()
+                ? 'Thông báo nhắc thuốc cục bộ trên thiết bị này (Expo Go).'
+                : 'Nhắc uống thuốc ngay trên thiết bị này.'}
           </Text>
           <Button variant="secondary" onPress={handleRegisterPush} loading={pushBusy} disabled={pushBusy} style={styles.mt}>
             Bật / kiểm tra thông báo đẩy
@@ -468,7 +504,9 @@ export default function SettingsScreen() {
           <Text style={styles.hint}>
             {Platform.OS === 'web'
               ? 'Web Push chỉ hoạt động trên localhost hoặc HTTPS. Trình duyệt sẽ hỏi quyền thông báo; hãy chọn “Cho phép”. Nếu tab hoặc trình duyệt bị đóng hoàn toàn, thông báo có thể không tới (tùy trình duyệt). Trên iPhone/iPad: mở bằng Safari → Chia sẻ → “Thêm vào màn hình chính”, rồi mở app từ icon mới và bật thông báo. Tab Safari thường sẽ báo unsupported-browser.'
-              : 'Với Expo SDK 58, Expo Go không nhận được thông báo đẩy từ xa. Cần cài bản development/preview build (EAS) trên điện thoại thật. Sau khi cấp quyền, token phải bắt đầu bằng ExpoPushToken[...].'}
+              : isLocalReminderMode()
+                ? 'Bạn đang chạy Expo Go: app dùng thông báo cục bộ trên máy thay cho push từ xa (Expo Go không nhận push từ xa từ SDK 53). Thông báo sẽ nổi đúng giờ sau khi bạn đã mở app trong ngày. Muốn nhận push cả khi app đóng hẳn, hãy cài bản development/preview build (EAS).'
+                : 'Sau khi cấp quyền, token phải bắt đầu bằng ExpoPushToken[...]. Nếu không có token, hãy kiểm tra projectId và dùng development/preview build trên điện thoại thật.'}
           </Text>
           <Button
             variant="ghost"
@@ -483,7 +521,7 @@ export default function SettingsScreen() {
             <View style={styles.tokenBox}>
               <Text style={styles.label}>Kết quả gửi thử gần nhất</Text>
               <Text style={styles.tokenText} selectable>
-                {`Đã gửi: ${testPushResult.sent}/${testPushResult.total} thiết bị.\n${testPushResult.message}${
+                {`Đã gửi: ${testPushResult.sent}/${testPushResult.total ?? testPushResult.sent + testPushResult.failed} thiết bị.\n${testPushResult.message}${
                   testPushResult.errors?.length
                     ? `\n\nLỗi thiết bị:\n${testPushResult.errors
                         .map((item) => `${item.token}…: ${item.error}`)

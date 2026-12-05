@@ -175,6 +175,7 @@ router.post('/test', async (req: Request, res: Response, next: NextFunction) => 
       ok(res, {
         sent: 0,
         failed: 0,
+        total: 0,
         message: 'Chưa có thiết bị đăng ký nhận thông báo. Hãy bật thông báo trên thiết bị này trước.',
       });
       return;
