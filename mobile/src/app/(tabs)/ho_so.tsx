@@ -44,18 +44,26 @@ function MenuRow({ item }: { item: MenuItem }) {
 }
 
 export default function ProfileScreen() {
-  const { user, profile, logout } = useAuth();
+  const { user, profile, isGuest, logout } = useAuth();
   const { width } = useWindowDimensions();
   const wide = width >= 900;
 
-  const displayName = profile?.ho_ten || "Người dùng";
+  const displayName = profile?.ho_ten || (isGuest ? "Khách" : "Người dùng");
   const rawEmail = user?.email;
-  const login = rawEmail && !isInternalMedEmail(rawEmail)
-    ? rawEmail
-    : profile?.so_dien_thoai || rawEmail || "—";
+  const login = isGuest
+    ? "Chưa liên kết tài khoản"
+    : rawEmail && !isInternalMedEmail(rawEmail)
+      ? rawEmail
+      : profile?.so_dien_thoai || rawEmail || "—";
   const initial = displayName.trim().charAt(0).toUpperCase() || "?";
   const role = profile?.vai_tro;
-  const roleLabel = role === "admin" ? "Quản trị viên" : role === "manager" ? "Quản lý" : "Thành viên";
+  const roleLabel = isGuest
+    ? "Tài khoản khách"
+    : role === "admin"
+      ? "Quản trị viên"
+      : role === "manager"
+        ? "Quản lý"
+        : "Thành viên";
 
   function handleLogout() {
     const doLogout = async () => {
@@ -63,6 +71,28 @@ export default function ProfileScreen() {
       try { router.dismissAll(); } catch {}
       router.replace("/chao_mung" as any);
     };
+
+    if (isGuest) {
+      const guestMessage =
+        "Tài khoản khách chưa được liên kết. Nếu đăng xuất, bạn sẽ không thể đăng nhập lại và dữ liệu trên thiết bị này sẽ bị mất.\n\nNên liên kết tài khoản trước khi đăng xuất.";
+      if (Platform.OS === "web") {
+        // Trên web không có hộp thoại nhiều nút: đưa thẳng tới trang liên kết để
+        // tránh người dùng bấm nhầm và mất dữ liệu khách.
+        if (
+          typeof window !== "undefined" &&
+          window.confirm(`${guestMessage}\n\nBấm OK để mở trang liên kết tài khoản.`)
+        ) {
+          router.push("/lien_ket_tai_khoan" as any);
+        }
+      } else {
+        Alert.alert("Tài khoản khách chưa liên kết", guestMessage, [
+          { text: "Hủy", style: "cancel" },
+          { text: "Liên kết ngay", onPress: () => router.push("/lien_ket_tai_khoan" as any) },
+          { text: "Vẫn đăng xuất", style: "destructive", onPress: () => void doLogout() },
+        ]);
+      }
+      return;
+    }
 
     if (Platform.OS === "web") {
       if (typeof window !== "undefined" && window.confirm("Bạn chắc chắn muốn đăng xuất?")) void doLogout();
@@ -85,6 +115,29 @@ export default function ProfileScreen() {
 
         <View style={[styles.profileLayout, wide && styles.profileLayoutWide]}>
           <View style={[styles.profileMain, wide && styles.profileMainWide]}>
+            {isGuest ? (
+              <Pressable
+                onPress={() => router.push("/lien_ket_tai_khoan" as any)}
+                style={({ pressed }) => [styles.guestCard, pressed && styles.menuPressed]}
+                accessibilityRole="button"
+                accessibilityLabel="Liên kết tài khoản để giữ dữ liệu khi đổi máy"
+              >
+                <View style={styles.guestIcon}>
+                  <Ionicons name="link-outline" size={25} color={colors.primaryDark} />
+                </View>
+                <View style={styles.guestCopy}>
+                  <Text style={styles.guestTitle}>Đang dùng tài khoản khách</Text>
+                  <Text style={styles.guestText}>
+                    Liên kết tài khoản ngay để giữ dữ liệu khi đổi máy hoặc mất máy.
+                  </Text>
+                </View>
+                <View style={styles.guestAction}>
+                  <Text style={styles.guestActionText}>Liên kết</Text>
+                  <Ionicons name="chevron-forward" size={18} color={colors.primaryDark} />
+                </View>
+              </Pressable>
+            ) : null}
+
             <View style={styles.identityCard}>
               <View style={styles.identityTop}>
                 <View style={styles.avatar}>
@@ -199,6 +252,29 @@ const styles = StyleSheet.create({
   profileMainWide: { flex: 1.2, minWidth: 0 },
   profileSide: { width: "100%", gap: 17 },
   profileSideWide: { flex: 0.8, minWidth: 300 },
+  guestCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 13,
+    backgroundColor: "#FFF7E6",
+    borderWidth: 1,
+    borderColor: "#F0D9A8",
+    borderRadius: 20,
+    padding: 16,
+  },
+  guestIcon: {
+    width: 50,
+    height: 50,
+    borderRadius: 15,
+    backgroundColor: "#FBE7BE",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  guestCopy: { flex: 1, minWidth: 0 },
+  guestTitle: { color: "#7A4D00", fontSize: 17, fontWeight: "900" },
+  guestText: { color: "#8A6420", fontSize: 14, lineHeight: 20, marginTop: 3 },
+  guestAction: { flexDirection: "row", alignItems: "center", gap: 2 },
+  guestActionText: { color: colors.primaryDark, fontSize: 14, fontWeight: "900" },
   identityCard: { borderRadius: 24, backgroundColor: colors.primaryDark, padding: 24, overflow: "hidden" },
   identityTop: { flexDirection: "row", alignItems: "center", gap: 16 },
   avatar: { width: 82, height: 82, borderRadius: 28, backgroundColor: "#DCEDE3", alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: "rgba(255,255,255,0.24)" },

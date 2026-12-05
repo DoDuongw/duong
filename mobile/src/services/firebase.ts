@@ -3,17 +3,26 @@ import {
   createUserWithEmailAndPassword,
   EmailAuthProvider,
   getAuth,
+  GoogleAuthProvider,
+  initializeAuth,
+  linkWithCredential,
+  linkWithPopup,
   onAuthStateChanged,
   reauthenticateWithCredential,
   sendEmailVerification,
   sendPasswordResetEmail,
+  signInAnonymously,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut as firebaseSignOut,
   updatePassword,
   type Auth,
   type Unsubscribe,
   type User,
 } from "firebase/auth";
+import * as FirebaseAuth from "firebase/auth";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 import { firebaseConfig, isFirebaseConfigured } from "../config";
 import { normalizePhone, phoneToInternalEmail } from "../utils/dien_thoai";
 
@@ -22,7 +31,27 @@ let auth: Auth | null = null;
 
 if (isFirebaseConfigured) {
   app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
+  if (Platform.OS === "web") {
+    auth = getAuth(app);
+  } else {
+    // Trên Android/iOS, getAuth() mặc định chỉ lưu phiên trong bộ nhớ: đóng app là
+    // mất đăng nhập (và tài khoản khách sẽ không thể mở lại). Dùng AsyncStorage để
+    // giữ phiên qua các lần mở app.
+    const getReactNativePersistence = (FirebaseAuth as unknown as {
+      getReactNativePersistence?: (storage: unknown) => unknown;
+    }).getReactNativePersistence;
+    if (getReactNativePersistence) {
+      try {
+        auth = initializeAuth(app, {
+          persistence: getReactNativePersistence(AsyncStorage) as never,
+        });
+      } catch {
+        auth = getAuth(app);
+      }
+    } else {
+      auth = getAuth(app);
+    }
+  }
 }
 
 export { isFirebaseConfigured };
@@ -56,6 +85,67 @@ export async function signIn(identifier: string, password: string): Promise<void
 export async function signUp(identifier: string, password: string): Promise<User> {
   const cred = await createUserWithEmailAndPassword(ensureAuth(), toFirebaseEmail(identifier), password);
   return cred.user;
+}
+
+/**
+ * Tạo tài khoản khách ngay trên thiết bị (Firebase Anonymous Auth).
+ * Tài khoản này dùng đầy đủ tính năng như tài khoản thường và được giữ qua
+ * các lần mở app nhờ persistence ở trên.
+ */
+export async function signInAsGuest(): Promise<User> {
+  const cred = await signInAnonymously(ensureAuth());
+  return cred.user;
+}
+
+/**
+ * Nâng cấp tài khoản khách thành tài khoản email/mật khẩu mà vẫn giữ nguyên UID.
+ * Nhờ vậy toàn bộ dữ liệu đã lưu trên backend (thuốc, lịch, người thân…) được giữ lại.
+ */
+export async function linkGuestToAccount(identifier: string, password: string): Promise<User> {
+  const current = ensureAuth().currentUser;
+  if (!current) throw new Error("Không có tài khoản khách đang sử dụng.");
+  if (!current.isAnonymous) throw new Error("Tài khoản này đã được liên kết trước đó.");
+  const credential = EmailAuthProvider.credential(toFirebaseEmail(identifier), password);
+  const result = await linkWithCredential(current, credential);
+  try {
+    await result.user.reload();
+  } catch {
+    // ignore reload errors; email is already attached to the account
+  }
+  return ensureAuth().currentUser ?? result.user;
+}
+
+/**
+ * Đăng nhập bằng Google.
+ * - Web/PWA: mở cửa sổ chọn tài khoản Google của Firebase (popup).
+ * - Nếu đang là tài khoản khách: liên kết luôn tài khoản Google vào UID hiện tại
+ *   để giữ nguyên toàn bộ dữ liệu (thuốc, lịch, người thân) thay vì tạo tài khoản mới.
+ * - Trên app di động (Expo Go) cần development build + Google Client ID, nên báo
+ *   rõ để người dùng chuyển sang web hoặc dùng email/số điện thoại.
+ */
+export async function signInWithGoogle(): Promise<User> {
+  const authInstance = ensureAuth();
+  if (Platform.OS !== "web") {
+    const err = new Error(
+      "Đăng nhập Google trên ứng dụng di động cần bản development build và Google Client ID. Trong lúc chờ, bạn có thể dùng Google trên bản web hoặc đăng nhập bằng email/số điện thoại.",
+    );
+    (err as any).code = "auth/google-native-unavailable";
+    throw err;
+  }
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  const current = authInstance.currentUser;
+  if (current?.isAnonymous) {
+    const result = await linkWithPopup(current, provider);
+    try {
+      await result.user.reload();
+    } catch {
+      // ignore reload errors; Google credential is already linked
+    }
+    return authInstance.currentUser ?? result.user;
+  }
+  const result = await signInWithPopup(authInstance, provider);
+  return result.user;
 }
 
 export async function signOut(): Promise<void> {
@@ -137,7 +227,7 @@ export async function getIdToken(): Promise<string | null> {
 }
 
 export function onAuthChange(
-  callback: (user: { uid: string; email: string; emailVerified: boolean } | null) => void,
+  callback: (user: { uid: string; email: string; emailVerified: boolean; isAnonymous: boolean } | null) => void,
 ): Unsubscribe {
   const authInstance = auth;
   if (authInstance === null) {
@@ -145,6 +235,15 @@ export function onAuthChange(
     return () => undefined;
   }
   return onAuthStateChanged(authInstance, (user) => {
-    callback(user ? { uid: user.uid, email: user.email ?? "", emailVerified: user.emailVerified } : null);
+    callback(
+      user
+        ? {
+            uid: user.uid,
+            email: user.email ?? "",
+            emailVerified: user.emailVerified,
+            isAnonymous: user.isAnonymous,
+          }
+        : null,
+    );
   });
 }

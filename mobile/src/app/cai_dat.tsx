@@ -20,7 +20,7 @@ import { useFontScale } from "../store/co_chu";
 import type { FamilyConnectionItem } from "../types";
 
 export default function SettingsScreen() {
-  const { user, profile, refreshProfile, resendVerification, reloadUser } = useAuth();
+  const { user, profile, isGuest, refreshProfile, resendVerification, reloadUser } = useAuth();
   const prefs = profile?.tuy_chon || {};
   const [snoozeMinutes, setSnoozeMinutes] = useState(String(prefs.snoozeMinutes ?? 10));
   const [snoozeMax, setSnoozeMax] = useState(String(prefs.snoozeMax ?? 3));
@@ -158,7 +158,41 @@ export default function SettingsScreen() {
   async function handleSendTestPush() {
     try {
       setTestPushBusy(true);
-      const result = await sendTestPush();
+      let registrationMessage: string | undefined;
+
+      // Trên web, xin quyền thông báo phải nằm trong cú bấm nút (đặc biệt Safari
+      // iOS), nên đăng ký trước khi gọi mạng. Nếu đã có token thì bỏ qua.
+      if (Platform.OS === 'web' && !getCurrentPushToken()) {
+        const registration = await enablePushNotifications({ requestPermission: true });
+        registrationMessage = registration.message;
+        if (registration.token) {
+          setPushToken(registration.token);
+          setPushPlatform(registration.platform);
+        }
+      }
+
+      let result = await sendTestPush();
+
+      // Máy chủ chưa thấy thiết bị nào của tài khoản này (thường gặp ở tài khoản
+      // khách hoặc máy mới): thử đăng ký ngay rồi gửi lại để tự khắc phục.
+      if (result.total === 0 && Platform.OS !== 'web') {
+        const registration = await enablePushNotifications({ requestPermission: true });
+        registrationMessage = registration.message;
+        if (registration.token) {
+          setPushToken(registration.token);
+          setPushPlatform(registration.platform);
+          result = await sendTestPush();
+        } else {
+          setTestPushResult(result);
+          Alert.alert(
+            'Chưa bật được thông báo trên thiết bị này',
+            registration.message ||
+              'Chưa có thiết bị đăng ký nhận thông báo. Hãy bật quyền thông báo cho ứng dụng rồi thử lại.',
+          );
+          return;
+        }
+      }
+
       setTestPushResult(result);
       const errorDetail = result.errors?.length
         ? `\n\nLỗi thiết bị:\n${result.errors
@@ -174,8 +208,7 @@ export default function SettingsScreen() {
       } else {
         Alert.alert(
           'Chưa gửi được thông báo thử',
-          summary ||
-            'Chưa có thiết bị đăng ký nhận thông báo. Hãy bật thông báo trên thiết bị này trước.',
+          `${summary}${registrationMessage ? `\n\n${registrationMessage}` : ''}`,
         );
       }
     } catch (e: any) {
@@ -303,7 +336,22 @@ export default function SettingsScreen() {
           </Section>
         ) : null}
 
-        <Section title="Bảo mật" icon="🔐">
+        <Section title={isGuest ? "Tài khoản khách" : "Bảo mật"} icon="🔐">
+          {isGuest ? (
+            <>
+              <Text style={styles.muted}>
+                Bạn đang dùng tài khoản khách, chưa có email/số điện thoại đăng nhập. Hãy liên kết tài khoản để
+                giữ dữ liệu khi đổi máy hoặc mất máy.
+              </Text>
+              <Button
+                style={styles.mt}
+                onPress={() => router.push('/lien_ket_tai_khoan' as any)}
+              >
+                Liên kết tài khoản
+              </Button>
+            </>
+          ) : (
+            <>
           <Text style={styles.muted}>Quản trị viên không thể đổi mật khẩu thay bạn. Bạn phải xác nhận bằng mật khẩu hiện tại.</Text>
           {!showChangePassword ? (
             <>
@@ -368,6 +416,8 @@ export default function SettingsScreen() {
                 </Button>
               </View>
             </View>
+          )}
+            </>
           )}
         </Section>
 

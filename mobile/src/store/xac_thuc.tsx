@@ -4,12 +4,15 @@ import { ApiError } from "../services/api";
 import { getProfile, syncProfile } from "../services/diem_cuoi";
 import {
   isFirebaseConfigured,
+  linkGuestToAccount as firebaseLinkGuestToAccount,
   onAuthChange,
   reloadCurrentUser,
   resendVerificationEmail,
   sendPasswordReset as firebaseSendPasswordReset,
   sendVerificationEmail,
   signIn as firebaseSignIn,
+  signInAsGuest as firebaseSignInAsGuest,
+  signInWithGoogle as firebaseSignInWithGoogle,
   signOut as firebaseSignOut,
   signUp as firebaseSignUp,
 } from "../services/firebase";
@@ -92,6 +95,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [loadProfile],
   );
 
+  const loginWithGoogle = useCallback(async () => {
+    setError(null);
+    try {
+      await firebaseSignInWithGoogle();
+      await loadProfile();
+      void registerDevicePushToken();
+    } catch (e) {
+      const message = firebaseAuthMessage(e);
+      setError(message);
+      throw new Error(message);
+    }
+  }, [loadProfile]);
+
   const register = useCallback(
     async (
       identifier: string,
@@ -115,6 +131,68 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         setError(firebaseAuthMessage(e));
         throw e;
+      }
+    },
+    [loadProfile],
+  );
+
+  const startGuest = useCallback(async () => {
+    setError(null);
+    try {
+      await firebaseSignInAsGuest();
+      try {
+        setProfile(await syncProfile({}));
+      } catch {
+        // Không tạo được hồ sơ trên máy chủ → đăng xuất để tránh trạng thái nửa vời
+        try {
+          await firebaseSignOut();
+        } catch {
+          // ignore
+        }
+        setUser(null);
+        setProfile(null);
+        throw new Error(
+          "Không kết nối được máy chủ nên chưa mở được tài khoản khách. Vui lòng kiểm tra mạng rồi thử lại.",
+        );
+      }
+      void registerDevicePushToken();
+    } catch (e) {
+      const message = firebaseAuthMessage(e);
+      setError(message);
+      throw new Error(message);
+    }
+  }, []);
+
+  const linkGuestAccount = useCallback(
+    async (
+      identifier: string,
+      password: string,
+      extra?: { so_dien_thoai?: string; dia_chi?: string; ho_ten?: string; ngay_sinh?: string },
+    ) => {
+      setError(null);
+      try {
+        const linked = await firebaseLinkGuestToAccount(identifier, password);
+        try {
+          await sendVerificationEmail(linked);
+        } catch {
+          // ignore (tài khoản nội bộ bằng SĐT không gửi email xác minh)
+        }
+        try {
+          setProfile(await syncProfile(extra as any));
+        } catch {
+          await loadProfile(extra as any);
+        }
+        setUser({
+          uid: linked.uid,
+          email: linked.email ?? "",
+          emailVerified: !!linked.emailVerified,
+          isAnonymous: linked.isAnonymous,
+        });
+        void registerDevicePushToken();
+      } catch (e) {
+        const message = firebaseAuthMessage(e);
+        setError(message);
+        throw new Error(message);
       }
     },
     [loadProfile],
@@ -158,6 +236,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           uid: refreshed.uid,
           email: refreshed.email ?? "",
           emailVerified: !!refreshed.emailVerified,
+          isAnonymous: refreshed.isAnonymous,
         });
       }
     } catch (e) {
@@ -185,8 +264,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       phone: profile?.so_dien_thoai ?? null,
       configured: isFirebaseConfigured,
       error,
+      isGuest: !!user?.isAnonymous,
       login,
+      loginWithGoogle,
       register,
+      startGuest,
+      linkGuestAccount,
       logout,
       refreshProfile: loadProfile,
       clearError: () => setError(null),
@@ -194,7 +277,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       reloadUser,
       sendPasswordReset,
     }),
-    [initializing, user, profile, error, login, register, logout, loadProfile, resendVerification, reloadUser, sendPasswordReset],
+    [
+      initializing,
+      user,
+      profile,
+      error,
+      login,
+      loginWithGoogle,
+      register,
+      startGuest,
+      linkGuestAccount,
+      logout,
+      loadProfile,
+      resendVerification,
+      reloadUser,
+      sendPasswordReset,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -75,58 +75,113 @@ export async function configureNotifications(): Promise<void> {
   }
 }
 
-async function getPushTokenAsync(): Promise<string | null> {
+interface TokenAttempt {
+  token: string | null;
+  /** Lý do thân thiện khi chưa lấy được token, để giao diện hướng dẫn người dùng. */
+  message?: string;
+}
+
+/**
+ * Expo Go không nhận được push từ xa từ SDK 53; cần development/preview build.
+ * Lưu ý: `executionEnvironment === 'storeClient'` cũng đúng với development build
+ * dùng expo-dev-client, nên chỉ dựa vào các dấu hiệu riêng của Expo Go.
+ */
+function isExpoGoClient(): boolean {
+  const c = Constants as any;
+  return c?.appOwnership === 'expo' || !!c?.expoVersion || !!c?.expoGoConfig;
+}
+
+function notificationsGranted(status: Notifications.NotificationPermissionsStatus): boolean {
+  // Trên iOS, `status.status` có thể là "granted" nhưng quyền thật nằm ở `ios.status`.
+  const iosStatus = status.ios?.status;
+  if (iosStatus == null) return status.status === 'granted';
+  // IosAuthorizationStatus: AUTHORIZED = 2, PROVISIONAL = 3, EPHEMERAL = 4.
+  return Number(iosStatus) >= 2;
+}
+
+async function getPushTokenAsync(): Promise<TokenAttempt> {
   // `expo-notifications` không hỗ trợ web; dùng Firebase Web Push thay thế.
   if (Platform.OS === 'web') {
     const result = await registerWebPush({ requestPermission: true });
-    return result.token;
+    return { token: result.token, message: result.message };
   }
 
   try {
     await configureNotifications();
 
+    if (isExpoGoClient()) {
+      return {
+        token: null,
+        message:
+          'Expo Go không hỗ trợ thông báo đẩy từ xa (từ SDK 53). Hãy cài bản development/preview build (EAS) để nhận thông báo khi app đóng. Nhắc thuốc trong app vẫn hoạt động bình thường.',
+      };
+    }
+
     // Cho phép bật push trên emulator khi cần test LAN (mặc định tắt).
     const allowEmulatorPush =
       String(Constants?.expoConfig?.extra?.ALLOW_EMULATOR_PUSH ?? "").toLowerCase() === "true";
-    if (!Device.isDevice && !allowEmulatorPush) return null;
-
-    const { status: existingStatus } = await Notifications.getPermissionsAsync();
-    let finalStatus = existingStatus;
-    if (existingStatus !== 'granted') {
-      const { status } = await Notifications.requestPermissionsAsync();
-      finalStatus = status;
+    if (!Device.isDevice && !allowEmulatorPush) {
+      return {
+        token: null,
+        message:
+          'Thiết bị giả lập chưa bật nhận thông báo đẩy. Hãy dùng điện thoại thật hoặc bật ALLOW_EMULATOR_PUSH trong app.json.',
+      };
     }
-    if (finalStatus !== 'granted') return null;
+
+    const permissions = await Notifications.getPermissionsAsync();
+    let granted = notificationsGranted(permissions);
+    if (!granted) {
+      const requested = await Notifications.requestPermissionsAsync({
+        ios: { allowAlert: true, allowBadge: true, allowSound: true },
+      });
+      granted = notificationsGranted(requested);
+    }
+    if (!granted) {
+      return {
+        token: null,
+        message:
+          'Ứng dụng chưa được cấp quyền thông báo. Mở Cài đặt điện thoại → Ứng dụng → Nhắc Thuốc → Thông báo → bật “Cho phép thông báo”, rồi thử lại.',
+      };
+    }
 
     const projectId =
       Constants?.expoConfig?.extra?.eas?.projectId ?? (Constants as any)?.easConfig?.projectId;
-    const getExpoToken = async (): Promise<string | null> => {
-      try {
-        const tokenResult = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
-        return tokenResult.data ? String(tokenResult.data) : null;
-      } catch {
-        return null;
-      }
-    };
 
-    const getNativeToken = async (): Promise<string | null> => {
+    // Ưu tiên Expo Push Token để không đổi loại token của thiết bị đã đăng ký
+    // trước đó (tránh gửi trùng). Nếu lỗi, Android dùng FCM token dự phòng; iOS
+    // không dùng APNs token thô vì backend gửi qua FCM.
+    let expoError: string | null = null;
+    try {
+      const tokenResult = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
+      if (tokenResult.data) return { token: String(tokenResult.data) };
+      expoError = 'empty_token';
+    } catch (e) {
+      expoError = (e as Error)?.message ?? 'expo_token_failed';
+    }
+
+    if (Platform.OS === 'android') {
       try {
         const deviceToken = await Notifications.getDevicePushTokenAsync();
-        return deviceToken?.data ? String(deviceToken.data) : null;
+        if (deviceToken?.data) return { token: String(deviceToken.data) };
       } catch {
-        return null;
+        // Để phần thông báo bên dưới giải thích.
       }
-    };
+    }
 
-    // Expo Go từ SDK 53 không còn nhận push; development build/production build
-    // mới nhận được. Ưu tiên Expo Push Token để không đổi loại token của thiết bị
-    // đã đăng ký trước đó (tránh gửi trùng). Nếu Expo token lỗi, Android dùng FCM
-    // token dự phòng; iOS không dùng APNs token thô vì backend gửi qua FCM.
-    const expoToken = await getExpoToken();
-    if (expoToken) return expoToken;
-    return Platform.OS === 'android' ? await getNativeToken() : null;
-  } catch {
-    return null;
+    return {
+      token: null,
+      message:
+        Platform.OS === 'ios'
+          ? 'Không lấy được mã thông báo iOS (APNs). Hãy dùng development build trên iPhone thật, bật Push Notifications capability và cấp quyền thông báo.'
+          : `Không lấy được mã thông báo đẩy. Kiểm tra projectId, google-services.json và kết nối mạng; thử khởi động lại Expo với "npx expo start -c".${
+              expoError ? ` (${expoError})` : ''
+            }`,
+    };
+  } catch (e) {
+    return {
+      token: null,
+      message: `Không lấy được token thông báo: ${(e as Error)?.message ?? 'lỗi không xác định'}`,
+    };
   }
 }
 
@@ -142,12 +197,12 @@ export async function enablePushNotifications(
     return registerWebPush(options);
   }
 
-  const token = await getPushTokenAsync();
+  const { token, message } = await getPushTokenAsync();
   const platform: PushPlatform = Platform.OS === 'ios' ? 'ios' : 'android';
   if (token) {
     await registerDevice({ fcm_token: token, nen_tang: platform });
   }
-  return { token, platform };
+  return { token, platform, message };
 }
 
 export async function registerDevicePushToken(): Promise<void> {

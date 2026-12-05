@@ -12,7 +12,7 @@ import { isInternalMedEmail } from "../services/firebase";
 import { todayYmd } from "../utils/ngay_gio";
 
 export default function PersonalInfoScreen() {
-  const { user, profile, refreshProfile, timezone: ctxTimezone } = useAuth();
+  const { user, profile, isGuest, refreshProfile, timezone: ctxTimezone } = useAuth();
   const [displayName, setDisplayName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
@@ -70,9 +70,11 @@ export default function PersonalInfoScreen() {
   }
 
   const rawEmail = (user as any)?.email as string | undefined;
-  const loginDisplay = rawEmail && !isInternalMedEmail(rawEmail)
-    ? rawEmail
-    : profile?.so_dien_thoai || rawEmail || "—";
+  const loginDisplay = isGuest
+    ? "Tài khoản khách (chưa liên kết)"
+    : rawEmail && !isInternalMedEmail(rawEmail)
+      ? rawEmail
+      : profile?.so_dien_thoai || rawEmail || "—";
 
   return (
     <SafeAreaView style={styles.safe} edges={["left", "right"]}>

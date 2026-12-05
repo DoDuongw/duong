@@ -35,8 +35,8 @@ const FEATURES = [
 const STEPS = [
   {
     step: "01",
-    title: "Đăng nhập tài khoản",
-    text: "Mở ứng dụng, đăng nhập bằng số điện thoại/email để dữ liệu của bạn được lưu an toàn.",
+    title: "Bắt đầu sử dụng",
+    text: "Đăng nhập bằng số điện thoại/email, hoặc chọn “Dùng ngay, không cần đăng ký” để dùng tài khoản khách. Sau đó có thể liên kết tài khoản trong Hồ sơ để giữ dữ liệu khi đổi máy.",
   },
   {
     step: "02",

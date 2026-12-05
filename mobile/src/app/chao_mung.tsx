@@ -100,7 +100,7 @@ const HIGHLIGHTS: { icon: IconName; title: string; text: string }[] = [
 ];
 
 const STEPS: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'person-add-outline', title: 'Tạo tài khoản', text: 'Đăng ký hoặc đăng nhập để bắt đầu.' },
+  { icon: 'person-add-outline', title: 'Tạo tài khoản hoặc dùng ngay', text: 'Đăng ký, đăng nhập hoặc chọn tài khoản khách — không mất phí.' },
   { icon: 'add-circle-outline', title: 'Thiết lập lịch thuốc', text: 'Nhập thuốc, giờ uống, liều lượng theo hướng dẫn.' },
   { icon: 'checkmark-done-circle-outline', title: 'Theo dõi mỗi ngày', text: 'Nhận nhắc, xác nhận và xem lịch sử.' },
 ];
@@ -157,7 +157,7 @@ function PrimaryButton({
 }
 
 export default function WelcomeScreen() {
-  const { login, register, sendPasswordReset } = useAuth();
+  const { login, loginWithGoogle, register, startGuest, sendPasswordReset } = useAuth();
   const { width } = useWindowDimensions();
   const isWide = width >= 960;
   const [audience, setAudience] = useState<Audience>('elder');
@@ -169,7 +169,35 @@ export default function WelcomeScreen() {
   const [address, setAddress] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [guestLoading, setGuestLoading] = useState(false);
   const [error, setError] = useState('');
+
+  async function handleGoogleLogin() {
+    setError('');
+    setGoogleLoading(true);
+    try {
+      await loginWithGoogle();
+      router.replace('/(tabs)');
+    } catch (e: any) {
+      setError(e?.message || 'Đăng nhập Google thất bại');
+    } finally {
+      setGoogleLoading(false);
+    }
+  }
+
+  async function handleGuest() {
+    setError('');
+    setGuestLoading(true);
+    try {
+      await startGuest();
+      router.replace('/(tabs)');
+    } catch (e: any) {
+      Alert.alert('Chưa mở được tài khoản khách', e?.message || 'Vui lòng thử lại sau.');
+    } finally {
+      setGuestLoading(false);
+    }
+  }
 
   function resetForm() {
     setError('');
@@ -305,6 +333,25 @@ export default function WelcomeScreen() {
 
             <View style={styles.heroActions}>
               <PrimaryButton label="Tạo tài khoản miễn phí" onPress={() => openAuth('register')} light icon="person-add-outline" />
+              <TouchableOpacity
+                onPress={handleGuest}
+                disabled={guestLoading}
+                style={[styles.guestButton, guestLoading && styles.guestButtonDisabled]}
+                activeOpacity={0.86}
+                accessibilityRole="button"
+                accessibilityLabel="Dùng ngay không cần đăng ký"
+              >
+                <View style={styles.guestIconWrap}>
+                  <Ionicons name="flash" size={18} color={NAVY} />
+                </View>
+                <View style={styles.guestCopy}>
+                  <Text style={styles.guestTitle}>
+                    {guestLoading ? 'Đang mở tài khoản khách…' : 'Dùng ngay, không cần đăng ký'}
+                  </Text>
+                  <Text style={styles.guestText}>Dùng đầy đủ tính năng · Có thể liên kết tài khoản sau</Text>
+                </View>
+                {!guestLoading && <Ionicons name="arrow-forward" size={18} color={WHITE} />}
+              </TouchableOpacity>
               <TouchableOpacity onPress={() => openAuth('login')} style={styles.secondaryLink} activeOpacity={0.8}>
                 <Text style={styles.secondaryLinkText}>Tôi đã có tài khoản — Đăng nhập</Text>
               </TouchableOpacity>
@@ -511,6 +558,32 @@ export default function WelcomeScreen() {
               </View>
 
               <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.modalScroll} contentContainerStyle={styles.modalScrollContent}>
+                {authMode === 'login' ? (
+                  <View style={styles.googleGroup}>
+                    <TouchableOpacity
+                      style={[styles.googleBtn, (googleLoading || loading) && styles.googleBtnDisabled]}
+                      onPress={handleGoogleLogin}
+                      disabled={googleLoading || loading}
+                      activeOpacity={0.85}
+                      accessibilityRole="button"
+                      accessibilityLabel="Đăng nhập bằng Google"
+                    >
+                      <View style={styles.googleIconWrap}>
+                        <Ionicons name="logo-google" size={18} color="#4285F4" />
+                      </View>
+                      <Text style={styles.googleBtnText}>
+                        {googleLoading ? 'Đang kết nối Google…' : 'Tiếp tục với Google'}
+                      </Text>
+                      <View style={styles.googleBtnSpacer} />
+                    </TouchableOpacity>
+                    <View style={styles.orRow}>
+                      <View style={styles.orLine} />
+                      <Text style={styles.orText}>hoặc dùng email / số điện thoại</Text>
+                      <View style={styles.orLine} />
+                    </View>
+                  </View>
+                ) : null}
+
                 {authMode === 'register' ? (
                   <>
                     <View style={styles.fieldGroup}>
@@ -686,6 +759,30 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   secondaryLinkText: { color: "#F3FAF6", fontSize: 13, fontWeight: "600" },
+  guestButton: {
+    minHeight: 64,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: "rgba(134,239,172,0.75)",
+    backgroundColor: "rgba(134,239,172,0.14)",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 11,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  guestButtonDisabled: { opacity: 0.7 },
+  guestIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: "#BBF7D0",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  guestCopy: { flex: 1, minWidth: 0 },
+  guestTitle: { color: WHITE, fontSize: 15, fontWeight: "900", lineHeight: 21 },
+  guestText: { color: "#D7F3E1", fontSize: 12, lineHeight: 17, marginTop: 2 },
 
   previewOuter: { width: "100%", maxWidth: 650, alignSelf: "center", paddingHorizontal: 16, marginTop: -42 },
   previewOuterWide: { flex: 0.85, maxWidth: 520, alignSelf: "center", justifyContent: "center", paddingHorizontal: 18, marginTop: 0 },
@@ -728,6 +825,44 @@ const styles = StyleSheet.create({
   authTabActive: { backgroundColor: WHITE, borderWidth: 1, borderColor: BORDER },
   authTabText: { color: MUTED, fontSize: 13, fontWeight: "800" },
   authTabTextActive: { color: NAVY },
+  googleGroup: { marginBottom: 6 },
+  googleBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 52,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: "#DADCE0",
+    backgroundColor: WHITE,
+    paddingHorizontal: 13,
+    gap: 4,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 1,
+  },
+  googleBtnDisabled: { opacity: 0.65 },
+  googleIconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: "#F1F5F9",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  googleBtnSpacer: { width: 30 },
+  googleBtnText: {
+    flex: 1,
+    textAlign: "center",
+    color: "#1F2937",
+    fontSize: 15,
+    fontWeight: "800",
+  },
+  orRow: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 15, marginBottom: 4 },
+  orLine: { flex: 1, height: 1, backgroundColor: BORDER },
+  orText: { color: MUTED, fontSize: 11, fontWeight: "700" },
   fieldGroup: { marginBottom: 12 },
   fieldLabel: { color: INK, fontSize: 13, fontWeight: "800", marginBottom: 6 },
   req: { color: colors.danger },
