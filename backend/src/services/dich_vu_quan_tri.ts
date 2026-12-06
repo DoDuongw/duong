@@ -13,7 +13,6 @@ import { LichSuThongBao } from '../models/LichSuThongBao';
 import { PhienBanLich } from '../models/PhienBanLich';
 import {
   deleteFirebaseUser,
-  getFirebaseUserDetails,
   isFirebaseReady,
   revokeFirebaseRefreshTokens,
   setFirebaseUserDisabled,
@@ -80,17 +79,9 @@ export async function getSummary(): Promise<AdminSummary> {
 interface AdminUserItem {
   id: string;
   ho_ten: string | null;
-  so_dien_thoai: string | null;
-  email: string | null;
-  emailVerified: boolean;
   vai_tro: UserRole;
   disabled: boolean;
-  mui_gio: string;
   createdAt: string;
-  medicationsActive: number;
-  doses7d: number;
-  confirmed7d: number;
-  devicesActive: number;
 }
 
 export interface AdminUserPage {
@@ -117,86 +108,28 @@ export async function listUsers(input: {
   const pageSize = Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(input.pageSize ?? 20)));
   const q = (input.q ?? '').trim();
 
+  // Khu vực quản trị chỉ tra cứu tên hiển thị; không tìm kiếm hay trả thông tin liên hệ/sức khỏe.
   const filter: FilterQuery<UserDoc> = {};
-  if (q) {
-    const pattern = new RegExp(escapeRegex(q), 'i');
-    filter.$or = [{ ho_ten: pattern }, { so_dien_thoai: pattern }];
-  }
+  if (q) filter.ho_ten = new RegExp(escapeRegex(q), 'i');
 
   const [total, users] = await Promise.all([
     NguoiDung.countDocuments(filter),
     NguoiDung.find(filter)
-      // `createdAt` là field hệ thống giữ nguyên tên thật.
+      .select('ho_ten vai_tro thoi_gian_vo_hieu_hoa createdAt')
       .sort({ createdAt: -1 })
       .skip((page - 1) * pageSize)
       .limit(pageSize),
   ]);
 
   const rows = users as unknown as UserWithTimestamps[];
-  const ids = rows.map((u) => u._id);
-  const since7d = new Date(Date.now() - 7 * DAY_MS);
-
-  // Aggregation dùng tên field thật trong MongoDB (hiện là tiếng Việt).
-  const [medRows, doseRows, deviceRows] = await Promise.all([
-    Thuoc.aggregate<CountRow>([
-      { $match: { nguoi_dung_id: { $in: ids }, trang_thai: 'active' } },
-      { $group: { _id: '$nguoi_dung_id', count: { $sum: 1 } } },
-    ]),
-    LanUongThuoc.aggregate<CountRow>([
-      { $match: { nguoi_dung_id: { $in: ids }, thoi_gian_du_kien: { $gte: since7d } } },
-      {
-        $group: {
-          _id: '$nguoi_dung_id',
-          total: { $sum: 1 },
-          confirmed: { $sum: { $cond: [{ $eq: ['$trang_thai', 'confirmed'] }, 1, 0] } },
-        },
-      },
-    ]),
-    ThietBi.aggregate<CountRow>([
-      { $match: { nguoi_dung_id: { $in: ids }, trang_thai: 'active' } },
-      { $group: { _id: '$nguoi_dung_id', count: { $sum: 1 } } },
-    ]),
-  ]);
-
-  const medsByUser = new Map(medRows.map((r) => [String(r._id), r.count ?? 0]));
-  const dosesByUser = new Map(doseRows.map((r) => [String(r._id), r]));
-  const devicesByUser = new Map(deviceRows.map((r) => [String(r._id), r.count ?? 0]));
-
-  // Email không lưu trong MongoDB (Firebase giữ) — lấy 1 lần cho cả trang.
-  let emails: Record<string, string | null> = {};
-  let verified: Record<string, boolean> = {};
-  if (isFirebaseReady()) {
-    try {
-      const details = await getFirebaseUserDetails(rows.map((u) => u.firebase_uid));
-      for (const [uid, v] of Object.entries(details)) {
-        emails[uid] = v.email;
-        verified[uid] = v.emailVerified;
-      }
-    } catch {
-      emails = {};
-      verified = {};
-    }
-  }
-
   return {
-    items: rows.map((u) => {
-      const dose = dosesByUser.get(String(u._id));
-      return {
-        id: String(u._id),
-        ho_ten: u.ho_ten,
-        so_dien_thoai: u.so_dien_thoai,
-        email: emails[u.firebase_uid] ?? null,
-        emailVerified: verified[u.firebase_uid] ?? false,
-        vai_tro: u.vai_tro ?? 'user',
-        disabled: Boolean(u.thoi_gian_vo_hieu_hoa),
-        mui_gio: u.mui_gio,
-        createdAt: u.createdAt.toISOString(),
-        medicationsActive: medsByUser.get(String(u._id)) ?? 0,
-        doses7d: dose?.total ?? 0,
-        confirmed7d: dose?.confirmed ?? 0,
-        devicesActive: devicesByUser.get(String(u._id)) ?? 0,
-      };
-    }),
+    items: rows.map((u) => ({
+      id: String(u._id),
+      ho_ten: u.ho_ten,
+      vai_tro: u.vai_tro ?? 'user',
+      disabled: Boolean(u.thoi_gian_vo_hieu_hoa),
+      createdAt: u.createdAt.toISOString(),
+    })),
     page,
     pageSize,
     total,
@@ -204,71 +137,58 @@ export async function listUsers(input: {
 }
 
 export interface AdminFailedNotification {
-  id: string;
   loai: string;
   kenh: string;
-  gui_luc: string;
-  /** Nhãn tiếng Việt để hiển thị. */
+  /** Nhãn lỗi kỹ thuật đã tổng hợp; không chứa người nhận hoặc nội dung thông báo. */
   loi: string;
-  /** Mã gốc trong notificationlogs — giữ lại để tra cứu kỹ thuật. */
   errorCode: string | null;
-  lan_uong_thuoc_id: string;
+  count: number;
 }
 
-/** Các lần gửi Web Push thất bại gần đây — dùng để phát hiện token chết/cấu hình sai */
-export async function listFailedNotifications(limit = 20): Promise<AdminFailedNotification[]> {
-  // Không dùng lean(): lean trả tên field thật và bỏ qua alias/toJSON transform.
-  const docs = await NhatKyThongBao.find({ trang_thai: 'failed' })
-    // sort() không dịch alias → dùng tên field thật.
-    .sort({ gui_luc: -1 })
-    .limit(Math.min(100, Math.max(1, Math.floor(limit))));
+/**
+ * Thống kê lỗi gửi trong 30 ngày theo nhóm kỹ thuật.
+ * Không trả người nhận, mã liều, nội dung hay thời điểm từng thông báo.
+ */
+export async function listFailedNotifications(limit = 100): Promise<AdminFailedNotification[]> {
+  const since = new Date(Date.now() - 30 * DAY_MS);
+  const groups = await NhatKyThongBao.aggregate<{
+    _id: { loai: string; kenh: string; loi: string | null };
+    count: number;
+  }>([
+    { $match: { trang_thai: 'failed', gui_luc: { $gte: since } } },
+    { $group: { _id: { loai: '$loai', kenh: '$kenh', loi: '$loi' }, count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+    { $limit: Math.min(100, Math.max(1, Math.floor(limit))) },
+  ]);
 
-  return docs.map((d) => ({
-    id: String(d._id),
-    loai: d.loai,
-    kenh: d.kenh,
-    gui_luc: d.gui_luc.toISOString(),
-    loi: notificationErrorLabel(d.loi),
-    errorCode: d.loi,
-    lan_uong_thuoc_id: String(d.lan_uong_thuoc_id),
+  return groups.map((group) => ({
+    loai: group._id.loai,
+    kenh: group._id.kenh,
+    loi: notificationErrorLabel(group._id.loi),
+    errorCode: group._id.loi,
+    count: group.count,
   }));
 }
 
 export interface AdminAuditItem {
   id: string;
   hanh_dong: string;
-  doi_tuong: string;
-  doi_tuong_id: string;
-  actorName: string | null;
-  actorPhone: string | null;
   createdAt: string;
-  chi_tiet: Record<string, unknown> | null;
 }
 
-/** Nhật ký thao tác gần đây (kèm thao tác của quản trị) */
+/** Chỉ ghi nhận thao tác quản trị tài khoản; không trả nhật ký hoạt động cá nhân. */
 export async function listAuditLogs(limit = 20): Promise<AdminAuditItem[]> {
-  interface AuditPopulated {
-    createdAt: Date;
-    nguoi_dung?: { ho_ten?: string | null; so_dien_thoai?: string | null } | null;
-  }
-
-  const docs = await NhatKyHeThong.find({})
-    // sort() không dịch alias → dùng tên field thật.
+  const ADMIN_ACTIONS = ['admin_lock', 'admin_unlock', 'admin_set_role', 'admin_delete_user'];
+  const docs = await NhatKyHeThong.find({ hanh_dong: { $in: ADMIN_ACTIONS } })
     .sort({ createdAt: -1 })
-    .limit(Math.min(100, Math.max(1, Math.floor(limit))))
-    .populate('nguoi_dung', 'ho_ten so_dien_thoai');
+    .limit(Math.min(100, Math.max(1, Math.floor(limit))));
 
   return docs.map((d) => {
-    const populated = d as unknown as AuditPopulated;
+    const timestamped = d as unknown as { createdAt: Date };
     return {
       id: String(d._id),
       hanh_dong: d.hanh_dong,
-      doi_tuong: d.doi_tuong,
-      doi_tuong_id: String(d.doi_tuong_id),
-      actorName: populated.nguoi_dung?.ho_ten ?? null,
-      actorPhone: populated.nguoi_dung?.so_dien_thoai ?? null,
-      createdAt: populated.createdAt.toISOString(),
-      chi_tiet: d.chi_tiet ?? null,
+      createdAt: timestamped.createdAt.toISOString(),
     };
   });
 }
