@@ -233,17 +233,9 @@ export interface AdminSummary {
 export interface AdminUserItem {
   id: string;
   ho_ten: string | null;
-  so_dien_thoai: string | null;
-  email: string | null;
-  emailVerified: boolean;
   vai_tro: UserRole;
   disabled: boolean;
-  mui_gio: string;
   createdAt: string;
-  medicationsActive: number;
-  doses7d: number;
-  confirmed7d: number;
-  devicesActive: number;
 }
 
 export interface AdminUserPage {
@@ -254,24 +246,16 @@ export interface AdminUserPage {
 }
 
 export interface AdminFailedNotification {
-  id: string;
   loai: string;
   kenh: string;
-  gui_luc: string;
-  /** Nhãn tiếng Việt để hiển thị. */
+  /** Nhãn lỗi kỹ thuật đã tổng hợp, không gắn với người nhận cụ thể. */
   loi: string;
-  /** Mã gốc trong notificationlogs — giữ lại để tra cứu kỹ thuật. */
   errorCode: string | null;
-  lan_uong_thuoc_id: string;
+  count: number;
 }
 
 export interface AdminAuditItem {
   id: string;
   hanh_dong: string;
-  doi_tuong: string;
-  doi_tuong_id: string;
-  actorName: string | null;
-  actorPhone: string | null;
   createdAt: string;
-  chi_tiet: Record<string, unknown> | null;
 }
