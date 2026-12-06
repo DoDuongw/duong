@@ -60,6 +60,7 @@ const ACTION_LABEL: Record<string, string> = {
   admin_unlock: "Mở khóa tài khoản",
   admin_reset_password: "Đặt lại mật khẩu (lịch sử)",
   admin_set_role: "Đổi vai trò",
+  admin_delete_user: "Xóa tài khoản",
   create: "Tạo mới",
   update: "Cập nhật",
   delete: "Xóa",
@@ -84,6 +85,7 @@ const ACTION_TONE: Record<string, Tone> = {
   confirm: "success",
   accept_invite: "success",
   admin_set_role: "warning",
+  admin_delete_user: "danger",
   update_permissions: "warning",
   admin_reset_password: "warning",
 };
@@ -271,7 +273,7 @@ export default function AdminScreen() {
   const loadOverview = useCallback(async () => {
     const results = await Promise.allSettled([
       getAdminSummary(),
-      getAdminNotifications(20),
+      getAdminNotifications(100),
       getAdminAuditLogs(20),
     ]);
     if (results[0].status === "fulfilled") setSummary(results[0].value);
@@ -603,7 +605,7 @@ export default function AdminScreen() {
         {tab === "overview" && summary ? (
           <View style={styles.stack}>
             <View style={[styles.row, !isWide && styles.rowStack]}>
-              <Panel title="Tuân thủ uống thuốc · 24 giờ" icon="checkmark-done-outline" style={{ flex: 1.4 }}>
+              <Panel title="Tuân thủ uống thuốc · toàn hệ thống (24 giờ)" icon="checkmark-done-outline" style={{ flex: 1.4 }}>
                 {summary.doses24h === 0 ? (
                   <EmptyBox title="Chưa có liều nào trong 24 giờ qua." hint="Khi người dùng có lịch uống thuốc, tỷ lệ xác nhận sẽ hiện ở đây." />
                 ) : (
@@ -618,7 +620,7 @@ export default function AdminScreen() {
                       <Legend color={toneColors(unconfirmed24 ? "warning" : "neutral").solid} label={`Chưa/không xác nhận ${unconfirmed24}`} />
                     </View>
                     <Text style={styles.sectionHint}>
-                      Từ {Math.round(ADHERENCE_GOOD * 100)}% là tốt, dưới {Math.round(ADHERENCE_LOW * 100)}% cần liên hệ người dùng.
+                      Đây là số liệu tổng hợp toàn hệ thống, không hiển thị kết quả hoặc hồ sơ sức khỏe của từng tài khoản. Từ {Math.round(ADHERENCE_GOOD * 100)}% là tốt.
                     </Text>
                   </>
                 )}
