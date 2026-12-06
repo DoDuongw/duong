@@ -114,7 +114,6 @@ const CONTACT = {
   phone: '0375526086',
   address: 'TP. Hà Nội, Việt Nam',
 };
-
 function SectionHeading({
   eyebrow,
   title,
