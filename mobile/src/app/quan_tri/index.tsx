@@ -357,11 +357,24 @@ export default function AdminScreen() {
     [notifications]
   );
 
-  const causeGroups = useMemo(() => notifications.map((item) => ({
-    label: notificationErrorLabel(item),
-    hint: notificationCode(item) ? NOTIFICATION_ERROR_HINT[notificationCode(item)!] : undefined,
-    count: item.count,
-  })).sort((a, b) => b.count - a.count), [notifications]);
+  const causeGroups = useMemo(() => {
+    const groups = new Map<string, { label: string; hint?: string; count: number }>();
+    for (const item of notifications) {
+      const label = notificationErrorLabel(item);
+      const code = notificationCode(item);
+      const existing = groups.get(label);
+      if (existing) {
+        existing.count += item.count;
+      } else {
+        groups.set(label, {
+          label,
+          hint: code ? NOTIFICATION_ERROR_HINT[code] : undefined,
+          count: item.count,
+        });
+      }
+    }
+    return Array.from(groups.values()).sort((a, b) => b.count - a.count);
+  }, [notifications]);
 
   const kindGroups = useMemo(() => {
     const map = new Map<string, number>();
