@@ -19,7 +19,7 @@ import { useAuth } from "../../hooks/useXacThuc";
 import {
   deleteAdminUser,
   getAdminAuditLogs,
-  getAdminNotifications,
+  getAdminDevices,
   getAdminSummary,
   getAdminUsers,
   setAdminUserDisabled,
@@ -27,7 +27,7 @@ import {
 } from "../../services/diem_cuoi";
 import type {
   AdminAuditItem,
-  AdminFailedNotification,
+  AdminDeviceItem,
   AdminSummary,
   AdminUserItem,
   AdminUserPage,
@@ -48,8 +48,8 @@ const MIN_DOSES_FOR_FLAG = 3;
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 type Tone = "primary" | "success" | "warning" | "danger" | "neutral";
-type TabKey = "overview" | "users" | "alerts" | "audit";
-type UserFilter = "all" | "active" | "locked" | "staff" | "lowAdherence";
+type TabKey = "overview" | "users" | "activity";
+type UserFilter = "all" | "active" | "locked" | "staff";
 
 const KIND_LABEL: Record<string, string> = {
   scheduled_reminder: "Nhắc uống thuốc",
@@ -129,35 +129,9 @@ const NOTIFICATION_ERROR_LABEL: Record<string, string> = {
   "messaging/device-message-rate-exceeded": "Thiết bị nhận quá nhiều thông báo",
 };
 
-/** Gợi ý cách xử lý cho từng nguyên nhân phổ biến. */
-const NOTIFICATION_ERROR_HINT: Record<string, string> = {
-  no_active_device: "Người dùng chưa mở ứng dụng gần đây. Liên hệ để họ đăng nhập lại.",
-  token_invalid: "Thiết bị cần mở ứng dụng để cấp lại mã nhận thông báo.",
-  FIREBASE_NOT_CONFIGURED: "Kiểm tra khóa dịch vụ Firebase trên máy chủ.",
-  "messaging/registration-token-not-registered": "Ứng dụng đã bị gỡ hoặc người dùng đã tắt thông báo.",
-  "messaging/invalid-registration-token": "Thiết bị cần mở ứng dụng để đăng ký lại.",
-  "messaging/authentication-error": "Kiểm tra khóa dịch vụ Firebase trên máy chủ.",
-  "messaging/third-party-auth-error": "Kiểm tra cấu hình APNs/FCM trong Firebase.",
-  "messaging/server-unavailable": "Thường tự hết sau vài phút. Theo dõi thêm.",
-  "messaging/message-rate-exceeded": "Giãn tần suất gửi hoặc gom thông báo.",
-};
-
 /* ------------------------------------------------------------------ */
 /* Hàm tiện ích                                                        */
 /* ------------------------------------------------------------------ */
-
-function notificationCode(item: Pick<AdminFailedNotification, "loi" | "errorCode">): string | null {
-  return item.errorCode ?? item.loi ?? null;
-}
-
-function notificationErrorLabel(item: Pick<AdminFailedNotification, "loi" | "errorCode">): string {
-  const code = notificationCode(item);
-  if (!code) return "Không rõ nguyên nhân";
-  if (NOTIFICATION_ERROR_LABEL[code]) return NOTIFICATION_ERROR_LABEL[code];
-  if (item.loi && (item.loi !== code || /\s/.test(item.loi))) return item.loi;
-  if (code.startsWith("messaging/")) return "Dịch vụ thông báo gặp lỗi. Kiểm tra cấu hình.";
-  return "Gửi thông báo thất bại. Kiểm tra thiết bị và cấu hình.";
-}
 
 function formatDateTime(iso: string): string {
   const date = new Date(iso);
@@ -215,11 +189,6 @@ function adherenceTone(rate: number | null): Tone {
   return "danger";
 }
 
-function isLowAdherence(u: AdminUserItem): boolean {
-  const rate = ratio(u.confirmed7d, u.doses7d);
-  return rate !== null && u.doses7d >= MIN_DOSES_FOR_FLAG && rate < ADHERENCE_LOW;
-}
-
 function toneColors(tone: Tone) {
   switch (tone) {
     case "danger": return { border: "#fecaca", bg: "#fff5f5", value: "#b91c1c", solid: "#dc2626" };
@@ -254,8 +223,8 @@ export default function AdminScreen() {
 
   const [summary, setSummary] = useState<AdminSummary | null>(null);
   const [users, setUsers] = useState<AdminUserPage | null>(null);
-  const [notifications, setNotifications] = useState<AdminFailedNotification[]>([]);
   const [auditLogs, setAuditLogs] = useState<AdminAuditItem[]>([]);
+  const [devices, setDevices] = useState<AdminDeviceItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingUsers, setLoadingUsers] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -269,7 +238,6 @@ export default function AdminScreen() {
   const [userFilter, setUserFilter] = useState<UserFilter>("all");
   const [sortLowFirst, setSortLowFirst] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [auditFilter, setAuditFilter] = useState<string>("all");
 
   const [busy, setBusy] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
@@ -292,12 +260,12 @@ export default function AdminScreen() {
   const loadOverview = useCallback(async () => {
     const results = await Promise.allSettled([
       getAdminSummary(),
-      getAdminNotifications(20),
       getAdminAuditLogs(20),
+      getAdminDevices(30),
     ]);
     if (results[0].status === "fulfilled") setSummary(results[0].value);
-    if (results[1].status === "fulfilled") setNotifications(results[1].value);
-    if (results[2].status === "fulfilled") setAuditLogs(results[2].value);
+    if (results[1].status === "fulfilled") setAuditLogs(results[1].value);
+    if (results[2].status === "fulfilled") setDevices(results[2].value);
     if (results.every((r) => r.status === "rejected")) {
       setError(errorMessage((results[0] as PromiseRejectedResult).reason));
     } else {
@@ -344,11 +312,9 @@ export default function AdminScreen() {
     if (summary.disabledUsers > 0)
       items.push({ key: "locked", tone: "warning", text: `${summary.disabledUsers} tài khoản đang bị khóa`, tab: "users", filter: "locked" });
     if (unconfirmed24 > 0)
-      items.push({ key: "unconfirmed", tone: adherence24 !== null && adherence24 < ADHERENCE_LOW ? "danger" : "warning", text: `${unconfirmed24} liều chưa hoặc không được xác nhận (24 giờ)`, tab: "users", filter: "lowAdherence" });
-    if (summary.failedNotifications24h > 0)
-      items.push({ key: "notif", tone: "danger", text: `${summary.failedNotifications24h} lần gửi thông báo thất bại (24 giờ)`, tab: "alerts" });
+      items.push({ key: "unconfirmed", tone: "warning", text: `${unconfirmed24} liều chưa/không xác nhận trong 24 giờ`, tab: "users" });
     return items;
-  }, [summary, unconfirmed24, adherence24]);
+  }, [summary, unconfirmed24]);
 
   const filterCounts = useMemo(() => {
     const items = users?.items ?? [];
@@ -357,7 +323,6 @@ export default function AdminScreen() {
       active: items.filter((u) => !u.disabled).length,
       locked: items.filter((u) => u.disabled).length,
       staff: items.filter((u) => u.vai_tro !== "user").length,
-      lowAdherence: items.filter(isLowAdherence).length,
     } as Record<UserFilter, number>;
   }, [users]);
 
@@ -368,7 +333,6 @@ export default function AdminScreen() {
         case "active": return !u.disabled;
         case "locked": return u.disabled;
         case "staff": return u.vai_tro !== "user";
-        case "lowAdherence": return isLowAdherence(u);
         default: return true;
       }
     });
@@ -380,43 +344,6 @@ export default function AdminScreen() {
     return items;
   }, [users, userFilter, sortLowFirst]);
 
-  const causeGroups = useMemo(() => {
-    const map = new Map<string, { label: string; hint?: string; count: number }>();
-    for (const item of notifications) {
-      const label = notificationErrorLabel(item);
-      const code = notificationCode(item);
-      const entry = map.get(label);
-      if (entry) entry.count += 1;
-      else map.set(label, { label, hint: code ? NOTIFICATION_ERROR_HINT[code] : undefined, count: 1 });
-    }
-    return Array.from(map.values()).sort((a, b) => b.count - a.count);
-  }, [notifications]);
-
-  const kindGroups = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const item of notifications) {
-      const label = KIND_LABEL[item.loai] ?? "Thông báo";
-      map.set(label, (map.get(label) ?? 0) + 1);
-    }
-    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
-  }, [notifications]);
-
-  const auditEntities = useMemo(
-    () => Array.from(new Set(auditLogs.map((i) => i.doi_tuong))),
-    [auditLogs]
-  );
-
-  const auditGroups = useMemo(() => {
-    const filtered = auditFilter === "all" ? auditLogs : auditLogs.filter((i) => i.doi_tuong === auditFilter);
-    const map = new Map<string, AdminAuditItem[]>();
-    for (const item of filtered) {
-      const key = dayLabel(item.createdAt);
-      const bucket = map.get(key);
-      if (bucket) bucket.push(item);
-      else map.set(key, [item]);
-    }
-    return Array.from(map.entries());
-  }, [auditLogs, auditFilter]);
 
   /* ------------------------------ Hành động ------------------------------ */
 
@@ -516,8 +443,8 @@ export default function AdminScreen() {
   const tabs: { key: TabKey; label: string; icon: IconName; count?: number; tone?: Tone }[] = [
     { key: "overview", label: "Tổng quan", icon: "speedometer-outline" },
     { key: "users", label: "Người dùng", icon: "people-outline", count: users?.total },
-    { key: "alerts", label: "Lỗi gửi", icon: "notifications-outline", count: summary?.failedNotifications24h, tone: "danger" },
-    { key: "audit", label: "Nhật ký", icon: "document-text-outline" },
+
+    { key: "activity", label: "Hoạt động tài khoản", icon: "phone-portrait-outline" },
   ];
 
   const filterChips: { key: UserFilter; label: string }[] = [
@@ -525,7 +452,6 @@ export default function AdminScreen() {
     { key: "active", label: "Đang hoạt động" },
     { key: "locked", label: "Đã khóa" },
     { key: "staff", label: "Quản lý / Quản trị" },
-    { key: "lowAdherence", label: "Tuân thủ thấp" },
   ];
 
   /* ---------------------------------- Giao diện ---------------------------------- */
@@ -711,7 +637,7 @@ export default function AdminScreen() {
             <Panel
               title="Hoạt động gần đây"
               icon="pulse-outline"
-              right={auditLogs.length > 4 ? <Button variant="ghost" size="md" onPress={() => setTab("audit")}>Xem tất cả</Button> : undefined}
+              right={auditLogs.length > 4 ? <Button variant="ghost" size="md" onPress={() => setTab("activity")}>Xem tất cả</Button> : undefined}
             >
               {auditLogs.length === 0 ? (
                 <EmptyBox title="Chưa có thao tác nào." />
@@ -792,79 +718,65 @@ export default function AdminScreen() {
           </View>
         ) : null}
 
-        {/* ============================ LỖI GỬI THÔNG BÁO ============================ */}
-        {tab === "alerts" ? (
-          <View style={styles.stack}>
-            {notifications.length === 0 ? (
-              <EmptyBox title="Không có lỗi gửi thông báo gần đây." hint="Hệ thống đang gửi thông báo đẩy bình thường." />
-            ) : (
-              <>
-                <View style={[styles.row, !isWide && styles.rowStack]}>
-                  <Panel title={`Nguyên nhân phổ biến (${notifications.length} lỗi gần nhất)`} icon="analytics-outline" style={{ flex: 1.4 }}>
-                    {causeGroups.map((c) => (
-                      <View key={c.label} style={styles.causeRow}>
-                        <View style={styles.causeHead}>
-                          <Text style={styles.causeLabel}>{c.label}</Text>
-                          <Text style={styles.causeCount}>{c.count}</Text>
-                        </View>
-                        <View style={styles.track}>
-                          <View style={[styles.fill, { width: `${Math.round((c.count / notifications.length) * 100)}%`, backgroundColor: toneColors("danger").solid }]} />
-                        </View>
-                        {c.hint ? <Text style={styles.causeHint}>Cách xử lý: {c.hint}</Text> : null}
-                      </View>
-                    ))}
-                  </Panel>
-                  <Panel title="Theo loại thông báo" icon="funnel-outline" style={{ flex: 1 }}>
-                    {kindGroups.map(([label, count]) => (
-                      <KpiLine key={label} icon="notifications-outline" label={label} value={count} tone="danger" />
-                    ))}
-                  </Panel>
-                </View>
-
-                <Panel title="Danh sách chi tiết" icon="list-outline">
-                  {notifications.map((item) => (
-                    <View key={item.id} style={styles.logRowError}>
-                      <View style={styles.logHead}>
-                        <Text style={styles.logTitle}>{KIND_LABEL[item.loai] ?? "Thông báo"}</Text>
-                        <Text style={styles.logTime}>{formatDateTime(item.gui_luc)}</Text>
-                      </View>
-                      <Text style={styles.logError}>{notificationErrorLabel(item)}</Text>
-                    </View>
-                  ))}
-                </Panel>
-              </>
-            )}
-          </View>
-        ) : null}
-
-        {/* ============================ NHẬT KÝ ============================ */}
-        {tab === "audit" ? (
+{tab === "activity" ? (
           <View style={styles.stack}>
             <View style={styles.panel}>
-              <Text style={styles.sectionHint}>20 thao tác gần nhất. Tên hiển thị là tài khoản bị tác động.</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-                <Chip label="Tất cả" count={auditLogs.length} active={auditFilter === "all"} onPress={() => setAuditFilter("all")} />
-                {auditEntities.map((e) => (
-                  <Chip
-                    key={e}
-                    label={ENTITY_LABEL[e] ?? "Khác"}
-                    count={auditLogs.filter((i) => i.doi_tuong === e).length}
-                    active={auditFilter === e}
-                    onPress={() => setAuditFilter(e)}
-                  />
-                ))}
-              </ScrollView>
+              <Text style={styles.sectionTitle}>Hoạt động tài khoản & thiết bị</Text>
+              <Text style={styles.sectionHint}>Theo dõi thiết bị đang sử dụng và lần hoạt động gần nhất của người dùng.</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 }}>
+                <View style={{ flexGrow: 1, flexBasis: 180, backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 14 }}>
+                  <Text style={{ color: colors.muted, fontSize: 13, fontWeight: '700' }}>Thiết bị đang hoạt động</Text>
+                  <Text style={{ color: colors.primaryDark, fontSize: 28, fontWeight: '900', marginTop: 6 }}>{devices.filter(d => d.trang_thai === 'active').length}</Text>
+                </View>
+                <View style={{ flexGrow: 1, flexBasis: 180, backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 14 }}>
+                  <Text style={{ color: colors.muted, fontSize: 13, fontWeight: '700' }}>Tổng thiết bị ghi nhận</Text>
+                  <Text style={{ color: colors.text, fontSize: 28, fontWeight: '900', marginTop: 6 }}>{devices.length}</Text>
+                </View>
+              </View>
             </View>
 
-            {auditGroups.length === 0 ? (
-              <EmptyBox title="Chưa có thao tác nào." hint="Các thao tác khóa, mở khóa và đổi vai trò sẽ được ghi tại đây." />
-            ) : (
-              auditGroups.map(([day, items]) => (
-                <Panel key={day} title={day} icon="calendar-outline">
-                  {items.map((item, i) => <AuditRow key={item.id} item={item} last={i === items.length - 1} />)}
-                </Panel>
-              ))
-            )}
+            <View style={styles.panel}>
+              <Text style={styles.sectionTitle}>Danh sách thiết bị</Text>
+              {devices.length === 0 ? (
+                <EmptyBox title="Chưa có dữ liệu thiết bị." hint="Khi người dùng đăng nhập và sử dụng ứng dụng, thiết bị sẽ hiển thị ở đây." />
+              ) : (
+                <View style={{ gap: 10, marginTop: 10 }}>
+                  {devices.map((d) => {
+                    const active = d.trang_thai === 'active';
+                    const name = d.userName?.trim() || d.userPhone || 'Người dùng';
+                    const last = d.lan_cuoi_thay || d.createdAt;
+                    const platformLabel = d.nen_tang === 'android' ? 'Android' : d.nen_tang === 'ios' ? 'iOS' : 'Web';
+                    return (
+                      <View key={d.id} style={{ borderWidth: 1, borderColor: active ? '#bbf7d0' : colors.border, backgroundColor: active ? '#f7fcf9' : colors.surface2, borderRadius: 14, padding: 14, gap: 8 }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1, minWidth: 180 }}>
+                            <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: active ? colors.primarySoft : '#f3f4f6', alignItems: 'center', justifyContent: 'center' }}>
+                              <Ionicons name={d.nen_tang === 'web' ? 'globe-outline' : 'phone-portrait-outline'} size={18} color={active ? colors.primaryDark : colors.muted} />
+                            </View>
+                            <View style={{ flex: 1 }}>
+                              <Text style={{ color: colors.text, fontSize: 15, fontWeight: '800' }}>{name}</Text>
+                              <Text style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>{d.userPhone || 'Chưa có số điện thoại'}</Text>
+                            </View>
+                          </View>
+                          <Badge text={active ? 'Đang hoạt động' : 'Đã đăng xuất / ngừng'} tone={active ? 'success' : 'neutral'} />
+                        </View>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                          <View style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
+                            <Text style={{ color: colors.text, fontSize: 12, fontWeight: '700' }}>{platformLabel}{d.trinh_duyet ? ' • ' + d.trinh_duyet : ''}</Text>
+                          </View>
+                          <View style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }}>
+                            <Text style={{ color: colors.text, fontSize: 12, fontWeight: '700' }}>Thông báo: {d.bat_thong_bao ? 'Bật' : 'Tắt'}</Text>
+                          </View>
+                        </View>
+                        <Text style={{ color: colors.muted, fontSize: 12 }}>
+                          {active ? 'Lần hoạt động gần nhất: ' : 'Lần ghi nhận cuối: '}{formatDateTime(last)}
+                        </Text>
+                      </View>
+                    );
+                  })}
+                </View>
+              )}
+            </View>
           </View>
         ) : null}
       </ScrollView>
@@ -1060,9 +972,6 @@ function UserCard({
 }) {
   const name = displayName(u);
   const canLock = isAdmin ? !isSelf : u.vai_tro === "user";
-  const rate = ratio(u.confirmed7d, u.doses7d);
-  const rateTone = adherenceTone(rate);
-  const low = isLowAdherence(u);
 
   return (
     <View style={[styles.userCard, { width: width as any }, u.disabled && styles.userCardLocked]}>
@@ -1082,19 +991,9 @@ function UserCard({
           <Badge text={ROLE_LABEL[u.vai_tro]} tone={u.vai_tro === "admin" ? "primary" : u.vai_tro === "manager" ? "warning" : "neutral"} />
           <Badge text={u.disabled ? "Đã khóa" : "Đang hoạt động"} tone={u.disabled ? "danger" : "success"} />
           {u.email && !u.emailVerified ? <Badge text="Chưa xác minh email" tone="warning" /> : null}
-          {low ? <Badge text="Tuân thủ thấp" tone="danger" /> : null}
           {isSelf ? <Badge text="Tài khoản của bạn" tone="primary" /> : null}
         </View>
 
-        <View style={styles.adherenceBox}>
-          <View style={styles.adherenceHead}>
-            <Text style={styles.adherenceLabel}>Tuân thủ 7 ngày</Text>
-            <Text style={[styles.adherenceValue, { color: toneColors(rateTone).value }]}>
-              {rate === null ? "Chưa có liều" : `${percent(rate)} · ${u.confirmed7d}/${u.doses7d} liều`}
-            </Text>
-          </View>
-          <ProgressBar rate={rate} height={8} />
-        </View>
       </Pressable>
 
       {expanded ? (
@@ -1102,8 +1001,6 @@ function UserCard({
           <View style={styles.metricsGrid}>
             <Metric label="Thuốc đang dùng" value={u.medicationsActive} width={metricWidth} />
             <Metric label="Thiết bị" value={u.devicesActive} width={metricWidth} />
-            <Metric label="Liều 7 ngày" value={u.doses7d} width={metricWidth} />
-            <Metric label="Đã xác nhận" value={u.confirmed7d} width={metricWidth} />
           </View>
           <DetailRow label="Email" value={u.email ?? "Chưa có email"} />
           <DetailRow label="Xác minh email" value={u.email ? (u.emailVerified ? "Đã xác minh" : "Chưa xác minh") : "—"} />

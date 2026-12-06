@@ -13,6 +13,7 @@ import { badRequest, forbidden, notFound } from '../utils/loi';
 import {
   getSummary,
   listAuditLogs,
+  listDevices,
   listFailedNotifications,
   listUsers,
   setUserDisabled,
@@ -129,6 +130,16 @@ router.get('/audit-logs', async (req: Request, res: Response, next: NextFunction
     const parsed = limitSchema.safeParse(req.query);
     if (!parsed.success) throw badRequest('Tham số limit không hợp lệ');
     ok(res, await listAuditLogs(parsed.data.limit ?? 20));
+  } catch (e) {
+    next(e);
+  }
+});
+
+router.get('/devices', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const parsed = limitSchema.safeParse(req.query);
+    if (!parsed.success) throw badRequest('Tham số limit không hợp lệ');
+    ok(res, await listDevices(parsed.data.limit ?? 30));
   } catch (e) {
     next(e);
   }

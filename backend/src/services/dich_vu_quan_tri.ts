@@ -246,6 +246,48 @@ export interface AdminAuditItem {
 }
 
 /** Nhật ký thao tác gần đây (kèm thao tác của quản trị) */
+
+export interface AdminDeviceItem {
+  id: string;
+  userId: string;
+  userName: string | null;
+  userPhone: string | null;
+  nen_tang: string;
+  trinh_duyet: string | null;
+  trang_thai: string;
+  bat_thong_bao: boolean;
+  lan_cuoi_thay: string | null;
+  createdAt: string;
+}
+
+/** Danh s?ch thi?t b?/phi?n ?ang d?ng (?? qu?n tr? xem ho?t ??ng t?i kho?n/thi?t b?) */
+export async function listDevices(limit = 30): Promise<AdminDeviceItem[]> {
+  interface DevicePopulated {
+    createdAt?: Date;
+    nguoi_dung_id?: { _id?: unknown; ho_ten?: string | null; so_dien_thoai?: string | null } | null;
+  }
+  const docs = await ThietBi.find({})
+    .sort({ lan_cuoi_thay: -1, createdAt: -1 })
+    .limit(Math.min(100, Math.max(1, Math.floor(limit))))
+    .populate('nguoi_dung_id', 'ho_ten so_dien_thoai');
+
+  return docs.map((d) => {
+    const p = d as unknown as DevicePopulated;
+    const u = p.nguoi_dung_id as any;
+    return {
+      id: String(d._id),
+      userId: u?._id ? String(u._id) : String((d as any).nguoi_dung_id ?? ''),
+      userName: u?.ho_ten ?? null,
+      userPhone: u?.so_dien_thoai ?? null,
+      nen_tang: (d as any).nen_tang ?? 'web',
+      trinh_duyet: (d as any).trinh_duyet ?? null,
+      trang_thai: (d as any).trang_thai ?? 'active',
+      bat_thong_bao: Boolean((d as any).bat_thong_bao),
+      lan_cuoi_thay: (d as any).lan_cuoi_thay ? new Date((d as any).lan_cuoi_thay).toISOString() : null,
+      createdAt: p.createdAt ? new Date(p.createdAt).toISOString() : new Date().toISOString(),
+    };
+  });
+}
 export async function listAuditLogs(limit = 20): Promise<AdminAuditItem[]> {
   interface AuditPopulated {
     createdAt: Date;

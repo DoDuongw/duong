@@ -9,7 +9,6 @@ import {
   linkWithPopup,
   onAuthStateChanged,
   reauthenticateWithCredential,
-  sendEmailVerification,
   sendPasswordResetEmail,
   signInAnonymously,
   signInWithEmailAndPassword,
@@ -152,16 +151,8 @@ export async function signOut(): Promise<void> {
   if (auth) await firebaseSignOut(auth);
 }
 
-export async function sendVerificationEmail(user?: User | null): Promise<void> {
-  const current = user ?? auth?.currentUser;
-  if (!current) throw new Error("Không có người dùng đang đăng nhập");
-  if (isInternalMedEmail(current.email)) return;
-  await sendEmailVerification(current);
-}
-
-export async function resendVerificationEmail(): Promise<void> {
-  await sendVerificationEmail(auth?.currentUser);
-}
+// Xác minh email được gửi qua backend (Nodemailer + mẫu HTML riêng).
+// Xem requestVerificationEmail() trong services/diem_cuoi.ts
 
 export async function sendPasswordReset(identifier: string): Promise<void> {
   const email = toFirebaseEmail(identifier);

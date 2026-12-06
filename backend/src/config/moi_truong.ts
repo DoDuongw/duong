@@ -20,6 +20,19 @@ const envSchema = z.object({
   /** So phut sau khi xac nhan uong thuoc thi gui push hoi tham suc khoe. */
   WELLNESS_CHECK_AFTER_MINUTES: z.coerce.number().default(10),
   CORS_ORIGIN: z.string().default('*'),
+
+  // Email (Nodemailer) - dùng để gửi mail xác minh/đặt lại mật khẩu bằng mẫu HTML riêng.
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().optional(),
+  SMTP_SECURE: z
+    .string()
+    .transform((v) => v === 'true')
+    .optional(),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASS: z.string().optional(),
+  MAIL_FROM: z.string().optional(),
+  /** URL web/app để Firebase quay về sau khi người dùng bấm link trong email. */
+  APP_PUBLIC_URL: z.string().default('https://duong-mobile.vercel.app'),
 });
 
 export type Env = z.infer<typeof envSchema>;

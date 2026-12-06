@@ -5,6 +5,7 @@ import { API_BASE } from "../config";
 import { getIdToken } from "./firebase";
 import type {
   AdminAuditItem,
+  AdminDeviceItem,
   AdminFailedNotification,
   AdminSummary,
   AdminUserPage,
@@ -72,6 +73,13 @@ export function updateProfile(input: {
   thong_tin_suc_khoe?: UserHealthInfo | null;
 }): Promise<UserProfile> {
   return apiFetch<UserProfile>("/users/me", { method: "PATCH", body: input });
+}
+
+export function requestVerificationEmail(): Promise<{ sent: boolean; reason?: string }> {
+  return apiFetch<{ sent: boolean; reason?: string }>("/users/me/send-verification-email", {
+    method: "POST",
+    body: {},
+  });
 }
 
 export function updateNotificationSettings(input: {
@@ -344,4 +352,8 @@ export function getAdminNotifications(limit = 20): Promise<AdminFailedNotificati
 
 export function getAdminAuditLogs(limit = 20): Promise<AdminAuditItem[]> {
   return apiFetch<AdminAuditItem[]>(`/admin/audit-logs${query({ limit })}`);
+}
+
+export function getAdminDevices(limit = 30): Promise<AdminDeviceItem[]> {
+  return apiFetch<AdminDeviceItem[]>(`/admin/devices${query({ limit })}`);
 }

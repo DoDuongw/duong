@@ -1,15 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AppState } from "react-native";
 import { ApiError } from "../services/api";
-import { getProfile, syncProfile } from "../services/diem_cuoi";
+import { getProfile, requestVerificationEmail, syncProfile } from "../services/diem_cuoi";
 import {
   isFirebaseConfigured,
   linkGuestToAccount as firebaseLinkGuestToAccount,
   onAuthChange,
   reloadCurrentUser,
-  resendVerificationEmail,
   sendPasswordReset as firebaseSendPasswordReset,
-  sendVerificationEmail,
   signIn as firebaseSignIn,
   signInAsGuest as firebaseSignInAsGuest,
   signInWithGoogle as firebaseSignInWithGoogle,
@@ -134,11 +132,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     ) => {
       setError(null);
       try {
-        const firebaseUser = await firebaseSignUp(identifier, password);
+        await firebaseSignUp(identifier, password);
         try {
-          await sendVerificationEmail(firebaseUser);
+          await requestVerificationEmail();
         } catch {
-          // ignore
+          // Không chặn đăng ký nếu gửi mail xác minh thất bại.
         }
         try {
           setProfile(await syncProfile(extra as any));
@@ -191,7 +189,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const linked = await firebaseLinkGuestToAccount(identifier, password);
         try {
-          await sendVerificationEmail(linked);
+          await requestVerificationEmail();
         } catch {
           // ignore (tài khoản nội bộ bằng SĐT không gửi email xác minh)
         }
@@ -237,9 +235,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const resendVerification = useCallback(async () => {
     setError(null);
     try {
-      await resendVerificationEmail();
+      await requestVerificationEmail();
     } catch (e) {
-      setError(firebaseAuthMessage(e));
+      const message = e instanceof Error ? e.message : firebaseAuthMessage(e);
+      setError(message);
       throw e;
     }
   }, []);

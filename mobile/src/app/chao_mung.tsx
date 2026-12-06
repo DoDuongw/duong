@@ -109,7 +109,7 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
 // Thông tin hiển thị ở chân trang — cập nhật tại đây khi cần.
 const CONTACT = {
   developerName: 'Đội ngũ phát triển DoDuongW & DauTrucLam',
-  developerNote: 'Ứng dụng nhắc uống thuốc & theo dõi sức khỏe dành người già, hướng đến sự đơn giản và an tâm mỗi ngày.',
+  developerNote: 'Ứng dụng nhắc lịch uống thuốc & theo dõi sức khỏe dành người già, hướng đến sự đơn giản và an tâm mỗi ngày.',
   email: 'atgdotungduong@gmail.com',
   phone: '0375526086',
   address: 'TP. Hà Nội, Việt Nam',
@@ -536,6 +536,9 @@ export default function WelcomeScreen() {
 
         {/* FOOTER / LIÊN HỆ */}
         <View style={styles.footer}>
+          <View style={styles.footerOrbOne} />
+          <View style={styles.footerOrbTwo} />
+          <View style={styles.footerOrbThree} />
           <View style={[styles.footerInner, isWide && styles.footerInnerWide]}>
             <View style={[styles.footerBrand, isWide && styles.footerBrandWide]}>
               <View style={styles.footerBrandRow}>
@@ -1055,13 +1058,41 @@ const styles = StyleSheet.create({
 
   footer: {
     marginTop: 26,
-    backgroundColor: "#1F4D3F",
-    paddingTop: 28,
-    paddingBottom: 22,
+    backgroundColor: NAVY,
+    paddingTop: 34,
+    paddingBottom: 26,
     paddingHorizontal: 20,
-    borderTopWidth: 1,
-    borderTopColor: "#2C6654",
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    overflow: "hidden",
     marginBottom: -38,
+  },
+  footerOrbOne: {
+    position: "absolute",
+    width: 260,
+    height: 260,
+    borderRadius: 130,
+    top: -120,
+    right: -70,
+    backgroundColor: "rgba(184,220,203,0.14)",
+  },
+  footerOrbTwo: {
+    position: "absolute",
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    bottom: -40,
+    left: -60,
+    backgroundColor: "rgba(184,220,203,0.10)",
+  },
+  footerOrbThree: {
+    position: "absolute",
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    top: 40,
+    left: "38%",
+    backgroundColor: "rgba(125,211,252,0.10)",
   },
   footerInner: {
     width: "100%",

@@ -275,3 +275,16 @@ export interface AdminAuditItem {
   createdAt: string;
   chi_tiet: Record<string, unknown> | null;
 }
+
+export interface AdminDeviceItem {
+  id: string;
+  userId: string;
+  userName: string | null;
+  userPhone: string | null;
+  nen_tang: string;
+  trinh_duyet: string | null;
+  trang_thai: string;
+  bat_thong_bao: boolean;
+  lan_cuoi_thay: string | null;
+  createdAt: string;
+}

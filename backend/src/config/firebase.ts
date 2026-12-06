@@ -135,6 +135,32 @@ export async function getFirebaseUserByEmail(email: string): Promise<{ uid: stri
   }
 }
 
+export async function getFirebaseUserByUid(
+  uid: string,
+): Promise<{ uid: string; email: string | null; emailVerified: boolean } | null> {
+  try {
+    const user = await requireAuth().getUser(uid);
+    return { uid: user.uid, email: user.email ?? null, emailVerified: !!user.emailVerified };
+  } catch (err) {
+    if ((err as { code?: string }).code === 'auth/user-not-found') return null;
+    throw err;
+  }
+}
+
+export async function generateVerificationLink(email: string, continueUrl: string): Promise<string> {
+  return requireAuth().generateEmailVerificationLink(email, {
+    url: continueUrl,
+    handleCodeInApp: false,
+  });
+}
+
+export async function generatePasswordResetLink(email: string, continueUrl: string): Promise<string> {
+  return requireAuth().generatePasswordResetLink(email, {
+    url: continueUrl,
+    handleCodeInApp: false,
+  });
+}
+
 export interface FirebaseUserDetail {
   email: string | null;
   emailVerified: boolean;

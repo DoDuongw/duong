@@ -6,6 +6,8 @@ import { ok } from '../middlewares/xu_ly_loi';
 import { requireAuthMiddleware, currentUserId, requireFirebaseAuthMiddleware } from '../middlewares/xac_thuc';
 import { badRequest, notFound } from '../utils/loi';
 import { env } from '../config/moi_truong';
+import { generateVerificationLink, getFirebaseUserByUid } from '../config/firebase';
+import { isMailConfigured, sendVerificationEmailMail } from '../services/dich_vu_email';
 import {
   SNOOZE_MAX_MAX,
   SNOOZE_MAX_MIN,
@@ -288,6 +290,37 @@ router.delete('/devices/unregister', requireAuthMiddleware, async (req: Request,
     if (!parsed.success) throw badRequest('Thiếu fcm_token');
     await ThietBi.findOneAndDelete({ fcm_token: parsed.data.fcm_token, nguoi_dung_id: currentUserId(req) });
     ok(res, { removed: true });
+  } catch (e) {
+    next(e);
+  }
+});
+
+/**
+ * Gửi email xác minh bằng mẫu HTML của dự án (Nodemailer) thay vì mẫu mặc định
+ * của Firebase. Frontend gọi endpoint này sau khi đăng ký / khi người dùng bấm
+ * "gửi lại email xác minh".
+ */
+router.post('/me/send-verification-email', requireFirebaseAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    if (!isMailConfigured()) {
+      throw badRequest('Máy chủ chưa cấu hình email (SMTP). Vui lòng liên hệ quản trị viên.');
+    }
+
+    const uid = req.user!.uid;
+    const fbUser = await getFirebaseUserByUid(uid);
+    if (!fbUser?.email) throw badRequest('Tài khoản không có email để xác minh.');
+    if (fbUser.email.toLowerCase().endsWith('@med.local')) {
+      ok(res, { sent: false, reason: 'internal_phone_account' });
+      return;
+    }
+    if (fbUser.emailVerified) {
+      ok(res, { sent: false, reason: 'already_verified' });
+      return;
+    }
+
+    const link = await generateVerificationLink(fbUser.email, env.APP_PUBLIC_URL);
+    await sendVerificationEmailMail(fbUser.email, link);
+    ok(res, { sent: true });
   } catch (e) {
     next(e);
   }
