@@ -33,7 +33,6 @@ import type {
   AdminUserPage,
   UserRole,
 } from "../../types";
-import { formatTimezoneLabel } from "../../utils/ngay_gio";
 
 /* ------------------------------------------------------------------ */
 /* Hằng số & nhãn                                                      */
@@ -43,13 +42,10 @@ const PAGE_SIZE = 10;
 /** Ngưỡng tuân thủ: từ 80% là tốt, dưới 50% là cần liên hệ. */
 const ADHERENCE_GOOD = 0.8;
 const ADHERENCE_LOW = 0.5;
-/** Cần tối thiểu bấy nhiêu liều trong 7 ngày thì mới cảnh báo tuân thủ thấp. */
-const MIN_DOSES_FOR_FLAG = 3;
-
 type IconName = ComponentProps<typeof Ionicons>["name"];
 type Tone = "primary" | "success" | "warning" | "danger" | "neutral";
 type TabKey = "overview" | "users" | "alerts" | "audit";
-type UserFilter = "all" | "active" | "locked" | "staff" | "lowAdherence";
+type UserFilter = "all" | "active" | "locked" | "staff";
 
 const KIND_LABEL: Record<string, string> = {
   scheduled_reminder: "Nhắc uống thuốc",
@@ -90,15 +86,6 @@ const ACTION_TONE: Record<string, Tone> = {
   admin_set_role: "warning",
   update_permissions: "warning",
   admin_reset_password: "warning",
-};
-
-const ENTITY_LABEL: Record<string, string> = {
-  user: "Tài khoản",
-  dose: "Lần uống thuốc",
-  invite: "Lời mời kết nối",
-  connection: "Kết nối người thân",
-  medication: "Thuốc",
-  schedule: "Lịch uống thuốc",
 };
 
 const ROLE_LABEL: Record<UserRole, string> = {
@@ -183,8 +170,8 @@ function dayLabel(iso: string): string {
   return date.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit" });
 }
 
-function displayName(user: Pick<AdminUserItem, "ho_ten" | "so_dien_thoai" | "id">): string {
-  return user.ho_ten?.trim() || user.so_dien_thoai || `Người dùng ${user.id.slice(-6)}`;
+function displayName(user: Pick<AdminUserItem, "ho_ten" | "id">): string {
+  return user.ho_ten?.trim() || `Tài khoản ${user.id.slice(-6)}`;
 }
 
 function initials(name: string): string {
@@ -215,11 +202,6 @@ function adherenceTone(rate: number | null): Tone {
   return "danger";
 }
 
-function isLowAdherence(u: AdminUserItem): boolean {
-  const rate = ratio(u.confirmed7d, u.doses7d);
-  return rate !== null && u.doses7d >= MIN_DOSES_FOR_FLAG && rate < ADHERENCE_LOW;
-}
-
 function toneColors(tone: Tone) {
   switch (tone) {
     case "danger": return { border: "#fecaca", bg: "#fff5f5", value: "#b91c1c", solid: "#dc2626" };
@@ -242,7 +224,6 @@ export default function AdminScreen() {
   const isWide = screenWidth >= 900;
   const groupWidth = isDesktop ? "31.5%" : isTablet ? "48%" : "100%";
   const userCardWidth = isDesktop || isTablet ? "48.5%" : "100%";
-  const metricWidth = "47%";
 
   const { profile } = useAuth();
   const role = profile?.vai_tro;
@@ -267,9 +248,7 @@ export default function AdminScreen() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   const [userFilter, setUserFilter] = useState<UserFilter>("all");
-  const [sortLowFirst, setSortLowFirst] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [auditFilter, setAuditFilter] = useState<string>("all");
 
   const [busy, setBusy] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
@@ -343,8 +322,6 @@ export default function AdminScreen() {
     if (!summary) return items;
     if (summary.disabledUsers > 0)
       items.push({ key: "locked", tone: "warning", text: `${summary.disabledUsers} tài khoản đang bị khóa`, tab: "users", filter: "locked" });
-    if (unconfirmed24 > 0)
-      items.push({ key: "unconfirmed", tone: adherence24 !== null && adherence24 < ADHERENCE_LOW ? "danger" : "warning", text: `${unconfirmed24} liều chưa hoặc không được xác nhận (24 giờ)`, tab: "users", filter: "lowAdherence" });
     if (summary.failedNotifications24h > 0)
       items.push({ key: "notif", tone: "danger", text: `${summary.failedNotifications24h} lần gửi thông báo thất bại (24 giờ)`, tab: "alerts" });
     return items;
@@ -357,7 +334,6 @@ export default function AdminScreen() {
       active: items.filter((u) => !u.disabled).length,
       locked: items.filter((u) => u.disabled).length,
       staff: items.filter((u) => u.vai_tro !== "user").length,
-      lowAdherence: items.filter(isLowAdherence).length,
     } as Record<UserFilter, number>;
   }, [users]);
 
@@ -368,55 +344,42 @@ export default function AdminScreen() {
         case "active": return !u.disabled;
         case "locked": return u.disabled;
         case "staff": return u.vai_tro !== "user";
-        case "lowAdherence": return isLowAdherence(u);
         default: return true;
       }
     });
-    if (sortLowFirst) {
-      items = [...items].sort(
-        (a, b) => (ratio(a.confirmed7d, a.doses7d) ?? 2) - (ratio(b.confirmed7d, b.doses7d) ?? 2)
-      );
-    }
     return items;
-  }, [users, userFilter, sortLowFirst]);
+  }, [users, userFilter]);
 
-  const causeGroups = useMemo(() => {
-    const map = new Map<string, { label: string; hint?: string; count: number }>();
-    for (const item of notifications) {
-      const label = notificationErrorLabel(item);
-      const code = notificationCode(item);
-      const entry = map.get(label);
-      if (entry) entry.count += 1;
-      else map.set(label, { label, hint: code ? NOTIFICATION_ERROR_HINT[code] : undefined, count: 1 });
-    }
-    return Array.from(map.values()).sort((a, b) => b.count - a.count);
-  }, [notifications]);
+  const notificationTotal = useMemo(
+    () => notifications.reduce((sum, item) => sum + item.count, 0),
+    [notifications]
+  );
+
+  const causeGroups = useMemo(() => notifications.map((item) => ({
+    label: notificationErrorLabel(item),
+    hint: notificationCode(item) ? NOTIFICATION_ERROR_HINT[notificationCode(item)!] : undefined,
+    count: item.count,
+  })).sort((a, b) => b.count - a.count), [notifications]);
 
   const kindGroups = useMemo(() => {
     const map = new Map<string, number>();
     for (const item of notifications) {
       const label = KIND_LABEL[item.loai] ?? "Thông báo";
-      map.set(label, (map.get(label) ?? 0) + 1);
+      map.set(label, (map.get(label) ?? 0) + item.count);
     }
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
   }, [notifications]);
 
-  const auditEntities = useMemo(
-    () => Array.from(new Set(auditLogs.map((i) => i.doi_tuong))),
-    [auditLogs]
-  );
-
   const auditGroups = useMemo(() => {
-    const filtered = auditFilter === "all" ? auditLogs : auditLogs.filter((i) => i.doi_tuong === auditFilter);
     const map = new Map<string, AdminAuditItem[]>();
-    for (const item of filtered) {
+    for (const item of auditLogs) {
       const key = dayLabel(item.createdAt);
       const bucket = map.get(key);
       if (bucket) bucket.push(item);
       else map.set(key, [item]);
     }
     return Array.from(map.entries());
-  }, [auditLogs, auditFilter]);
+  }, [auditLogs]);
 
   /* ------------------------------ Hành động ------------------------------ */
 
@@ -525,7 +488,6 @@ export default function AdminScreen() {
     { key: "active", label: "Đang hoạt động" },
     { key: "locked", label: "Đã khóa" },
     { key: "staff", label: "Quản lý / Quản trị" },
-    { key: "lowAdherence", label: "Tuân thủ thấp" },
   ];
 
   /* ---------------------------------- Giao diện ---------------------------------- */
@@ -729,7 +691,7 @@ export default function AdminScreen() {
               <Text style={styles.inputLabel}>Tìm người dùng</Text>
               <View style={styles.searchRow}>
                 <View style={{ flex: 1 }}>
-                  <Input value={searchInput} onChangeText={setSearchInput} placeholder="Tên hoặc số điện thoại, ví dụ: Bà Lan, 0912345678" onSubmitEditing={submitSearch} returnKeyType="search" />
+                  <Input value={searchInput} onChangeText={setSearchInput} placeholder="Tìm theo tên người dùng" onSubmitEditing={submitSearch} returnKeyType="search" />
                 </View>
                 <Button variant="primary" size="md" onPress={submitSearch}>Tìm</Button>
                 {q ? <Button variant="ghost" size="md" onPress={clearSearch}>Xóa lọc</Button> : null}
@@ -746,17 +708,16 @@ export default function AdminScreen() {
                     onPress={() => setUserFilter(c.key)}
                   />
                 ))}
-                <Chip label="Tuân thủ thấp lên đầu" icon="swap-vertical-outline" active={sortLowFirst} onPress={() => setSortLowFirst((v) => !v)} />
               </ScrollView>
               <Text style={styles.miniCaption}>
-                Bộ lọc và sắp xếp áp dụng cho {users?.items.length ?? 0} người dùng ở trang này. Tuân thủ thấp: dưới {Math.round(ADHERENCE_LOW * 100)}% trong 7 ngày (từ {MIN_DOSES_FOR_FLAG} liều).
+                Chỉ hiển thị tên, vai trò và trạng thái tài khoản. Lịch thuốc, lịch sử, sức khỏe và thông báo cá nhân không được cung cấp cho quản trị viên.
               </Text>
             </View>
 
             {!loadingUsers && users && visibleUsers.length === 0 ? (
               <EmptyBox
                 title={users.items.length === 0 ? "Không tìm thấy người dùng phù hợp." : "Không có ai khớp bộ lọc ở trang này."}
-                hint={users.items.length === 0 ? "Thử tên khác hoặc số điện thoại đầy đủ." : "Chọn “Tất cả” hoặc chuyển sang trang khác."}
+                hint={users.items.length === 0 ? "Thử tìm bằng tên hiển thị khác." : "Chọn “Tất cả” hoặc chuyển sang trang khác."}
               />
             ) : null}
 
@@ -766,7 +727,6 @@ export default function AdminScreen() {
                   key={u.id}
                   u={u}
                   width={userCardWidth}
-                  metricWidth={metricWidth}
                   isSelf={u.id === selfId}
                   isAdmin={isAdmin}
                   expanded={expandedId === u.id}
@@ -795,12 +755,12 @@ export default function AdminScreen() {
         {/* ============================ LỖI GỬI THÔNG BÁO ============================ */}
         {tab === "alerts" ? (
           <View style={styles.stack}>
-            {notifications.length === 0 ? (
-              <EmptyBox title="Không có lỗi gửi thông báo gần đây." hint="Hệ thống đang gửi thông báo đẩy bình thường." />
+            {notificationTotal === 0 ? (
+              <EmptyBox title="Không có lỗi gửi thông báo trong 30 ngày gần đây." hint="Hệ thống đang gửi thông báo đẩy bình thường." />
             ) : (
               <>
                 <View style={[styles.row, !isWide && styles.rowStack]}>
-                  <Panel title={`Nguyên nhân phổ biến (${notifications.length} lỗi gần nhất)`} icon="analytics-outline" style={{ flex: 1.4 }}>
+                  <Panel title={`Tổng hợp nguyên nhân lỗi · ${notificationTotal} lượt trong 30 ngày`} icon="analytics-outline" style={{ flex: 1.4 }}>
                     {causeGroups.map((c) => (
                       <View key={c.label} style={styles.causeRow}>
                         <View style={styles.causeHead}>
@@ -808,30 +768,21 @@ export default function AdminScreen() {
                           <Text style={styles.causeCount}>{c.count}</Text>
                         </View>
                         <View style={styles.track}>
-                          <View style={[styles.fill, { width: `${Math.round((c.count / notifications.length) * 100)}%`, backgroundColor: toneColors("danger").solid }]} />
+                          <View style={[styles.fill, { width: `${Math.round((c.count / notificationTotal) * 100)}%`, backgroundColor: toneColors("danger").solid }]} />
                         </View>
-                        {c.hint ? <Text style={styles.causeHint}>Cách xử lý: {c.hint}</Text> : null}
+                        {c.hint ? <Text style={styles.causeHint}>Cách xử lý kỹ thuật: {c.hint}</Text> : null}
                       </View>
                     ))}
                   </Panel>
-                  <Panel title="Theo loại thông báo" icon="funnel-outline" style={{ flex: 1 }}>
+                  <Panel title="Tổng hợp theo loại" icon="funnel-outline" style={{ flex: 1 }}>
                     {kindGroups.map(([label, count]) => (
                       <KpiLine key={label} icon="notifications-outline" label={label} value={count} tone="danger" />
                     ))}
                   </Panel>
                 </View>
-
-                <Panel title="Danh sách chi tiết" icon="list-outline">
-                  {notifications.map((item) => (
-                    <View key={item.id} style={styles.logRowError}>
-                      <View style={styles.logHead}>
-                        <Text style={styles.logTitle}>{KIND_LABEL[item.loai] ?? "Thông báo"}</Text>
-                        <Text style={styles.logTime}>{formatDateTime(item.gui_luc)}</Text>
-                      </View>
-                      <Text style={styles.logError}>{notificationErrorLabel(item)}</Text>
-                    </View>
-                  ))}
-                </Panel>
+                <Text style={styles.miniCaption}>
+                  Chỉ hiển thị số liệu lỗi đã tổng hợp. Không hiển thị nội dung thông báo, người nhận, mã lần uống hoặc thời điểm gửi riêng lẻ.
+                </Text>
               </>
             )}
           </View>
@@ -841,19 +792,7 @@ export default function AdminScreen() {
         {tab === "audit" ? (
           <View style={styles.stack}>
             <View style={styles.panel}>
-              <Text style={styles.sectionHint}>20 thao tác gần nhất. Tên hiển thị là tài khoản bị tác động.</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-                <Chip label="Tất cả" count={auditLogs.length} active={auditFilter === "all"} onPress={() => setAuditFilter("all")} />
-                {auditEntities.map((e) => (
-                  <Chip
-                    key={e}
-                    label={ENTITY_LABEL[e] ?? "Khác"}
-                    count={auditLogs.filter((i) => i.doi_tuong === e).length}
-                    active={auditFilter === e}
-                    onPress={() => setAuditFilter(e)}
-                  />
-                ))}
-              </ScrollView>
+              <Text style={styles.sectionHint}>Chỉ lưu thao tác quản trị tài khoản. Không hiển thị nhật ký sinh hoạt, lịch uống thuốc, lịch sử sức khỏe hoặc danh tính tài khoản bị tác động.</Text>
             </View>
 
             {auditGroups.length === 0 ? (
@@ -1025,10 +964,7 @@ function AuditRow({ item, last }: { item: AdminAuditItem; last: boolean }) {
           <Text style={styles.logTitle}>{ACTION_LABEL[item.hanh_dong] ?? "Thao tác khác"}</Text>
           <Text style={styles.logTime}>{formatTime(item.createdAt)}</Text>
         </View>
-        <Text style={styles.logActor}>
-          <Text style={{ fontWeight: "700", color: colors.text }}>{item.actorName ?? item.actorPhone ?? "Không rõ"}</Text>
-          {` · ${ENTITY_LABEL[item.doi_tuong] ?? "Không xác định"}`}
-        </Text>
+        <Text style={styles.logActor}>Hoạt động quản trị hệ thống · Thông tin tài khoản được ẩn</Text>
       </View>
     </View>
   );
@@ -1043,37 +979,25 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Metric({ label, value, width }: { label: string; value: number; width: string }) {
-  return (
-    <View style={[styles.metric, { width: width as any }]}>
-      <Text style={styles.metricLabel}>{label}</Text>
-      <Text style={styles.metricValue}>{value}</Text>
-    </View>
-  );
-}
-
 function UserCard({
-  u, width, metricWidth, isSelf, isAdmin, expanded, onToggle, onLock, onRole, onDelete,
+  u, width, isSelf, isAdmin, expanded, onToggle, onLock, onRole, onDelete,
 }: {
-  u: AdminUserItem; width: string; metricWidth: string; isSelf: boolean; isAdmin: boolean; expanded: boolean;
+  u: AdminUserItem; width: string; isSelf: boolean; isAdmin: boolean; expanded: boolean;
   onToggle: () => void; onLock: () => void; onRole: () => void; onDelete: () => void;
 }) {
   const name = displayName(u);
   const canLock = isAdmin ? !isSelf : u.vai_tro === "user";
-  const rate = ratio(u.confirmed7d, u.doses7d);
-  const rateTone = adherenceTone(rate);
-  const low = isLowAdherence(u);
 
   return (
     <View style={[styles.userCard, { width: width as any }, u.disabled && styles.userCardLocked]}>
-      <Pressable onPress={onToggle} accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={`Chi tiết ${name}`}>
+      <Pressable onPress={onToggle} accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={`Chi tiết tài khoản ${name}`}>
         <View style={styles.userTop}>
           <View style={[styles.avatar, u.disabled && { backgroundColor: toneColors("danger").bg, borderColor: toneColors("danger").border }]}>
             <Text style={[styles.avatarText, u.disabled && { color: toneColors("danger").value }]}>{initials(name)}</Text>
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={styles.userName}>{name}</Text>
-            <Text style={styles.userContact}>{u.so_dien_thoai ?? "Chưa có SĐT"}</Text>
+            <Text style={styles.userContact}>Tài khoản MedReminder</Text>
           </View>
           <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={20} color={colors.muted} />
         </View>
@@ -1081,34 +1005,14 @@ function UserCard({
         <View style={styles.badgeRow}>
           <Badge text={ROLE_LABEL[u.vai_tro]} tone={u.vai_tro === "admin" ? "primary" : u.vai_tro === "manager" ? "warning" : "neutral"} />
           <Badge text={u.disabled ? "Đã khóa" : "Đang hoạt động"} tone={u.disabled ? "danger" : "success"} />
-          {u.email && !u.emailVerified ? <Badge text="Chưa xác minh email" tone="warning" /> : null}
-          {low ? <Badge text="Tuân thủ thấp" tone="danger" /> : null}
           {isSelf ? <Badge text="Tài khoản của bạn" tone="primary" /> : null}
-        </View>
-
-        <View style={styles.adherenceBox}>
-          <View style={styles.adherenceHead}>
-            <Text style={styles.adherenceLabel}>Tuân thủ 7 ngày</Text>
-            <Text style={[styles.adherenceValue, { color: toneColors(rateTone).value }]}>
-              {rate === null ? "Chưa có liều" : `${percent(rate)} · ${u.confirmed7d}/${u.doses7d} liều`}
-            </Text>
-          </View>
-          <ProgressBar rate={rate} height={8} />
         </View>
       </Pressable>
 
       {expanded ? (
         <View style={styles.detailBox}>
-          <View style={styles.metricsGrid}>
-            <Metric label="Thuốc đang dùng" value={u.medicationsActive} width={metricWidth} />
-            <Metric label="Thiết bị" value={u.devicesActive} width={metricWidth} />
-            <Metric label="Liều 7 ngày" value={u.doses7d} width={metricWidth} />
-            <Metric label="Đã xác nhận" value={u.confirmed7d} width={metricWidth} />
-          </View>
-          <DetailRow label="Email" value={u.email ?? "Chưa có email"} />
-          <DetailRow label="Xác minh email" value={u.email ? (u.emailVerified ? "Đã xác minh" : "Chưa xác minh") : "—"} />
-          <DetailRow label="Múi giờ" value={formatTimezoneLabel(u.mui_gio)} />
-          <DetailRow label="Ngày tạo" value={formatDateTime(u.createdAt)} />
+          <DetailRow label="Ngày tạo tài khoản" value={formatDateTime(u.createdAt)} />
+          <Text style={styles.miniCaption}>Thông tin liên hệ, lịch thuốc, lịch sử và dữ liệu sức khỏe không hiển thị trong khu vực quản trị.</Text>
         </View>
       ) : null}
 
