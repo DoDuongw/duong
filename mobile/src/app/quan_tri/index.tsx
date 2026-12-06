@@ -734,7 +734,6 @@ export default function AdminScreen() {
                 </View>
               </View>
             </View>
-
             <View style={styles.panel}>
               <Text style={styles.sectionTitle}>Danh sách thiết bị</Text>
               {devices.length === 0 ? (
