@@ -43,12 +43,14 @@ router.post('/medication-image', upload.single('file'), async (req: Request, res
     const ext = EXT_BY_MIME[file.mimetype.toLowerCase()];
     if (!ext) throw badRequest('Định dạng ảnh không được hỗ trợ');
 
-    const dir = path.resolve(process.cwd(), 'uploads', 'medication-images');
+    // Lưu ổn định vào thư mục backend/uploads bất kể chạy server từ cwd nào.
+    const uploadFolderName = 'ảnh thuốc';
+    const dir = path.resolve(__dirname, '../../uploads', uploadFolderName);
     await fs.mkdir(dir, { recursive: true });
     const filename = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}.${ext}`;
     await fs.writeFile(path.join(dir, filename), file.buffer);
 
-    const relativePath = `/uploads/medication-images/${filename}`;
+    const relativePath = `/uploads/${encodeURIComponent(uploadFolderName)}/${filename}`;
     const origin = `${req.protocol}://${req.get('host')}`;
     ok(res, { url: `${origin}${relativePath}`, path: relativePath }, 201);
   } catch (e) {

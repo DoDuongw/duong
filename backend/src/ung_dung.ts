@@ -40,7 +40,8 @@ export function createApp() {
   });
 
   // Ảnh thuốc do backend lưu cục bộ (không cần Firebase Storage).
-  app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads'), { maxAge: '7d' }));
+  // Phục vụ file ảnh đã upload (ổn định theo thư mục backend, không phụ thuộc cwd).
+  app.use('/uploads', express.static(path.resolve(__dirname, '../uploads'), { maxAge: '7d' }));
 
   app.use('/api/v1', authMiddleware);
   app.use('/api/v1/users', usersRouter);

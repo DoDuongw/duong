@@ -13,7 +13,10 @@ export interface UserPreferences {
   [key: string]: unknown;
 }
 
+export type GioiTinh = 'nam' | 'nu' | 'khac';
+
 export interface UserHealthInfo {
+  gioi_tinh?: GioiTinh | null;
   can_nang_kg?: number | null;
   chieu_cao_cm?: number | null;
   huyet_ap?: string | null;

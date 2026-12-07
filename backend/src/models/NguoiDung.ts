@@ -5,7 +5,10 @@ import { MODEL_TO_VI_COLLECTION } from './ban_do_truong';
 /** Vai trò tài khoản: người dùng · quản lý vận hành · quản trị hệ thống */
 export type UserRole = 'user' | 'manager' | 'admin';
 
+export type GioiTinh = 'nam' | 'nu' | 'khac';
+
 export interface UserHealthInfo {
+  gioi_tinh: GioiTinh | null;
   can_nang_kg: number | null;
   chieu_cao_cm: number | null;
   huyet_ap: string | null;
@@ -40,6 +43,7 @@ export interface UserDoc extends Document {
 
 const healthInfoSchema = vnSchema<UserHealthInfo>(
   {
+    gioi_tinh: { type: String, enum: ['nam', 'nu', 'khac'], default: null },
     can_nang_kg: { type: Number, default: null },
     chieu_cao_cm: { type: Number, default: null },
     huyet_ap: { type: String, default: null },

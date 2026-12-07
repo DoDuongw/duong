@@ -58,6 +58,7 @@ const dia_chiField = z
   });
 
 const healthInfoSchema = z.object({
+  gioi_tinh: z.enum(['nam', 'nu', 'khac']).nullable().optional(),
   can_nang_kg: z.number().min(1).max(500).nullable().optional(),
   chieu_cao_cm: z.number().min(30).max(250).nullable().optional(),
   huyet_ap: z
@@ -66,8 +67,8 @@ const healthInfoSchema = z.object({
     .nullable()
     .optional()
     .refine(
-      (value) => !value || /^\d{2,3}\s*\/\s*\d{2,3}$/.test(value.trim()),
-      'Huyết áp không hợp lệ (ví dụ 120/80)',
+      (value) => !value || /^d{2,3}\s*\/\s*\d{2,3}$/.test(value.trim()),
+      'Huy?t ?p kh?ng h?p l? (v? d? 120/80)',
     ),
   nhip_tim: z.number().int().min(20).max(250).nullable().optional(),
   duong_huyet: z.number().min(0.5).max(50).nullable().optional(),
@@ -108,6 +109,7 @@ function healthInfoUpdates(data: HealthInfoInput): Record<string, unknown> {
 /** Trả về object với tên field thật trong MongoDB (giờ là tiếng Việt). */
 function healthInfoCreate(data: HealthInfoInput): UserHealthInfo {
   return {
+    gioi_tinh: data.gioi_tinh ?? null,
     can_nang_kg: data.can_nang_kg ?? null,
     chieu_cao_cm: data.chieu_cao_cm ?? null,
     huyet_ap: data.huyet_ap?.replace(/\s+/g, '') || null,
@@ -140,6 +142,7 @@ function userJson(user: UserDoc) {
     tuy_chon: user.tuy_chon,
     thong_tin_suc_khoe: user.thong_tin_suc_khoe
       ? {
+          gioi_tinh: (user.thong_tin_suc_khoe as any).gioi_tinh ?? null,
           can_nang_kg: user.thong_tin_suc_khoe.can_nang_kg ?? null,
           chieu_cao_cm: user.thong_tin_suc_khoe.chieu_cao_cm ?? null,
           huyet_ap: user.thong_tin_suc_khoe.huyet_ap ?? null,
