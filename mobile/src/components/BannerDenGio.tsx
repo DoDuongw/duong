@@ -3,6 +3,7 @@ import { View, StyleSheet, Image } from 'react-native';
 import { Text } from './Chu';
 import { router } from 'expo-router';
 import { useDueReminder } from '../hooks/useNhacLieu';
+import { notifyDoseNowLocal, scheduleLocalWellnessCheck } from '../services/nhac_cuc_bo';
 import { confirmDose, newClientRequestId } from '../services/diem_cuoi';
 import { useAuth } from '../hooks/useXacThuc';
 import { formatTime } from '../utils/ngay_gio';
@@ -18,7 +19,9 @@ async function speakDueReminder(message: string) {
     let voice: string | undefined;
     try {
       const voices = await Speech.getAvailableVoicesAsync?.();
-      const vi = (voices || []).find((v: any) => /vi|vietnam/i.test(String(v?.language || v?.identifier || v?.name || '')));
+      const vi = (voices || []).find((v: any) =>
+        /vi|vietnam/i.test(String(v?.language || v?.identifier || v?.name || '')),
+      );
       if (vi?.identifier) voice = vi.identifier;
     } catch {}
     Speech.speak(message, { language: 'vi-VN', voice, rate: 0.95, pitch: 1.0 } as any);
@@ -40,7 +43,9 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
     announcedRef.current = due.id;
     const name = due.ten_thuoc ? `, ${due.ten_thuoc}` : '';
     void speakDueReminder(`Đến giờ uống thuốc${name}. Vui lòng kiểm tra và xác nhận.`);
-  }, [due?.id, due?.ten_thuoc]);
+    // Bắn thông báo nổi local ngay khi đến giờ (kể cả đang treo app/mở app).
+    void notifyDoseNowLocal(due);
+  }, [due, due?.id, due?.ten_thuoc]);
 
   if (!due) return null;
 
@@ -50,10 +55,11 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
     setError(null);
     try {
       await confirmDose(due.id, newClientRequestId());
+      void scheduleLocalWellnessCheck(due).catch(() => {});
       dismiss(due.id);
       reload();
     } catch (e: any) {
-      setError(e?.message || 'Không gửi được — thử lại');
+      setError(e?.message || 'Không gửi được, thử lại.');
     } finally {
       setBusy(false);
     }
@@ -61,12 +67,12 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
 
   return (
     <View style={styles.wrap} accessibilityRole="alert">
-      <Text style={styles.title}>🔔 Đến giờ uống thuốc</Text>
+      <Text style={styles.title}>⏰ Đến giờ uống thuốc</Text>
       <View style={styles.bodyRow}>
         {due.anh_url ? <Image source={{ uri: due.anh_url }} style={styles.thumb} /> : null}
         <Text style={styles.body}>
-          <Text style={styles.bold}>{formatTime(due.thoi_gian_du_kien, timezone)}</Text> · {due.ten_thuoc ?? 'Thuốc'}
-          {due.lieu_luong ? ` — ${due.lieu_luong}` : ''}
+          <Text style={styles.bold}>{formatTime(due.thoi_gian_du_kien, timezone)}</Text> - {due.ten_thuoc ?? 'Thuốc'}
+          {due.lieu_luong ? ` - ${due.lieu_luong}` : ''}
         </Text>
       </View>
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -74,7 +80,13 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
         <Button size="md" loading={busy} disabled={busy} onPress={() => void confirm()} style={{ flex: 1 }}>
           Đã uống
         </Button>
-        <Button size="md" variant="secondary" disabled={busy} onPress={() => router.push(`/lan_uong/${due.id}?returnTo=${encodeURIComponent('/(tabs)')}` as any)} style={{ flex: 1 }}>
+        <Button
+          size="md"
+          variant="secondary"
+          disabled={busy}
+          onPress={() => router.push(`/lan_uong/${due.id}?returnTo=${encodeURIComponent('/(tabs)')}` as any)}
+          style={{ flex: 1 }}
+        >
           Chi tiết
         </Button>
         <Button size="md" variant="ghost" disabled={busy} onPress={() => dismiss(due.id)} style={{ flex: 1 }}>

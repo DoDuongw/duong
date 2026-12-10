@@ -35,6 +35,7 @@ import {
   formatTime,
 } from "../../utils/ngay_gio";
 import { nextActionable } from "../../utils/trang_thai_lieu";
+import { scheduleLocalWellnessCheck } from "../../services/nhac_cuc_bo";
 
 type Period = (typeof BUOIS)[number];
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -261,6 +262,8 @@ export default function HomeScreen() {
     try {
       setActing(true);
       await confirmDose(target.id, newClientRequestId());
+      // Nhắc kiểm tra sức khỏe sau 10 phút (local trên Expo Go / backend push trên bản build thật).
+      void scheduleLocalWellnessCheck(target).catch(() => {});
       await load();
       Alert.alert("Đã ghi nhận", "Lần uống thuốc đã được xác nhận thành công.");
     } catch (error: any) {

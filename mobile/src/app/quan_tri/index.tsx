@@ -40,11 +40,6 @@ import { formatTimezoneLabel } from "../../utils/ngay_gio";
 /* ------------------------------------------------------------------ */
 
 const PAGE_SIZE = 10;
-/** Ngưỡng tuân thủ: từ 80% là tốt, dưới 50% là cần liên hệ. */
-const ADHERENCE_GOOD = 0.8;
-const ADHERENCE_LOW = 0.5;
-/** Cần tối thiểu bấy nhiêu liều trong 7 ngày thì mới cảnh báo tuân thủ thấp. */
-const MIN_DOSES_FOR_FLAG = 3;
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 type Tone = "primary" | "success" | "warning" | "danger" | "neutral";
@@ -182,12 +177,6 @@ function percent(value: number | null): string {
   return value === null ? "—" : `${Math.round(value * 100)}%`;
 }
 
-function adherenceTone(rate: number | null): Tone {
-  if (rate === null) return "neutral";
-  if (rate >= ADHERENCE_GOOD) return "success";
-  if (rate >= ADHERENCE_LOW) return "warning";
-  return "danger";
-}
 
 function toneColors(tone: Tone) {
   switch (tone) {
@@ -236,7 +225,6 @@ export default function AdminScreen() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
   const [userFilter, setUserFilter] = useState<UserFilter>("all");
-  const [sortLowFirst, setSortLowFirst] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const [busy, setBusy] = useState(false);
@@ -302,8 +290,6 @@ export default function AdminScreen() {
 
   /* ----------------------------- Số liệu suy ra ----------------------------- */
 
-  const adherence24 = summary ? ratio(summary.confirmed24h, summary.doses24h) : null;
-  const unconfirmed24 = summary ? Math.max(0, summary.doses24h - summary.confirmed24h) : 0;
   const activeUsers = summary ? Math.max(0, summary.users - summary.disabledUsers) : 0;
 
   const attentionItems = useMemo(() => {
@@ -311,10 +297,8 @@ export default function AdminScreen() {
     if (!summary) return items;
     if (summary.disabledUsers > 0)
       items.push({ key: "locked", tone: "warning", text: `${summary.disabledUsers} tài khoản đang bị khóa`, tab: "users", filter: "locked" });
-    if (unconfirmed24 > 0)
-      items.push({ key: "unconfirmed", tone: "warning", text: `${unconfirmed24} liều chưa/không xác nhận trong 24 giờ`, tab: "users" });
     return items;
-  }, [summary, unconfirmed24]);
+  }, [summary]);
 
   const filterCounts = useMemo(() => {
     const items = users?.items ?? [];
@@ -336,16 +320,10 @@ export default function AdminScreen() {
         default: return true;
       }
     });
-    if (sortLowFirst) {
-      items = [...items].sort(
-        (a, b) => (ratio(a.confirmed7d, a.doses7d) ?? 2) - (ratio(b.confirmed7d, b.doses7d) ?? 2)
-      );
-    }
     return items;
-  }, [users, userFilter, sortLowFirst]);
+  }, [users, userFilter]);
 
-
-  /* ------------------------------ Hành động ------------------------------ */
+  /* ------------------------------ H?nh ??ng ------------------------------ */
 
   function refreshNow() {
     setRefreshing(true);
@@ -485,7 +463,7 @@ export default function AdminScreen() {
               </View>
               <Text style={styles.headerDesc}>
                 {isAdmin
-                  ? "Theo dõi hệ thống, khóa/mở tài khoản và phân quyền. Quản trị không được đổi mật khẩu người dùng."
+                  ? "Hệ thống giúp quản trị viên duy trì hoạt động ổn định, đảm bảo an toàn và kiểm soát quyền truy cập."
                   : "Theo dõi và khóa/mở tài khoản người dùng. Không hiển thị nội dung y tế chi tiết."}
               </Text>
               <Text style={styles.updatedText}>
@@ -537,13 +515,7 @@ export default function AdminScreen() {
               <Text style={styles.overviewQuickValue}>{summary.users}</Text>
               <Text style={styles.overviewQuickLabel}>Tài khoản hệ thống</Text>
             </View>
-            <View style={styles.overviewQuickCard}>
-              <View style={[styles.overviewQuickIcon, styles.quickMint]}>
-                <MaterialCommunityIcons name="pill" size={20} color={colors.success} />
-              </View>
-              <Text style={styles.overviewQuickValue}>{summary.activeMedications}</Text>
-              <Text style={styles.overviewQuickLabel}>Thuốc đang sử dụng</Text>
-            </View>
+            
             <View style={styles.overviewQuickCard}>
               <View style={[styles.overviewQuickIcon, styles.quickAmber]}>
                 <Ionicons name="phone-portrait-outline" size={20} color={colors.warning} />
@@ -551,7 +523,7 @@ export default function AdminScreen() {
               <Text style={styles.overviewQuickValue}>{summary.activeDevices}</Text>
               <Text style={styles.overviewQuickLabel}>Thiết bị đang hoạt động</Text>
             </View>
-            <Pressable style={styles.overviewQuickCard} onPress={() => jumpTo("alerts")}>
+            <View style={styles.overviewQuickCard}>
               <View style={[styles.overviewQuickIcon, styles.quickRose]}>
                 <Ionicons name="alert-circle-outline" size={20} color={colors.danger} />
               </View>
@@ -559,7 +531,7 @@ export default function AdminScreen() {
                 {summary.failedNotifications24h}
               </Text>
               <Text style={styles.overviewQuickLabel}>Lỗi thông báo trong 24 giờ</Text>
-            </Pressable>
+            </View>
           </View>
         ) : null}
 
@@ -567,26 +539,7 @@ export default function AdminScreen() {
         {tab === "overview" && summary ? (
           <View style={styles.stack}>
             <View style={[styles.row, !isWide && styles.rowStack]}>
-              <Panel title="Tuân thủ uống thuốc · 24 giờ" icon="checkmark-done-outline" style={{ flex: 1.4 }}>
-                {summary.doses24h === 0 ? (
-                  <EmptyBox title="Chưa có liều nào trong 24 giờ qua." hint="Khi người dùng có lịch uống thuốc, tỷ lệ xác nhận sẽ hiện ở đây." />
-                ) : (
-                  <>
-                    <View style={styles.heroLine}>
-                      <Text style={[styles.heroValue, { color: toneColors(adherenceTone(adherence24)).value }]}>{percent(adherence24)}</Text>
-                      <Text style={styles.heroLabel}>{summary.confirmed24h}/{summary.doses24h} liều đã xác nhận</Text>
-                    </View>
-                    <ProgressBar rate={adherence24} height={12} />
-                    <View style={styles.legendRow}>
-                      <Legend color={toneColors("success").solid} label={`Đã xác nhận ${summary.confirmed24h}`} />
-                      <Legend color={toneColors(unconfirmed24 ? "warning" : "neutral").solid} label={`Chưa/không xác nhận ${unconfirmed24}`} />
-                    </View>
-                    <Text style={styles.sectionHint}>
-                      Từ {Math.round(ADHERENCE_GOOD * 100)}% là tốt, dưới {Math.round(ADHERENCE_LOW * 100)}% cần liên hệ người dùng.
-                    </Text>
-                  </>
-                )}
-              </Panel>
+              
 
               <Panel title="Cần xử lý" icon="alert-circle-outline" style={{ flex: 1 }}>
                 {attentionItems.length === 0 ? (
@@ -621,15 +574,12 @@ export default function AdminScreen() {
               </Panel>
 
               <Panel title="Thuốc & kết nối" icon="pill" iconFamily="material" style={{ width: groupWidth }}>
-                <KpiLine icon="pill" iconFamily="material" label="Thuốc đang dùng" value={summary.activeMedications} />
                 <KpiLine icon="people-circle-outline" label="Kết nối người thân" value={summary.activeConnections} />
-                <KpiLine icon="time-outline" label="Liều trong 24 giờ" value={summary.doses24h} />
-                <KpiLine icon="hourglass-outline" label="Chưa xác nhận" value={unconfirmed24} tone={unconfirmed24 ? "warning" : "neutral"} />
               </Panel>
 
               <Panel title="Gửi thông báo" icon="notifications-outline" style={{ width: groupWidth }}>
                 <KpiLine icon="phone-portrait-outline" label="Thiết bị nhận tin" value={summary.activeDevices} tone="success" />
-                <KpiLine icon="warning-outline" label="Lỗi gửi (24 giờ)" value={summary.failedNotifications24h} tone={summary.failedNotifications24h ? "danger" : "success"} onPress={summary.failedNotifications24h ? () => jumpTo("alerts") : undefined} />
+                <KpiLine icon="warning-outline" label="Lỗi gửi (24 giờ)" value={summary.failedNotifications24h} tone={summary.failedNotifications24h ? "danger" : "success"}  />
                 {summary.failedNotifications24h === 0 ? <Text style={styles.miniCaption}>Mọi thông báo đều được gửi thành công.</Text> : <Text style={styles.miniCaption}>Chạm vào dòng lỗi để xem nguyên nhân.</Text>}
               </Panel>
             </View>
@@ -672,11 +622,7 @@ export default function AdminScreen() {
                     onPress={() => setUserFilter(c.key)}
                   />
                 ))}
-                <Chip label="Tuân thủ thấp lên đầu" icon="swap-vertical-outline" active={sortLowFirst} onPress={() => setSortLowFirst((v) => !v)} />
               </ScrollView>
-              <Text style={styles.miniCaption}>
-                Bộ lọc và sắp xếp áp dụng cho {users?.items.length ?? 0} người dùng ở trang này. Tuân thủ thấp: dưới {Math.round(ADHERENCE_LOW * 100)}% trong 7 ngày (từ {MIN_DOSES_FOR_FLAG} liều).
-              </Text>
             </View>
 
             {!loadingUsers && users && visibleUsers.length === 0 ? (
@@ -878,7 +824,7 @@ function KpiLine({ icon, iconFamily = "ionicons", label, value, tone = "neutral"
 }
 
 function ProgressBar({ rate, height, forceTone }: { rate: number | null; height: number; forceTone?: Tone }) {
-  const t = toneColors(forceTone ?? adherenceTone(rate));
+  const t = toneColors(forceTone ?? "neutral");
   return (
     <View style={[styles.track, { height, borderRadius: height / 2 }]}>
       <View style={[styles.fill, { width: `${Math.round((rate ?? 0) * 100)}%`, backgroundColor: t.solid, borderRadius: height / 2 }]} />
@@ -998,7 +944,6 @@ function UserCard({
       {expanded ? (
         <View style={styles.detailBox}>
           <View style={styles.metricsGrid}>
-            <Metric label="Thuốc đang dùng" value={u.medicationsActive} width={metricWidth} />
             <Metric label="Thiết bị" value={u.devicesActive} width={metricWidth} />
           </View>
           <DetailRow label="Email" value={u.email ?? "Chưa có email"} />
@@ -1086,8 +1031,6 @@ const styles = StyleSheet.create({
   groupWrap: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
   sectionHint: { ...typography.body, color: colors.muted, marginTop: spacing.xs, fontSize: 14, lineHeight: 21 },
   miniCaption: { fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 6 },
-
-  /* tuân thủ */
   heroLine: { flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", gap: 12, marginBottom: spacing.sm },
   heroValue: { fontSize: 48, lineHeight: 54, fontWeight: "800" },
   heroLabel: { fontSize: 16, fontWeight: "700", color: colors.text },
@@ -1137,10 +1080,6 @@ const styles = StyleSheet.create({
   badgeRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: spacing.sm },
   badge: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   badgeText: { fontSize: 13, fontWeight: "800" },
-  adherenceBox: { marginTop: spacing.sm, backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12 },
-  adherenceHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 6, marginBottom: 8 },
-  adherenceLabel: { fontSize: 14, fontWeight: "700", color: colors.muted },
-  adherenceValue: { fontSize: 14, fontWeight: "800" },
   detailBox: { marginTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.sm },
   metricsGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: spacing.xs },
   metric: { backgroundColor: colors.surface2, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 10 },
