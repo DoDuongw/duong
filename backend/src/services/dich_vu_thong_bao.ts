@@ -814,22 +814,22 @@ export async function processDueNotifications(deps: NotifyDeps): Promise<Process
   );
 
   const pendingDue = await LanUongThuoc.find({
-    trang_thai: 'pending',
+    trang_thai: 'pending', // Đến giờ uống thuốc
     thoi_gian_du_kien: { $lte: now, $gt: windowStart },
   }).limit(200);
 
   const snoozedDue = await LanUongThuoc.find({
-    trang_thai: 'snoozed',
+    trang_thai: 'snoozed', // Đang hoãn nhắc lại
     hoan_den: { $lte: now, $gt: overdueStart },
   }).limit(200);
 
   const overdueDue = await LanUongThuoc.find({
-    trang_thai: 'overdue',
+    trang_thai: 'overdue', // Qúa giờ uống thuốc
     thoi_gian_du_kien: { $lte: now, $gt: overdueStart },
   }).limit(200);
 
   const missedDue = await LanUongThuoc.find({
-    trang_thai: 'missed',
+    trang_thai: 'missed', //Bỏ lỡ thuốc
     thoi_gian_du_kien: { $lte: overdueStart, $gt: missedStart },
   }).limit(200);
 

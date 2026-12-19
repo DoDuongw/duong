@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"lich_uong_thuoc_id":{"$numberInt":"1"},"phien_ban":{"$numberInt":"1"}},"name":"lich_uong_thuoc_id_1_phien_ban_1","background":true,"unique":true}],"uuid":"ce3741d09f254b9e95ce9e037131cbf1","collectionName":"phien_ban_lich","type":"collection"}
