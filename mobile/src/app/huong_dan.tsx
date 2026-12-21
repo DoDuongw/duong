@@ -89,7 +89,7 @@ export default function GuideScreen() {
             <Ionicons name="book-outline" size={28} color="#FFFFFF" />
           </View>
           <Text style={styles.heroEyebrow}>BẮT ĐẦU DỄ DÀNG</Text>
-          <Text style={styles.heroTitle}>Dùng MedReminder mỗi ngày</Text>
+          <Text style={styles.heroTitle}>Dùng MediRemind mỗi ngày</Text>
           <Text style={styles.heroText}>
             Đây là nơi hướng dẫn nhanh cách sử dụng ứng dụng, các công năng chính và lợi ích khi bạn dùng đều đặn.
           </Text>

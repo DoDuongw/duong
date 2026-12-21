@@ -210,7 +210,7 @@ export default function ProfileScreen() {
                   resizeMode="contain"
                 />
               </View>
-              <Text style={styles.helpTitle}>Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe</Text>
+              <Text style={styles.helpTitle}>Ứng dụng nhắc lịch uống thuốc và theo dõi sức khỏe người cao tuổi MediRemind</Text>
               <Text style={styles.helpText}>
                 Hãy cập nhật thông tin cá nhân và sức khỏe để việc theo dõi hằng ngày được thuận tiện hơn.
               </Text>

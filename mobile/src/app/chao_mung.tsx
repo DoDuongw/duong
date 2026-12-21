@@ -109,7 +109,7 @@ const STEPS: { icon: IconName; title: string; text: string }[] = [
 // Thông tin hiển thị ở chân trang — cập nhật tại đây khi cần.
 const CONTACT = {
   developerName: 'Đội ngũ phát triển DoDuongW & DauTrucLam',
-  developerNote: 'Ứng dụng nhắc lịch uống thuốc & theo dõi sức khỏe dành người già, hướng đến sự đơn giản và an tâm mỗi ngày.',
+  developerNote: 'Ứng dụng nhắc lịch uống thuốc & theo dõi sức khỏe người cao tuổi MediRemind, hướng đến sự đơn giản và an tâm mỗi ngày.',
   email: 'atgdotungduong@gmail.com',
   phone: '0375526086',
   address: 'TP. Hà Nội, Việt Nam',
@@ -318,7 +318,7 @@ export default function WelcomeScreen() {
                 </View>
                 <View style={styles.brandTextWrap}>
                   <Text style={styles.brandText} numberOfLines={2}>
-                    {'Nhắc thuốc &\ntheo dõi sức khỏe'}
+                    {'Nhắc thuốc \nỨng dụng nhắc lịch uống thuốc & theo dõi sức khỏe người cao tuổi MediRemind'}
                   </Text>
                   <Text style={styles.brandCaption} numberOfLines={1}>Ứng dụng miễn phí</Text>
                 </View>
