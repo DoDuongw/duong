@@ -4,7 +4,7 @@ import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
 import { env } from '../config/moi_truong';
 
-const APP_NAME = 'Ứng dụng Nhắc lịch uống thuốc & theo dõi sức khỏe dành cho người già';
+const APP_NAME = 'Ứng dụng Nhắc lịch uống thuốc & theo dõi sức khỏe người cao tuổi MediRemind';
 
 let transporter: Transporter | null = null;
 
