@@ -8,6 +8,8 @@ import { DueBanner, Notice, Button, Text } from "../../components";
 import { isInternalMedEmail } from "../../services/firebase";
 import { colors, spacing } from "../../theme";
 
+// EmailVerificationBanner: hiện banner yêu cầu xác minh email cho tài khoản thường chưa xác minh;
+// ẩn ngay nếu là khách, email nội bộ nhân viên y tế hoặc đã xác minh (trigger: thay đổi user/auth, kết quả: hiện/ẩn banner).
 function EmailVerificationBanner() {
   const { user, resendVerification, reloadUser } = useAuth();
   const [sending, setSending] = useState(false);
@@ -17,6 +19,7 @@ function EmailVerificationBanner() {
 
   if (!user || user.emailVerified || !user.email || isInternalMedEmail(user.email)) return null;
 
+  // handleResend: khi bấm "Gửi lại email", gọi resendVerification (POST /users/me/send-verification-email) rồi báo đã gửi/lỗi.
   async function handleResend() {
     setSending(true);
     setSent(false);
@@ -31,6 +34,7 @@ function EmailVerificationBanner() {
     }
   }
 
+  // handleCheck: khi bấm "Tôi đã xác minh", tải lại hồ sơ Firebase (reloadUser); nếu emailVerified=true thì banner tự ẩn.
   async function handleCheck() {
     setChecking(true);
     setError(null);
@@ -63,10 +67,14 @@ function EmailVerificationBanner() {
   );
 }
 
+// TabsLayout: khung điều hướng 6 tab; gắn banner xác minh email, DueBanner (đến giờ + TTS, thông báo nổi,
+// hẹn hỏi thăm sức khỏe) và phân quyền tab vận hành chỉ cho admin/manager (trigger: đăng nhập/đổi vai trò).
 export default function TabsLayout() {
   const { user, profile } = useAuth();
+  // useCanhBaoNguoiThan: định kỳ hỏi GET /family/alerts trên Expo Go để bắn cảnh báo người thân bỏ lỡ thuốc.
   useCanhBaoNguoiThan();
   const role = profile?.vai_tro;
+  // Phân quyền: chỉ admin/manager mới mở được tab vận hành/quản trị, vai trò user bị ẩn (href: null).
   const canAccessOps = role === "admin" || role === "manager";
   return (
     <View style={{ flex: 1 }}>

@@ -13,6 +13,7 @@ export interface DueReminderState {
   reload: () => void;
 }
 
+// H?m useDueReminder: th?c hi?n "useDueReminder" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function useDueReminder(enabled = true): DueReminderState {
   const [doses, setDoses] = useState<DoseWithMedication[]>([]);
   const [hidden, setHidden] = useState<string[]>([]);

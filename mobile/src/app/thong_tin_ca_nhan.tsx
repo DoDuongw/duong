@@ -11,6 +11,7 @@ import { isValidYmd } from "../components/TruongNgay";
 import { isInternalMedEmail } from "../services/firebase";
 import { todayYmd } from "../utils/ngay_gio";
 
+// Component/H?m PersonalInfoScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function PersonalInfoScreen() {
   const { user, profile, isGuest, refreshProfile, timezone: ctxTimezone } = useAuth();
   const [displayName, setDisplayName] = useState("");

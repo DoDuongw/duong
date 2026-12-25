@@ -32,6 +32,7 @@ const models = [
   PhienBanLich,
 ];
 
+// H?m main: th?c hi?n nghi?p v? "main" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function main(): Promise<void> {
   await connectDb();
   for (const model of models) {

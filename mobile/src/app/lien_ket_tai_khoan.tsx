@@ -8,6 +8,7 @@ import { Button, Input, Section, Text } from "../components";
 import { colors, spacing, typography, radius } from "../theme";
 import { isValidPhone, looksLikePhone } from "../utils/dien_thoai";
 
+// LinkGuestAccountScreen: liên kết tài khoản khách với email/SĐT + mật khẩu để giữ dữ liệu khi đổi máy; lấy linkGuestAccount từ useAuth.
 export default function LinkGuestAccountScreen() {
   const { isGuest, profile, linkGuestAccount } = useAuth();
   const [displayName, setDisplayName] = useState(profile?.ho_ten || "");

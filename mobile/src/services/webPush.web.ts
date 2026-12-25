@@ -61,6 +61,7 @@ function playForegroundBeep(): void {
   }
 }
 
+// H?m pushSupported: th?c hi?n "pushSupported" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function pushSupported(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -71,6 +72,7 @@ function pushSupported(): boolean {
   );
 }
 
+// H?m isIosDevice: th?c hi?n "isIosDevice" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isIosDevice(): boolean {
   if (typeof navigator === 'undefined') return false;
   return (
@@ -79,6 +81,7 @@ function isIosDevice(): boolean {
   );
 }
 
+// H?m isStandalonePwa: th?c hi?n "isStandalonePwa" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isStandalonePwa(): boolean {
   if (typeof window === 'undefined') return false;
   return (
@@ -87,10 +90,12 @@ function isStandalonePwa(): boolean {
   );
 }
 
+// H?m iosPwaMessage: th?c hi?n "iosPwaMessage" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function iosPwaMessage(): string {
   return 'Trên iPhone/iPad, Web Push chỉ hoạt động sau khi thêm app vào màn hình chính (iOS 16.4+). Mở bằng Safari → nút Chia sẻ → “Thêm vào màn hình chính”, rồi mở app từ icon mới và bật lại thông báo. Tab Safari thường sẽ báo unsupported-browser.';
 }
 
+// H?m getMessagingInstance: th?c hi?n "getMessagingInstance" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function getMessagingInstance(): Messaging | null {
   if (messaging) return messaging;
   const app = getFirebaseApp();
@@ -103,6 +108,7 @@ function getMessagingInstance(): Messaging | null {
   }
 }
 
+// H?m getCurrentWebPushToken: th?c hi?n "getCurrentWebPushToken" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getCurrentWebPushToken(): string | null {
   try {
     return localStorage.getItem(TOKEN_KEY);
@@ -111,6 +117,7 @@ export function getCurrentWebPushToken(): string | null {
   }
 }
 
+// H?m registerServiceWorker: th?c hi?n "registerServiceWorker" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return null;
   try {
@@ -127,6 +134,7 @@ async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null
   }
 }
 
+// H?m showForegroundNotification: th?c hi?n "showForegroundNotification" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 async function showForegroundNotification(payload: MessagePayload): Promise<void> {
   const data = { ...(payload.data ?? {}) } as Record<string, string>;
   const title = data.title || payload.notification?.title || 'Nhắc uống thuốc';
@@ -167,6 +175,7 @@ async function showForegroundNotification(payload: MessagePayload): Promise<void
   }
 }
 
+// H?m setupForegroundNotifications: th?c hi?n "setupForegroundNotifications" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function setupForegroundNotifications(instance: Messaging): void {
   if (foregroundUnsubscribe) return;
   try {

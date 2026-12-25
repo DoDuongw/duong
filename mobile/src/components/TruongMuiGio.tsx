@@ -7,6 +7,7 @@ import { Button } from "./Nut";
 import { Input } from "./TruongNhap";
 import { formatTimezoneLabel, timezoneOptions } from "../utils/ngay_gio";
 
+// Component/H?m TimezoneField: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function TimezoneField({
   label,
   value,

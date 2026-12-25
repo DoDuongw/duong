@@ -51,15 +51,21 @@ function medToJson(m: MedicationDoc, schedules?: ScheduleDoc[]) {
   };
 }
 
+// GET /api/v1/medications: liệt kê thuốc (mặc định active, ?status=discontinued) kèm lịch uống; requireAuthMiddleware; resolveOwnerAccess (xem_lich nếu xem hộ ?ownerId=)
+// Endpoint GET /: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // ownerId = chủ hồ sơ cần đọc (?ownerId= người thân phải có quyền xem_lich)
     const access = await resolveOwnerAccess(req);
     const status = req.query.status === 'discontinued' ? 'discontinued' : 'active';
+    // Truy vấn MongoDB theo chủ hồ sơ + trạng thái, thuốc mới nhất trước
     const meds = await Thuoc.find({ nguoi_dung_id: access.ownerId, trang_thai: status }).sort({ _id: -1 });
     const ids = meds.map((m) => m._id);
+    // Lấy toàn bộ lịch của các thuốc trên, sắp theo giờ uống tăng dần
     const schedules = await LichUongThuoc.find({ thuoc_id: { $in: ids } })
       // sort() không dịch alias → dùng tên field thật.
       .sort({ gio_uong: 1 });
+    // Ghép lịch tương ứng vào từng thuốc rồi trả về
     ok(res, meds.map((m) => medToJson(m, schedules.filter((s) => s.thuoc_id.toString() === m._id.toString()))));
   } catch (e) {
     next(e);
@@ -86,15 +92,20 @@ const createSchema = z.object({
     .min(1),
 });
 
+// POST /api/v1/medications: tạo thuốc kèm lịch uống ban đầu và ảnh chụp phiên bản 1; requireAuthMiddleware; resolveOwnerAccess({ manage: true }) → cần quan_ly_thuoc nếu tạo hộ người thân
+// Endpoint POST /: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
     // ?ownerId= khác → cần quyền quan_ly_thuoc (MVP: false → 403), xem familyAccess
     const access = await resolveOwnerAccess(req, { manage: true });
+    // Validate Zod thông tin thuốc + mảng schedules (ít nhất 1 lịch, giờ HH:mm) → 400 nếu sai
     const parsed = createSchema.safeParse(req.body ?? {});
     if (!parsed.success) throw badRequest(parsed.error.errors.map((e) => `${e.path.join('.')}: ${e.message}`).join('; '));
     const d = parsed.data;
+    // Ngày kết thúc không được trước ngày bắt đầu → 400
     if (d.ngay_ket_thuc && d.ngay_ket_thuc < d.ngay_bat_dau) throw badRequest('Ngày kết thúc phải sau ngày bắt đầu');
 
+    // Tạo thuốc thuộc ownerId; nguoi_tao_id ghi nhận người thao tác thực tế
     const med = await Thuoc.create({
       nguoi_dung_id: access.ownerId,
       ten_thuoc: d.ten_thuoc,
@@ -107,6 +118,7 @@ router.post('/', async (req: Request, res: Response, next: NextFunction) => {
       nguoi_tao_id: currentUserId(req),
     });
 
+    // Từng lịch uống: chuẩn hóa HH:mm thành HH:mm:ss, gắn hiệu lực theo thuốc
     const schedules: ScheduleDoc[] = [];
     for (const s of d.schedules) {
       const sch = await LichUongThuoc.create({
@@ -119,6 +131,7 @@ router.post('/', async (req: Request, res: Response, next: NextFunction) => {
         trang_thai: 'active',
         phien_ban_hien_tai: 1,
       });
+      // Lưu ảnh chụp phiên bản 1 vào PhienBanLich để truy vết thay đổi sau này
       await PhienBanLich.create({
         lich_uong_thuoc_id: sch._id,
         phien_ban: 1,
@@ -128,14 +141,17 @@ router.post('/', async (req: Request, res: Response, next: NextFunction) => {
       schedules.push(sch);
     }
 
+    // Ghi audit thao tác tạo thuốc
     await writeAudit({ nguoi_dung_id: currentUserId(req), doi_tuong: 'medication', doi_tuong_id: med._id, hanh_dong: 'create' });
 
+    // Trả thuốc vừa tạo kèm lịch (201)
     ok(res, medToJson(med, schedules), 201);
   } catch (e) {
     next(e);
   }
 });
 
+// Endpoint GET /:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isValidId(req.params.id)) throw notFound('Không tìm thấy thuốc');
@@ -155,6 +171,7 @@ const patchSchema = createSchema.partial().extend({
   ngay_ket_thuc: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
 });
 
+// Endpoint PATCH /:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.patch('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isValidId(req.params.id)) throw notFound('Không tìm thấy thuốc');
@@ -188,6 +205,7 @@ router.patch('/:id', async (req: Request, res: Response, next: NextFunction) => 
   }
 });
 
+// Endpoint POST /:id/discontinue: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/:id/discontinue', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isValidId(req.params.id)) throw notFound('Không tìm thấy thuốc');
@@ -227,6 +245,7 @@ const addScheduleSchema = z.object({
 });
 
 /** Thêm một giờ/lịch uống vào thuốc đã có (M05 — sửa thuốc) */
+// Endpoint POST /:id/schedules: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/:id/schedules', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isValidId(req.params.id)) throw notFound('Không tìm thấy thuốc');
@@ -283,6 +302,7 @@ router.post('/:id/schedules', async (req: Request, res: Response, next: NextFunc
 });
 
 /** Ngừng một giờ/lịch uống (M05 — sửa thuốc): lịch → archived, xóa lần uống tương lai */
+// Endpoint DELETE /schedules/:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.delete('/schedules/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isValidId(req.params.id)) throw notFound('Không tìm thấy lịch');
@@ -307,6 +327,7 @@ router.delete('/schedules/:id', async (req: Request, res: Response, next: NextFu
   }
 });
 
+// Endpoint PUT /schedules/:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.put('/schedules/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isValidId(req.params.id)) throw notFound('Không tìm thấy lịch');

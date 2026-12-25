@@ -18,6 +18,7 @@ const NOTIFICATION_ERROR_LABEL: Record<string, string> = {
   'messaging/device-message-rate-exceeded': 'Thiết bị nhận quá nhiều thông báo',
 };
 
+// H?m notificationErrorLabel: th?c hi?n nghi?p v? "notificationErrorLabel" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function notificationErrorLabel(error: string | null): string {
   if (!error) return 'Không rõ nguyên nhân';
   const known = NOTIFICATION_ERROR_LABEL[error];

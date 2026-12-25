@@ -21,6 +21,7 @@ import type { UserProfile } from "../types";
 
 const DEFAULT_TIMEZONE = "Asia/Ho_Chi_Minh";
 
+// Component/H?m AuthProvider: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [initializing, setInitializing] = useState(true);
   const [user, setUser] = useState<AuthUser>(null);

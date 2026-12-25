@@ -13,6 +13,7 @@ const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/medreminder';
 const dbName = process.env.MONGODB_DB || 'medreminder';
 const apply = process.argv.includes('--apply');
 
+// H?m main: th?c hi?n nghi?p v? "main" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function main() {
   await mongoose.connect(uri, { dbName, serverSelectionTimeoutMS: 5000 });
   const db = mongoose.connection.db;

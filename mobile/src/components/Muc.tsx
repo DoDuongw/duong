@@ -10,7 +10,9 @@ interface SectionProps {
   children: React.ReactNode;
 }
 
+// Section: nhóm nội dung trong Card với tiêu đề, icon tùy chọn và mô tả ngắn.
 export function Section({ title, icon, description, children }: SectionProps) {
+  // Hiện đầu mục có đường kẻ ngăn cách rồi mới render các children bên dưới.
   return (
     <Card>
       <View style={styles.header}>

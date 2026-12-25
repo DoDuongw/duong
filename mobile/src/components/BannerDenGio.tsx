@@ -12,24 +12,30 @@ import { Button } from './Nut';
 
 import * as Speech from 'expo-speech';
 
+// speakDueReminder: đọc thông báo đến giờ bằng giọng Việt (ưu tiên giọng có sẵn), bỏ qua lỗi TTS.
 async function speakDueReminder(message: string) {
   try {
+    // Dừng lời nói cũ trước khi đọc nội dung mới.
     Speech.stop();
     // Try to pick a Vietnamese voice when available (improves laptop/browser TTS)
     let voice: string | undefined;
     try {
+      // Tìm giọng tiếng Việt trong danh sách giọng mà thiết bị hỗ trợ.
       const voices = await Speech.getAvailableVoicesAsync?.();
       const vi = (voices || []).find((v: any) =>
         /vi|vietnam/i.test(String(v?.language || v?.identifier || v?.name || '')),
       );
       if (vi?.identifier) voice = vi.identifier;
     } catch {}
+    // Đọc câu nhắc với ngôn ngữ vi-VN, tốc độ 0.95.
     Speech.speak(message, { language: 'vi-VN', voice, rate: 0.95, pitch: 1.0 } as any);
   } catch {
     // no-op
+    // Không làm gián đoạn luồng nhắc liều nếu thiết bị không hỗ trợ đọc tiếng nói.
   }
 }
 
+// Component/H?m DueBanner: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function DueBanner({ enabled = true }: { enabled?: boolean }) {
   const { timezone } = useAuth();
   const { due, dismiss, reload } = useDueReminder(enabled);
@@ -42,7 +48,8 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
     if (announcedRef.current === due.id) return;
     announcedRef.current = due.id;
     const name = due.ten_thuoc ? `, ${due.ten_thuoc}` : '';
-    void speakDueReminder(`Đến giờ uống thuốc${name}. Vui lòng kiểm tra và xác nhận.`);
+    const course = due.lieu_trinh?.nhan ? `. ${due.lieu_trinh.nhan} của liệu trình` : '';
+    void speakDueReminder(`Đến giờ uống thuốc${name}${course}. Vui lòng kiểm tra và xác nhận.`);
     // Bắn thông báo nổi local ngay khi đến giờ (kể cả đang treo app/mở app).
     void notifyDoseNowLocal(due);
   }, [due, due?.id, due?.ten_thuoc]);
@@ -73,6 +80,7 @@ export function DueBanner({ enabled = true }: { enabled?: boolean }) {
         <Text style={styles.body}>
           <Text style={styles.bold}>{formatTime(due.thoi_gian_du_kien, timezone)}</Text> - {due.ten_thuoc ?? 'Thuốc'}
           {due.lieu_luong ? ` - ${due.lieu_luong}` : ''}
+          {due.lieu_trinh?.nhan ? ` • ${due.lieu_trinh.nhan}` : ''}
         </Text>
       </View>
       {error ? <Text style={styles.error}>{error}</Text> : null}

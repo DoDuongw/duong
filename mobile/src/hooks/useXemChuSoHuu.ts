@@ -11,6 +11,7 @@ export interface OwnerView {
   loading: boolean;
 }
 
+// H?m useOwnerView: th?c hi?n "useOwnerView" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function useOwnerView(): OwnerView {
   const params = useLocalSearchParams<{ ownerId?: string }>();
   const raw = params?.ownerId;

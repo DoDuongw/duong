@@ -8,7 +8,8 @@ import { LichSuThongBao } from '../models/LichSuThongBao';
 import { NhatKySucKhoe } from '../models/NhatKySucKhoe';
 import { getMessagingOrNull } from '../config/firebase';
 import { env } from '../config/moi_truong';
-import { addMinutes } from '../utils/thoi_gian';
+import { addMinutes, localYmd, todayLocal } from '../utils/thoi_gian';
+import { treatmentInfo, treatmentSuffix } from '../utils/lieu_trinh';
 import { MISSED_AFTER_MINUTES } from './dich_vu_lan_uong';
 
 /** Loại thông báo do server chủ động gửi (khớp `notificationlogs.loai`). */
@@ -70,6 +71,7 @@ const DEFAULT_SLEEP = (ms: number): Promise<void> => new Promise((resolve) => se
 /** Kênh Android mặc định cho nhắc lịch / quá giờ / nhắc lại / báo người thân. */
 const DEFAULT_CHANNEL_ID = 'med-reminders';
 
+// H?m isInvalidTokenError: th?c hi?n nghi?p v? "isInvalidTokenError" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function isInvalidTokenError(code: string | undefined): boolean {
   if (!code) return false;
   return (
@@ -79,14 +81,17 @@ function isInvalidTokenError(code: string | undefined): boolean {
   );
 }
 
+// H?m isExpoPushToken: th?c hi?n nghi?p v? "isExpoPushToken" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function isExpoPushToken(token: string): boolean {
   return /^Expo(nent)?PushToken\[.+\]$/.test(token);
 }
 
+// H?m isExpoInvalidError: th?c hi?n nghi?p v? "isExpoInvalidError" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function isExpoInvalidError(error: string | undefined): boolean {
   return error === 'DeviceNotRegistered' || error === 'InvalidCredentials';
 }
 
+// H?m sendViaExpo: th?c hi?n nghi?p v? "sendViaExpo" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function sendViaExpo(tokens: string[], payload: PushPayload): Promise<PushResult[]> {
   try {
     const fetchFn: typeof fetch | undefined = (globalThis as any).fetch;
@@ -121,6 +126,7 @@ async function sendViaExpo(tokens: string[], payload: PushPayload): Promise<Push
   }
 }
 
+// H?m sendViaFcm: th?c hi?n nghi?p v? "sendViaFcm" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function sendViaFcm(tokens: string[], payload: PushPayload): Promise<PushResult[]> {
   const messaging = getMessagingOrNull();
   if (!messaging) {
@@ -192,6 +198,7 @@ interface DoseContext {
   timezone: string;
 }
 
+// H?m loadDoseContext: th?c hi?n nghi?p v? "loadDoseContext" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function loadDoseContext(doseId: string): Promise<DoseContext | null> {
   const dose = await LanUongThuoc.findById(doseId);
   if (!dose) return null;
@@ -202,6 +209,7 @@ async function loadDoseContext(doseId: string): Promise<DoseContext | null> {
   return { dose, medication, owner, timezone: owner?.mui_gio || env.TZ_DEFAULT };
 }
 
+// reminderPayload: tạo push nhắc đến giờ kèm tên thuốc, giờ, liều, hướng dẫn và "ngày thứ mấy" của liệu trình
 function reminderPayload(ctx: DoseContext, tz: string): PushPayload {
   const dose = ctx.dose;
   const name = ctx.medication?.ten_thuoc ?? 'Thuốc';
@@ -213,65 +221,77 @@ function reminderPayload(ctx: DoseContext, tz: string): PushPayload {
   }).format(dose.thoi_gian_du_kien);
   const dosage = ctx.medication?.lieu_luong ? ` — ${ctx.medication.lieu_luong}` : '';
   const instructions = ctx.medication?.huong_dan ? ` (${ctx.medication.huong_dan})` : '';
+  // progress: nhãn tiến độ liệu trình tại ngày của liều, ví dụ " • Ngày thứ 3/14"
+  const progress = treatmentSuffix(ctx.medication, dose.thoi_gian_du_kien, tz);
+  const shortBody = `${name} — ${time}${dosage}${progress}`;
   return {
     title: 'Đến giờ uống thuốc',
-    body: `${name} — ${time}${dosage}${instructions}`,
+    body: `${name} — ${time}${dosage}${instructions}${progress}`,
     tag: `dose-${dose.id}`,
     channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'dose_reminder',
       doseId: dose.id,
       title: 'Đến giờ uống thuốc',
-      body: `${name} — ${time}${dosage}`,
+      body: shortBody,
       tag: `dose-${dose.id}`,
       url: `/lan_uong/${dose.id}`,
     },
   };
 }
 
+// overduePayload: tạo push quá giờ kèm tên thuốc và ngày thứ mấy của liệu trình
 function overduePayload(ctx: DoseContext): PushPayload {
   const dose = ctx.dose;
   const name = ctx.medication?.ten_thuoc ?? 'Thuốc';
+  const progress = treatmentSuffix(ctx.medication, dose.thoi_gian_du_kien, ctx.timezone);
+  const body = `Bạn chưa xác nhận đã uống ${name}.${progress}`;
   return {
     title: 'Quá giờ uống thuốc',
-    body: `Bạn chưa xác nhận đã uống ${name}.`,
+    body,
     tag: `dose-overdue-${dose.id}`,
     channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'dose_overdue',
       doseId: dose.id,
       title: 'Quá giờ uống thuốc',
-      body: `Bạn chưa xác nhận đã uống ${name}.`,
+      body,
       tag: `dose-overdue-${dose.id}`,
       url: `/lan_uong/${dose.id}`,
     },
   };
 }
 
+// snoozePayload: tạo push nhắc lại kèm tên thuốc và ngày thứ mấy của liệu trình
 function snoozePayload(ctx: DoseContext): PushPayload {
   const dose = ctx.dose;
   const name = ctx.medication?.ten_thuoc ?? 'Thuốc';
+  const progress = treatmentSuffix(ctx.medication, dose.thoi_gian_du_kien, ctx.timezone);
+  const body = `Đến giờ uống lại ${name}.${progress}`;
   return {
     title: 'Nhắc lại: uống thuốc',
-    body: `Đến giờ uống lại ${name}.`,
+    body,
     tag: `dose-snooze-${dose.id}`,
     channelId: DEFAULT_CHANNEL_ID,
     data: {
       type: 'dose_snooze',
       doseId: dose.id,
       title: 'Nhắc lại: uống thuốc',
-      body: `Đến giờ uống lại ${name}.`,
+      body,
       tag: `dose-snooze-${dose.id}`,
       url: `/lan_uong/${dose.id}`,
     },
   };
 }
 
+// wellnessCheckBody: nội dung hỏi thăm sức khỏe sau khi uống, kèm tên thuốc và tiến độ liệu trình
 function wellnessCheckBody(ctx: DoseContext): string {
   const name = ctx.medication?.ten_thuoc ?? 'thuốc';
-  return `Bạn cảm thấy thế nào sau khi uống ${name}? Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.`;
+  const progress = treatmentSuffix(ctx.medication, ctx.dose.thoi_gian_du_kien, ctx.timezone);
+  return `Bạn cảm thấy thế nào sau khi uống ${name}?${progress} Hãy theo dõi sức khỏe và báo cho người thân nếu thấy bất thường.`;
 }
 
+// H?m wellnessCheckPayload: th?c hi?n nghi?p v? "wellnessCheckPayload" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function wellnessCheckPayload(ctx: DoseContext, healthLogId: string): PushPayload {
   const dose = ctx.dose;
   const body = wellnessCheckBody(ctx);
@@ -297,21 +317,42 @@ function wellnessCheckPayload(ctx: DoseContext, healthLogId: string): PushPayloa
   };
 }
 
+// relativeAlertPayload: tạo push cho người thân phản ánh ĐÚNG trạng thái/lý do người dùng đã chọn (không gộp chung thành "không khỏe")
 function relativeAlertPayload(ctx: DoseContext, cannotTake = false): PushPayload {
   const dose = ctx.dose;
   const name = ctx.medication?.ten_thuoc ?? 'Thuốc';
   const ownerName = ctx.owner?.ho_ten ?? 'Người thân';
-  const time = new Intl.DateTimeFormat('vi-VN', {
-    timeZone: ctx.timezone,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(dose.thoi_gian_du_kien);
-  const title = cannotTake ? 'Người thân không thể uống thuốc' : 'Người thân chưa uống thuốc';
-  const reason = cannotTake && dose.ly_do_khong_uong ? ` Lý do: ${dose.ly_do_khong_uong}` : '';
-  const body = cannotTake
-    ? `${ownerName} báo không thể uống ${name} lúc ${time}.${reason}`
-    : `${ownerName} chưa uống thuốc ${name} lúc ${time}.`;
+  const fmtTime = (date: Date) =>
+    new Intl.DateTimeFormat('vi-VN', {
+      timeZone: ctx.timezone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(date);
+  const time = fmtTime(dose.thoi_gian_du_kien);
+  // progress: " • Ngày thứ X/Y" để người thân cũng biết đang ở ngày nào của liệu trình
+  const progress = treatmentSuffix(ctx.medication, dose.thoi_gian_du_kien, ctx.timezone);
+  const reason = dose.ly_do_khong_uong?.trim() ?? '';
+
+  let title: string;
+  let body: string;
+  if (cannotTake || dose.trang_thai === 'cannot_take') {
+    title = 'Người thân không thể uống thuốc';
+    body = `${ownerName} báo không thể uống ${name} lúc ${time}. Lý do: ${reason || 'Không nêu rõ'}${progress}`;
+  } else if (dose.trang_thai === 'snoozed') {
+    title = 'Người thân hẹn nhắc lại thuốc';
+    const snoozeAt = dose.hoan_den ? ` (hẹn nhắc lại lúc ${fmtTime(dose.hoan_den)})` : '';
+    body = `${ownerName} đã hẹn nhắc lại ${name} lúc ${time}${snoozeAt} nhưng chưa xác nhận đã uống.${progress}`;
+  } else if (dose.trang_thai === 'overdue') {
+    title = 'Người thân quá giờ uống thuốc';
+    body = `${ownerName} chưa xác nhận đã uống ${name} lúc ${time} (đã quá giờ).${progress}`;
+  } else if (dose.trang_thai === 'missed') {
+    title = 'Người thân bỏ lỡ lần uống thuốc';
+    body = `${ownerName} đã bỏ lỡ lần uống ${name} lúc ${time}.${progress}`;
+  } else {
+    title = 'Người thân chưa uống thuốc';
+    body = `${ownerName} chưa uống thuốc ${name} lúc ${time}.${progress}`;
+  }
   const tag = `dose-relative-${dose.id}`;
   return {
     title,
@@ -324,6 +365,10 @@ function relativeAlertPayload(ctx: DoseContext, cannotTake = false): PushPayload
       title,
       body,
       tag,
+      // Trạng thái + lý do gốc để app người thân hiển thị đúng lựa chọn của người dùng
+      trang_thai: dose.trang_thai,
+      ly_do_khong_uong: reason,
+      lieu_trinh: progress.replace(/^ • /, ''),
       url: `/lan_uong/${dose.id}`,
     },
   };
@@ -444,6 +489,7 @@ async function resolveRecipientStatuses(
   });
 }
 
+// H?m sendPushToTokens: th?c hi?n nghi?p v? "sendPushToTokens" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function sendPushToTokens(
   tokens: string[],
   doseId: string,
@@ -578,6 +624,7 @@ async function sentCount(doseId: string, kind: PushKind): Promise<number> {
   return NhatKyThongBao.countDocuments({ lan_uong_thuoc_id: doseId, loai: kind, trang_thai: 'sent' });
 }
 
+// H?m terminalSent: th?c hi?n nghi?p v? "terminalSent" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function terminalSent(doseId: string, kind: PushKind): Promise<boolean> {
   const count = await NhatKyThongBao.countDocuments({
     lan_uong_thuoc_id: doseId,
@@ -587,6 +634,7 @@ async function terminalSent(doseId: string, kind: PushKind): Promise<boolean> {
   return count > 0;
 }
 
+// H?m attemptCount: th?c hi?n nghi?p v? "attemptCount" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function attemptCount(doseId: string, kind: PushKind): Promise<number> {
   return NhatKyThongBao.countDocuments({ lan_uong_thuoc_id: doseId, loai: kind });
 }

@@ -65,6 +65,7 @@ const STEPS = [
   },
 ];
 
+// FeatureIcon: component phụ chọn bộ icon MaterialCommunityIcons hoặc Ionicons theo iconFamily.
 function FeatureIcon({ icon, iconFamily }: { icon: string; iconFamily: "ion" | "material" }) {
   if (iconFamily === "material") {
     return <MaterialCommunityIcons name={icon as any} size={22} color={colors.primary} />;
@@ -72,11 +73,13 @@ function FeatureIcon({ icon, iconFamily }: { icon: string; iconFamily: "ion" | "
   return <Ionicons name={icon as any} size={22} color={colors.primary} />;
 }
 
+// GuideScreen: màn hướng dẫn tĩnh gồm lợi ích, công năng chính và 6 bước sử dụng; nút quay lại gọi router.back().
 export default function GuideScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
+          {/* Bấm quay lại màn trước bằng router.back(). */}
           <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} accessibilityRole="button" accessibilityLabel="Quay lại">
             <Ionicons name="arrow-back" size={22} color={colors.text} />
           </TouchableOpacity>

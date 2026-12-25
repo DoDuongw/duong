@@ -41,6 +41,7 @@ import {
 } from '../utils/ngay_gio';
 import { DOSE_STATUS_ICON, DOSE_STATUS_LABEL } from '../utils/trang_thai_lieu';
 
+// Component/H?m FamilyScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function FamilyScreen() {
   const [tab, setTab] = useState<'list' | 'join'>('list');
   const [connections, setConnections] = useState<FamilyConnectionItem[]>([]);
@@ -93,6 +94,7 @@ export default function FamilyScreen() {
 
   useEffect(() => {
     if (!invite) return;
+    // H?m x? l? update: th?c hi?n t?c v? "update" khi ng??i d?ng thao t?c ho?c khi logic g?i t?i.
     const update = () => {
       const left = Math.max(0, Math.floor((new Date(invite.het_han_luc).getTime() - Date.now()) / 1000));
       setRemaining(left);
@@ -379,6 +381,7 @@ export default function FamilyScreen() {
   );
 }
 
+// Component/H?m FamilyAlertsCard: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function FamilyAlertsCard({ alerts, loading }: { alerts: FamilyAlertItem[]; loading: boolean }) {
   return (
     <Section title="Cảnh báo bỏ lỡ thuốc" icon="🔔">
@@ -436,6 +439,7 @@ function FamilyAlertsCard({ alerts, loading }: { alerts: FamilyAlertItem[]; load
   );
 }
 
+// Component/H?m PermissionRow: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function PermissionRow({
   label,
   hint,
@@ -472,6 +476,7 @@ function PermissionRow({
   );
 }
 
+// Component/H?m RelativeSchedule: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function RelativeSchedule({
   conn,
   busy,

@@ -23,18 +23,24 @@ function hashCode(code: string): string {
   return createHash('sha256').update(code).digest('hex');
 }
 
+// POST /api/v1/family/invites: tạo mã mời người thân 6 chữ số (hết hạn 15 phút); requireAuthMiddleware; quyền: chủ tài khoản (rate limit 5 mã/phút)
+// Endpoint POST /invites: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/invites', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);
+    // Rate limit: đếm mã mời của userId trong 60 giây gần nhất → 429 nếu vượt 5
     const oneMinuteAgo = new Date(Date.now() - 60_000);
     const recent = await LoiMoiNguoiThan.countDocuments({ chu_so_huu_id: userId, createdAt: { $gte: oneMinuteAgo } });
     if (recent >= INVITE_MAX_PER_MINUTE) throw rateLimited('Quá nhiều yêu cầu tạo mã mời, thử lại sau');
 
+    // Sinh mã ngẫu nhiên 6 chữ số và thời điểm hết hạn
     const code = String(randomInt(100000, 1000000));
     const expiresAt = new Date(Date.now() + INVITE_TTL_MINUTES * 60_000);
 
+    // Thu hồi mọi mã pending cũ để chỉ còn 1 mã có hiệu lực tại một thời điểm
     await LoiMoiNguoiThan.updateMany({ chu_so_huu_id: userId, trang_thai: 'pending' }, { $set: { trang_thai: 'revoked' } });
 
+    // Chỉ lưu code_hash (SHA-256 của mã mời) vào MongoDB, không lưu mã thô
     const invite = await LoiMoiNguoiThan.create({
       chu_so_huu_id: userId,
       code_hash: hashCode(code),
@@ -42,6 +48,7 @@ router.post('/invites', async (req: Request, res: Response, next: NextFunction) 
       trang_thai: 'pending',
     });
 
+    // Ghi audit tạo mã mời kèm thời điểm hết hạn
     await writeAudit({
       nguoi_dung_id: userId,
       doi_tuong: 'invite',
@@ -50,12 +57,14 @@ router.post('/invites', async (req: Request, res: Response, next: NextFunction) 
       chi_tiet: { het_han_luc: expiresAt.toISOString() },
     });
 
+    // Trả mã thô cho chủ hồ sơ (chỉ lần này) + thời điểm hết hạn (201)
     ok(res, { code, het_han_luc: expiresAt.toISOString() }, 201);
   } catch (e) {
     next(e);
   }
 });
 
+// Endpoint POST /invites/:code/accept: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/invites/:code/accept', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);
@@ -106,6 +115,7 @@ router.post('/invites/:code/accept', async (req: Request, res: Response, next: N
   }
 });
 
+// Endpoint GET /connections: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/connections', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);
@@ -143,6 +153,7 @@ router.get('/connections', async (req: Request, res: Response, next: NextFunctio
   }
 });
 
+// Endpoint GET /alerts: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/alerts', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);
@@ -238,6 +249,7 @@ const permSchema = z.object({
   canh_bao_nguoi_than: z.boolean().optional(),
 });
 
+// Endpoint PATCH /connections/:id/permissions: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.patch('/connections/:id/permissions', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = permSchema.safeParse(req.body ?? {});
@@ -266,6 +278,7 @@ router.patch('/connections/:id/permissions', async (req: Request, res: Response,
   }
 });
 
+// Endpoint DELETE /connections/:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.delete('/connections/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);

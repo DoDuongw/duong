@@ -43,14 +43,17 @@ import { DOSE_STATUS_ICON, DOSE_STATUS_LABEL, isActionable } from "../../utils/t
 
 const WEEKDAYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
+// Component/H?m pad2: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function pad2(n: number) {
   return String(n).padStart(2, "0");
 }
 
+// Component/H?m ymd: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function ymd(y: number, m: number, d: number) {
   return `${y}-${pad2(m)}-${pad2(d)}`;
 }
 
+// Component/H?m daysInMonth: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function daysInMonth(y: number, m: number) {
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 }
@@ -60,10 +63,12 @@ function firstWeekdayMonday(y: number, m: number) {
   return (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
 }
 
+// Component/H?m monthTitle: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function monthTitle(y: number, m: number) {
   return `Tháng ${m} / ${y}`;
 }
 
+// Component/H?m ScheduleScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function ScheduleScreen() {
   const { width } = useWindowDimensions();
   const wide = width >= 900;
@@ -512,6 +517,7 @@ export default function ScheduleScreen() {
                               {dose.lieu_luong ? dose.lieu_luong + " · " : ""}
                               {DOSE_STATUS_ICON[dose.trang_thai] || ""} {DOSE_STATUS_LABEL[dose.trang_thai] || dose.trang_thai}
                               {dose.xac_nhan_tre ? " (muộn)" : ""}
+                              {dose.lieu_trinh?.nhan ? " · " + dose.lieu_trinh.nhan : ""}
                             </Text>
                             {dose.huong_dan ? (
                               <Text style={styles.doseInstruction} numberOfLines={1}>{dose.huong_dan}</Text>

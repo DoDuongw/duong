@@ -45,6 +45,7 @@ export type AuthContextValue = {
 
 export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+// H?m useAuth: th?c hi?n "useAuth" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth must be used within AuthProvider");

@@ -8,6 +8,7 @@ const FIXES = {
   lan_uong_thuoc: { ma_yeu_cau_client: 'client_request_id' },
 };
 
+// H?m main: th?c hi?n nghi?p v? "main" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function main() {
   await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/medreminder');
   const db = mongoose.connection.db;

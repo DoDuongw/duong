@@ -114,6 +114,7 @@ const CONTACT = {
   phone: '0375526086',
   address: 'TP. Hà Nội, Việt Nam',
 };
+// Component/H?m SectionHeading: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function SectionHeading({
   eyebrow,
   title,
@@ -138,6 +139,7 @@ function SectionHeading({
   );
 }
 
+// Component/H?m PrimaryButton: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function PrimaryButton({
   label,
   onPress,
@@ -165,6 +167,7 @@ function PrimaryButton({
   );
 }
 
+// Component/H?m WelcomeScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function WelcomeScreen() {
   const { login, loginWithGoogle, register, startGuest, sendPasswordReset } = useAuth();
   const { width } = useWindowDimensions();

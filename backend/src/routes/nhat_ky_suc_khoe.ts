@@ -31,25 +31,32 @@ function toJson(log: HealthLogDoc) {
  * GET /health-logs — nhật ký sức khỏe của chính người dùng.
  * Query: `from`, `to` (YYYY-MM-DD theo múi giờ người dùng), `page`, `pageSize`.
  */
+// GET /api/v1/health-logs: nhật ký hỏi thăm sức khỏe của chính người dùng, lọc theo ngày và phân trang; requireAuthMiddleware; quyền: chủ tài khoản
+// Endpoint GET /: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Lấy userId/múi giờ từ token; giới hạn pageSize ≤ 50
     const userId = currentUserId(req);
     const tz = currentTimezone(req);
     const page = Math.max(1, Number(req.query.page ?? 1));
     const pageSize = Math.min(50, Math.max(1, Number(req.query.pageSize ?? 20)));
 
+    // Chỉ đọc bản ghi của chính userId; kiểm tra định dạng from/to YYYY-MM-DD → 400 nếu sai
     const where: Record<string, unknown> = { nguoi_dung_id: userId };
     const askedAt: Record<string, Date> = {};
     if (req.query.from) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(req.query.from))) throw badRequest('from phải dạng YYYY-MM-DD');
+      // Quy đổi đầu ngày địa phương sang UTC theo tz
       askedAt.$gte = startOfLocalDayUtc(tz, String(req.query.from));
     }
     if (req.query.to) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(req.query.to))) throw badRequest('to phải dạng YYYY-MM-DD');
+      // Quy đổi cuối ngày địa phương sang UTC theo tz
       askedAt.$lte = endOfLocalDayUtc(tz, String(req.query.to));
     }
     if (Object.keys(askedAt).length > 0) where.thoi_gian_hoi = askedAt;
 
+    // Đếm tổng và truy vấn trang theo thoi_gian_hoi giảm dần
     const total = await NhatKySucKhoe.countDocuments(where);
     const rows = await NhatKySucKhoe.find(where)
       // sort() không dịch alias → dùng tên field thật.
@@ -69,16 +76,22 @@ const answerSchema = z.object({
 });
 
 /** PATCH /health-logs/:id — trả lời nhanh cảm giác sau khi uống thuốc. */
+// PATCH /api/v1/health-logs/:id: trả lời câu hỏi hỏi thăm sức khỏe sau khi uống thuốc; requireAuthMiddleware; quyền: chỉ chủ bản ghi
+// Endpoint PATCH /:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.patch('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);
+    // id sai định dạng → 404
     if (!Types.ObjectId.isValid(req.params.id)) throw notFound('Không tìm thấy nhật ký sức khỏe');
+    // Validate Zod câu trả lời (good/tired/dizzy/unwell/other, ghi chú ≤ 500 ký tự) → 400
     const parsed = answerSchema.safeParse(req.body);
     if (!parsed.success) throw badRequest('Câu trả lời không hợp lệ');
 
+    // Chỉ cho sửa nhật ký của chính userId → 404 nếu không có
     const log = await NhatKySucKhoe.findOne({ _id: req.params.id, nguoi_dung_id: userId });
     if (!log) throw notFound('Không tìm thấy nhật ký sức khỏe');
 
+    // Cập nhật câu trả lời, ghi chú (rỗng → null) và thời điểm trả lời, rồi lưu MongoDB
     log.cau_tra_loi = parsed.data.cau_tra_loi;
     log.ghi_chu_tra_loi = parsed.data.ghi_chu_tra_loi ? parsed.data.ghi_chu_tra_loi.trim() || null : null;
     log.thoi_gian_tra_loi = new Date();

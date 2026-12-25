@@ -24,6 +24,7 @@ import { FONT_SCALE_LABEL } from "../utils/co_chu";
 import { useFontScale } from "../store/co_chu";
 import type { FamilyConnectionItem } from "../types";
 
+// Component/H?m SettingsScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function SettingsScreen() {
   const { user, profile, isGuest, refreshProfile, resendVerification, reloadUser } = useAuth();
   const prefs = profile?.tuy_chon || {};
@@ -674,6 +675,7 @@ const styles = StyleSheet.create({
   pwActions: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
 });
 
+// Component/H?m PasswordField: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function PasswordField({
   label,
   value,

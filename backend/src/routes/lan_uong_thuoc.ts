@@ -10,6 +10,7 @@ import { badRequest, notFound } from '../utils/loi';
 import { confirmDose, snoozeDose, cannotTakeDose, generateUpcomingDoses } from '../services/dich_vu_lan_uong';
 import { notifyRelativeAlert, firebasePushSender } from '../services/dich_vu_thong_bao';
 import { endOfLocalDayUtc, localYmd, startOfLocalDayUtc, todayLocal } from '../utils/thoi_gian';
+import { treatmentInfo } from '../utils/lieu_trinh';
 import { env } from '../config/moi_truong';
 
 const router = Router();
@@ -40,7 +41,7 @@ function doseToJson(d: DoseOccurrenceDoc) {
   };
 }
 
-async function fetchDosesWithMedication(userId: string, from: Date, to: Date) {
+async function fetchDosesWithMedication(userId: string, from: Date, to: Date, tz: string) {
   const doses = await LanUongThuoc.find({
     nguoi_dung_id: userId,
     thoi_gian_du_kien: { $gte: from, $lte: to },
@@ -51,6 +52,7 @@ async function fetchDosesWithMedication(userId: string, from: Date, to: Date) {
   const medIds = [...new Set(doses.map((d) => d.thuoc_id.toString()))];
   const meds = await Thuoc.find({ _id: { $in: medIds } });
   const medMap = new Map(meds.map((m) => [m._id.toString(), m]));
+  const today = todayLocal(tz);
 
   return doses.map((d) => {
     const med = medMap.get(d.thuoc_id.toString());
@@ -60,29 +62,52 @@ async function fetchDosesWithMedication(userId: string, from: Date, to: Date) {
       anh_url: med?.anh_url ?? null,
       lieu_luong: med?.lieu_luong ?? null,
       huong_dan: med?.huong_dan ?? null,
+      // lieu_trinh: thông tin "ngày thứ mấy / đã dùng bao lâu" để app hiển thị ngay trên lịch & thông báo
+      lieu_trinh: treatmentInfo(med, localYmd(d.thoi_gian_du_kien, tz), today),
     };
   });
 }
 
+// GET /api/v1/doses/today: danh sách lần uống trong ngày hôm nay kèm thống kê; requireAuthMiddleware; resolveOwnerAccess (xem_lich nếu xem hộ ?ownerId=)
+// Endpoint GET /today: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/today', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // ownerId/timezone của chủ hồ sơ; ymd = ngày hiện tại theo múi giờ chủ hồ sơ
     const access = await resolveOwnerAccess(req);
     const tz = access.timezone;
     const ymd = todayLocal(tz);
+    // Sinh sẵn các lần uống trong những ngày tới trước khi đọc
     await generateUpcomingDoses(env.DOSE_GENERATION_DAYS, tz, undefined, access.ownerId);
 
+    // Truy vấn lần uống trong khoảng đầu-cuối ngày địa phương, kèm thông tin thuốc & tiến độ liệu trình
     const doses = await fetchDosesWithMedication(
       access.ownerId,
       startOfLocalDayUtc(tz, ymd),
       endOfLocalDayUtc(tz, ymd),
+      tz,
     );
 
+    // Tóm tắt tiến độ từng thuốc đang dùng để màn hình chính hiển thị "đã dùng bao lâu / ngày thứ mấy" mà không cần vào lịch sử
+    const activeMeds = await Thuoc.find({ nguoi_dung_id: access.ownerId, trang_thai: 'active' })
+      .sort({ ngay_bat_dau: 1 });
+    const progress = activeMeds
+      .map((m) => ({
+        thuoc_id: String(m._id),
+        ten_thuoc: m.ten_thuoc,
+        ngay_bat_dau: m.ngay_bat_dau,
+        ngay_ket_thuc: m.ngay_ket_thuc,
+        ...treatmentInfo(m, ymd, ymd),
+      }))
+      .filter((item) => (item.so_ngay_da_dung ?? 0) > 0);
+
+    // Thống kê số lần đã xác nhận và số lần còn lại chưa có kết quả
     const confirmed = doses.filter((d) => d.trang_thai === 'confirmed').length;
     const remaining = doses.filter((d) => !['confirmed', 'cannot_take', 'missed'].includes(d.trang_thai)).length;
 
     ok(res, {
       date: ymd,
       doses,
+      lieu_trinh: progress,
       stats: { confirmed, remaining, total: doses.length },
     });
   } catch (e) {
@@ -90,17 +115,22 @@ router.get('/today', async (req: Request, res: Response, next: NextFunction) => 
   }
 });
 
+// GET /api/v1/doses: danh sách lần uống theo ngày (?date=YYYY-MM-DD, mặc định hôm nay); requireAuthMiddleware; resolveOwnerAccess (xem_lich nếu xem hộ ?ownerId=)
+// Endpoint GET /: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // ownerId/timezone của chủ hồ sơ; validate date → 400 nếu sai định dạng
     const access = await resolveOwnerAccess(req);
     const tz = access.timezone;
     const ymd = req.query.date ? String(req.query.date) : todayLocal(tz);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) throw badRequest('date phải dạng YYYY-MM-DD');
 
+    // Truy vấn lần uống trong ngày theo múi giờ chủ hồ sơ, kèm thông tin thuốc
     const doses = await fetchDosesWithMedication(
       access.ownerId,
       startOfLocalDayUtc(tz, ymd),
       endOfLocalDayUtc(tz, ymd),
+      tz,
     );
 
     ok(res, {
@@ -117,10 +147,14 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
 
 const confirmSchema = z.object({ client_request_id: z.string().min(8).max(64) });
 
+// POST /api/v1/doses/:id/confirm: xác nhận đã uống thuốc (idempotent theo client_request_id); requireAuthMiddleware; quyền: chỉ chủ hồ sơ của lần uống
+// Endpoint POST /:id/confirm: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/:id/confirm', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Validate Zod client_request_id (8–64 ký tự) — mã do client tạo để chống xác nhận trùng khi retry → 400
     const parsed = confirmSchema.safeParse(req.body ?? {});
     if (!parsed.success) throw badRequest('client_request_id là bắt buộc (8–64 ký tự)');
+    // Service kiểm tra quyền sở hữu lần uống, lưu trạng thái confirmed và ghi nhận timezone
     const dose = await confirmDose(req.params.id, currentUserId(req), parsed.data.client_request_id, currentTimezone(req));
     ok(res, doseToJson(dose));
   } catch (e) {
@@ -128,8 +162,11 @@ router.post('/:id/confirm', async (req: Request, res: Response, next: NextFuncti
   }
 });
 
+// POST /api/v1/doses/:id/snooze: hoãn nhắc uống thuốc; requireAuthMiddleware; quyền: chỉ chủ hồ sơ của lần uống
+// Endpoint POST /:id/snooze: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/:id/snooze', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Service kiểm tra quyền, số lần hoãn tối đa và tính thời điểm hoãn theo timezone
     const dose = await snoozeDose(req.params.id, currentUserId(req), currentTimezone(req));
     ok(res, doseToJson(dose));
   } catch (e) {
@@ -139,6 +176,7 @@ router.post('/:id/snooze', async (req: Request, res: Response, next: NextFunctio
 
 const cannotSchema = z.object({ ly_do_khong_uong: z.string().min(1).max(500) });
 
+// Endpoint POST /:id/cannot-take: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/:id/cannot-take', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = cannotSchema.safeParse(req.body ?? {});
@@ -152,6 +190,7 @@ router.post('/:id/cannot-take', async (req: Request, res: Response, next: NextFu
   }
 });
 
+// Endpoint GET /range: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/range', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const access = await resolveOwnerAccess(req);
@@ -205,6 +244,7 @@ router.get('/range', async (req: Request, res: Response, next: NextFunction) => 
   }
 });
 
+// Endpoint GET /:id: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!Types.ObjectId.isValid(req.params.id)) throw notFound('Không tìm thấy lần uống');
@@ -225,6 +265,8 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
       canAct: !access.isRelative,
       /** Múi giờ của chủ hồ sơ — dùng để hiển thị đúng giờ cho người thân */
       mui_gio: access.timezone,
+      /** Tiến độ liệu trình ("ngày thứ mấy", "đã dùng bao lâu") của thuốc này */
+      lieu_trinh: treatmentInfo(med, localYmd(dose.thoi_gian_du_kien, access.timezone), todayLocal(access.timezone)),
     });
   } catch (e) {
     next(e);

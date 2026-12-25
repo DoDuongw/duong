@@ -161,13 +161,18 @@ function userJson(user: UserDoc) {
 }
 
 // Lần đăng nhập đầu tiên chưa có bản ghi user → chỉ cần token hợp lệ, route tự tạo bản ghi
+// POST /api/v1/users/me/sync: đồng bộ hồ sơ lần đầu đăng nhập (tạo mới hoặc cập nhật theo Firebase uid); requireFirebaseAuthMiddleware (chưa cần bản ghi user); quyền: chủ token Firebase
+// Endpoint POST /me/sync: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/me/sync', requireFirebaseAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Validate Zod hồ sơ (điện thoại/địa chỉ/thông tin sức khỏe/ngày sinh) → 400 nếu sai
     const parsed = profileSchema.safeParse(req.body ?? {});
     if (!parsed.success) throw badRequest(parsed.error.errors.map((e) => e.message).join('; '));
 
+    // uid lấy từ token Firebase; userId chưa tồn tại ở lần đăng nhập đầu
     const { uid } = req.user!;
 
+    // Tìm người dùng theo firebase_uid; chưa có thì tạo bản ghi mới
     let user = await NguoiDung.findOne({ firebase_uid: uid });
     if (!user) {
       try {
@@ -191,12 +196,14 @@ router.post('/me/sync', requireFirebaseAuthMiddleware, async (req: Request, res:
         if (!user) throw e;
       }
     } else {
+      // Đã có bản ghi: chỉ $set các field được gửi lên
       const updates = profileUpdates(parsed.data);
       if (Object.keys(updates).length > 0) {
         user = await NguoiDung.findByIdAndUpdate(user._id, updates, { new: true });
       }
     }
 
+    // Gắn userId/role/isAdmin vào req.user để các middleware requireAuthMiddleware sau đó dùng được
     req.user!.userId = user!._id.toString();
     req.user!.role = user!.vai_tro ?? 'user';
     req.user!.isAdmin = user!.vai_tro === 'admin' ? true : undefined;
@@ -206,8 +213,11 @@ router.post('/me/sync', requireFirebaseAuthMiddleware, async (req: Request, res:
   }
 });
 
+// GET /api/v1/users/me: lấy hồ sơ của chính người dùng đang đăng nhập; requireAuthMiddleware; quyền: chủ tài khoản
+// Endpoint GET /me: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/me', requireAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Truy vấn NguoiDung theo currentUserId → 404 nếu chưa có bản ghi
     const user = await NguoiDung.findById(currentUserId(req));
     if (!user) throw notFound('Không tìm thấy người dùng');
     ok(res, userJson(user));
@@ -216,11 +226,15 @@ router.get('/me', requireAuthMiddleware, async (req: Request, res: Response, nex
   }
 });
 
+// PATCH /api/v1/users/me: cập nhật hồ sơ cá nhân (tên, SĐT, địa chỉ, múi giờ, ngày sinh, sức khỏe); requireAuthMiddleware; quyền: chủ tài khoản
+// Endpoint PATCH /me: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.patch('/me', requireAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Validate Zod toàn bộ hồ sơ → 400 kèm chi tiết lỗi nếu sai
     const parsed = profileSchema.safeParse(req.body ?? {});
     if (!parsed.success) throw badRequest(parsed.error.errors.map((e) => e.message).join('; '));
 
+    // Cập nhật các field có trong body cho chính currentUserId → 404 nếu không có bản ghi
     const user = await NguoiDung.findByIdAndUpdate(currentUserId(req), profileUpdates(parsed.data), { new: true });
     if (!user) throw notFound('Không tìm thấy người dùng');
     ok(res, userJson(user));
@@ -235,6 +249,7 @@ const notifSettingsSchema = z.object({
 });
 
 // Cài đặt thông báo/nhắc lại (M08) — merge vào users.tuy_chon (Mixed)
+// Endpoint PATCH /me/notification-settings: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.patch('/me/notification-settings', requireAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = notifSettingsSchema.safeParse(req.body ?? {});
@@ -258,6 +273,7 @@ const deviceSchema = z.object({
   trinh_duyet: z.string().max(255).optional(),
 });
 
+// Endpoint POST /devices/register: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/devices/register', requireAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = deviceSchema.safeParse(req.body ?? {});
@@ -287,6 +303,7 @@ router.post('/devices/register', requireAuthMiddleware, async (req: Request, res
   }
 });
 
+// Endpoint DELETE /devices/unregister: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.delete('/devices/unregister', requireAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const parsed = z.object({ fcm_token: z.string().min(1) }).safeParse(req.body ?? {});
@@ -303,6 +320,7 @@ router.delete('/devices/unregister', requireAuthMiddleware, async (req: Request,
  * của Firebase. Frontend gọi endpoint này sau khi đăng ký / khi người dùng bấm
  * "gửi lại email xác minh".
  */
+// Endpoint POST /me/send-verification-email: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/me/send-verification-email', requireFirebaseAuthMiddleware, async (req: Request, res: Response, next: NextFunction) => {
   try {
     if (!isMailConfigured()) {

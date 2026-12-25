@@ -55,10 +55,12 @@ if (isFirebaseConfigured) {
 
 export { isFirebaseConfigured };
 
+// H?m getFirebaseApp: th?c hi?n "getFirebaseApp" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getFirebaseApp(): FirebaseApp | null {
   return app;
 }
 
+// H?m ensureAuth: th?c hi?n "ensureAuth" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function ensureAuth(): Auth {
   if (!auth) {
     throw new Error("Firebase chưa được cấu hình");
@@ -66,21 +68,25 @@ function ensureAuth(): Auth {
   return auth;
 }
 
+// H?m toFirebaseEmail: th?c hi?n "toFirebaseEmail" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function toFirebaseEmail(identifier: string): string {
   const trimmed = identifier.trim();
   const asPhone = normalizePhone(trimmed);
   return asPhone ? phoneToInternalEmail(asPhone) : trimmed;
 }
 
+// H?m isInternalMedEmail: th?c hi?n "isInternalMedEmail" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function isInternalMedEmail(email: string | null | undefined): boolean {
   if (!email) return false;
   return email.toLowerCase().endsWith("@med.local");
 }
 
+// H?m signIn: th?c hi?n "signIn" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function signIn(identifier: string, password: string): Promise<void> {
   await signInWithEmailAndPassword(ensureAuth(), toFirebaseEmail(identifier), password);
 }
 
+// H?m signUp: th?c hi?n "signUp" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function signUp(identifier: string, password: string): Promise<User> {
   const cred = await createUserWithEmailAndPassword(ensureAuth(), toFirebaseEmail(identifier), password);
   return cred.user;
@@ -147,6 +153,7 @@ export async function signInWithGoogle(): Promise<User> {
   return result.user;
 }
 
+// H?m signOut: th?c hi?n "signOut" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function signOut(): Promise<void> {
   if (auth) await firebaseSignOut(auth);
 }
@@ -154,6 +161,7 @@ export async function signOut(): Promise<void> {
 // Xác minh email được gửi qua backend (Nodemailer + mẫu HTML riêng).
 // Xem requestVerificationEmail() trong services/diem_cuoi.ts
 
+// H?m sendPasswordReset: th?c hi?n "sendPasswordReset" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function sendPasswordReset(identifier: string): Promise<void> {
   const email = toFirebaseEmail(identifier);
   if (isInternalMedEmail(email)) {
@@ -164,6 +172,7 @@ export async function sendPasswordReset(identifier: string): Promise<void> {
   await sendPasswordResetEmail(ensureAuth(), email);
 }
 
+// H?m reloadCurrentUser: th?c hi?n "reloadCurrentUser" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function reloadCurrentUser(): Promise<User | null> {
   const current = auth?.currentUser;
   if (!current) return null;
@@ -212,11 +221,13 @@ export async function changeOwnPassword(currentPassword: string, newPassword: st
   }
 }
 
+// H?m getIdToken: th?c hi?n "getIdToken" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function getIdToken(): Promise<string | null> {
   if (!auth?.currentUser) return null;
   return auth.currentUser.getIdToken();
 }
 
+// H?m onAuthChange: th?c hi?n "onAuthChange" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function onAuthChange(
   callback: (user: { uid: string; email: string; emailVerified: boolean; isAnonymous: boolean } | null) => void,
 ): Unsubscribe {

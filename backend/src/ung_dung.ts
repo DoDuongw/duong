@@ -16,6 +16,7 @@ import { familyRouter } from './routes/nguoi_than';
 import adminRouter from './routes/quan_tri';
 import { env } from './config/moi_truong';
 
+// createApp: khởi tạo Express app, gắn CORS/parser/health/static/auth/router/error handler và trả về app
 export function createApp() {
   const app = express();
 
@@ -23,10 +24,14 @@ export function createApp() {
   // req.protocol là https và URL ảnh upload trả về không bị mixed content.
   app.set('trust proxy', 1);
 
+  // CORS: '*' thì cho phép mọi origin, ngược lại chỉ danh sách origin tách bằng dấu phẩy
   app.use(cors({ origin: env.CORS_ORIGIN === '*' ? true : env.CORS_ORIGIN.split(',') }));
+  // Parse JSON body của request, giới hạn 1MB
   app.use(express.json({ limit: '1mb' }));
 
+  // Endpoint /health: trả về trạng thái sống của server để giám sát
   app.get('/health', (_req, res) => {
+    // Trả về success, uptime, trạng thái kết nối MongoDB và thông tin Firebase
     res.json({
       success: true,
       data: {
@@ -43,17 +48,21 @@ export function createApp() {
   // Phục vụ file ảnh đã upload (ổn định theo thư mục backend, không phụ thuộc cwd).
   app.use('/uploads', express.static(path.resolve(__dirname, '../uploads'), { maxAge: '7d' }));
 
+  // Guard xác thực bắt buộc cho toàn bộ API dưới /api/v1
   app.use('/api/v1', authMiddleware);
-  app.use('/api/v1/users', usersRouter);
-  app.use('/api/v1/medications', medicationsRouter);
-  app.use('/api/v1/doses', dosesRouter);
-  app.use('/api/v1/history', historyRouter);
-  app.use('/api/v1/health-logs', healthLogsRouter);
-  app.use('/api/v1/notifications', notificationsRouter);
-  app.use('/api/v1/uploads', uploadsRouter);
-  app.use('/api/v1/family', familyRouter);
-  app.use('/api/v1/admin', adminRouter);
+  // Các router nghiệp vụ được gắn dưới tiền tố /api/v1
+  app.use('/api/v1/users', usersRouter); // Quản lý người dùng/hồ sơ
+  app.use('/api/v1/medications', medicationsRouter); // Quản lý thuốc
+  app.use('/api/v1/doses', dosesRouter); // Quản lý liều uống thuốc
+  app.use('/api/v1/history', historyRouter); // Lịch sử uống thuốc/thông báo
+  app.use('/api/v1/health-logs', healthLogsRouter); // Nhật ký sức khỏe
+  app.use('/api/v1/notifications', notificationsRouter); // Thông báo và cài đặt nhắc nhở
+  app.use('/api/v1/uploads', uploadsRouter); // Upload ảnh thuốc
+  app.use('/api/v1/family', familyRouter); // Người thân / mời người thân
+  app.use('/api/v1/admin', adminRouter); // Chức năng quản trị
 
+  // Middleware bắt lỗi đặt cuối cùng để chuyển exception thành JSON lỗi
   app.use(errorHandler);
+  // Trả về app cho may_chu.ts gọi listen
   return app;
 }

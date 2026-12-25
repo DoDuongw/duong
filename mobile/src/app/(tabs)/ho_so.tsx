@@ -24,6 +24,7 @@ const MENU: MenuItem[] = [
   { icon: "settings-outline", title: "Cài đặt ứng dụng", subtitle: "Bảo mật, cỡ chữ và thông báo", route: "/cai_dat", tone: colors.warning, group: "settings" },
 ];
 
+// Component/H?m MenuRow: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function MenuRow({ item }: { item: MenuItem }) {
   return (
     <Pressable
@@ -43,6 +44,7 @@ function MenuRow({ item }: { item: MenuItem }) {
   );
 }
 
+// Component/H?m ProfileScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function ProfileScreen() {
   const { user, profile, isGuest, logout } = useAuth();
   const { width } = useWindowDimensions();

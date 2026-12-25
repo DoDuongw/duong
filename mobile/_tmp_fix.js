@@ -13,7 +13,8 @@ const html = <!doctype html>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Nhắc Thuốc" />
-    <!-- The \eact-native-web\ recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <!-- The \
+eact-native-web\ recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
       html,

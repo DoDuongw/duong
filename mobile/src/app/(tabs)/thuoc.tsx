@@ -19,6 +19,7 @@ const TAB_OPTIONS = [
   { value: "history", label: "Lịch sử" },
 ];
 
+// Component/H?m MedicationsScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function MedicationsScreen() {
   const { ownerId, isViewingOther, ownerName } = useOwnerView();
   const { width } = useWindowDimensions();

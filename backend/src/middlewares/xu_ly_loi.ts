@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { ApiError } from '../utils/loi';
 
+// H?m errorHandler: th?c hi?n nghi?p v? "errorHandler" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
   if (err instanceof ApiError) {
     res.status(err.status).json({
@@ -43,6 +44,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   });
 }
 
+// H?m ok: th?c hi?n nghi?p v? "ok" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function ok<T>(res: Response, data: T, status = 200): void {
   res.status(status).json({ success: true, data });
 }

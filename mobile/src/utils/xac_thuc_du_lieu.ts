@@ -1,5 +1,6 @@
 /** Kiểm tra đầu vào dùng chung cho form thuốc. */
 
+// H?m isValidTime: th?c hi?n "isValidTime" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isValidTime(value: string): boolean {
   const match = /^(\d{2}):(\d{2})$/.exec(value);
   if (!match) return false;
@@ -8,6 +9,7 @@ function isValidTime(value: string): boolean {
   return hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59;
 }
 
+// H?m isValidDate: th?c hi?n "isValidDate" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isValidDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [y, m, d] = value.split('-').map(Number);
@@ -15,6 +17,7 @@ function isValidDate(value: string): boolean {
   return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
 }
 
+// H?m isEndAfterStart: th?c hi?n "isEndAfterStart" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isEndAfterStart(start: string, end: string): boolean {
   return end >= start;
 }
@@ -26,6 +29,7 @@ export interface MedicationFormInput {
   endDate?: string;
 }
 
+// H?m validateMedicationForm: th?c hi?n "validateMedicationForm" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function validateMedicationForm(input: MedicationFormInput): Record<string, string> {
   const errors: Record<string, string> = {};
 

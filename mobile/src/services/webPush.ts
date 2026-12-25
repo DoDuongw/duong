@@ -13,10 +13,12 @@ export async function registerWebPush(_options: WebPushOptions = {}): Promise<We
   };
 }
 
+// H?m disableWebPush: th?c hi?n "disableWebPush" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function disableWebPush(): Promise<void> {
   // Không có gì cần làm trên native.
 }
 
+// H?m getCurrentWebPushToken: th?c hi?n "getCurrentWebPushToken" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getCurrentWebPushToken(): string | null {
   return null;
 }

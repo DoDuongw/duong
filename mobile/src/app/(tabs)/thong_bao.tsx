@@ -21,6 +21,7 @@ const KIND_META: Record<string, { icon: keyof typeof Ionicons.glyphMap; label: s
   sync: { icon: "sync-outline", label: "Đồng bộ", tone: colors.muted },
 };
 
+// Component/H?m errorLabel: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function errorLabel(error: string | null): string {
   if (!error) return "Chưa gửi được";
   if (error === "no_active_device") return "Chưa có thiết bị nhận thông báo";
@@ -30,6 +31,7 @@ function errorLabel(error: string | null): string {
   return error;
 }
 
+// Component/H?m NotificationsScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function NotificationsScreen() {
   const { timezone } = useAuth();
   const { width } = useWindowDimensions();

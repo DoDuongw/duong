@@ -18,7 +18,9 @@ import { Button, Text } from "../../components";
 import { colors, radius } from "../../theme";
 import { useAuth } from "../../hooks/useXacThuc";
 import {
+  answerHealthLog,
   confirmDose,
+  getHealthLogs,
   getTodayDoses,
   newClientRequestId,
 } from "../../services/diem_cuoi";
@@ -26,7 +28,8 @@ import {
   enablePushNotifications,
   getCurrentPushToken,
 } from "../../services/thong_bao";
-import type { DoseWithMedication, TodayDoses } from "../../types";
+import type { DoseWithMedication, HealthAnswer, HealthLogItem, TodayDoses } from "../../types";
+import { WELLNESS_ANSWER_OPTIONS } from "../../utils/suc_khoe";
 import {
   BUOI_ICON,
   BUOI_LABEL,
@@ -40,6 +43,7 @@ import { scheduleLocalWellnessCheck } from "../../services/nhac_cuc_bo";
 type Period = (typeof BUOIS)[number];
 type IconName = keyof typeof Ionicons.glyphMap;
 
+// doseLabel: đổi mã trạng thái liều sang nhãn tiếng Việt cho thẻ trạng thái.
 function doseLabel(status: string) {
   switch (status) {
     case "confirmed": return "Đã uống";
@@ -52,6 +56,7 @@ function doseLabel(status: string) {
   }
 }
 
+// statusPalette: chọn màu nền/chữ cho nhãn trạng thái (đã uống, bỏ lỡ, quá giờ, chưa uống).
 function statusPalette(status: string) {
   if (status === "confirmed") {
     return { backgroundColor: colors.successSoft, color: colors.success };
@@ -66,6 +71,7 @@ function statusPalette(status: string) {
 }
 
 
+// MetricCard: ô thống kê số liệu hôm nay (đã uống / còn lại / tổng liều) theo tông màu.
 function MetricCard({
   icon,
   value,
@@ -94,6 +100,7 @@ function MetricCard({
   );
 }
 
+// QuickLink: lối tắt điều hướng tới lịch, thuốc, người thân, nhật ký sức khỏe (trigger: bấm, kết quả: router.push).
 function QuickLink({
   icon,
   iconFamily = "ionicons",
@@ -126,6 +133,7 @@ function QuickLink({
   );
 }
 
+// DoseRow: một dòng liều thuốc, hiện giờ theo múi giờ người dùng và trạng thái; bấm mở chi tiết liều.
 function DoseRow({
   dose,
   timezone,
@@ -170,6 +178,7 @@ function DoseRow({
   );
 }
 
+// Component/H?m HomeScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function HomeScreen() {
   const { profile, timezone } = useAuth();
   const { width } = useWindowDimensions();
@@ -183,11 +192,20 @@ export default function HomeScreen() {
   const [pushEnabled, setPushEnabled] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
   const [pushHint, setPushHint] = useState<string | null>(null);
+  // Hỏi thăm sức khỏe đang chờ trả lời: hiện thẻ chọn tình trạng ngay trong app khi có push hỏi thăm.
+  const [pendingWellness, setPendingWellness] = useState<HealthLogItem | null>(null);
+  const [wellnessBusy, setWellnessBusy] = useState(false);
 
   const load = useCallback(async () => {
     try {
-      const result = await getTodayDoses();
+      const [result, logsResult] = await Promise.all([
+        getTodayDoses(),
+        getHealthLogs({ page: 1, pageSize: 5 }).catch(() => null),
+      ]);
       setData(result);
+      // Lấy lần hỏi thăm gần nhất chưa trả lời để hiển thị thẻ chọn tình trạng trên trang chủ.
+      const pending = logsResult?.items?.find((x) => !x.cau_tra_loi) || null;
+      setPendingWellness(pending);
     } catch {
       setData(null);
     } finally {
@@ -237,6 +255,12 @@ export default function HomeScreen() {
   const total = stats.total;
   const percent = total === 0 ? 0 : Math.min(100, Math.round((taken / total) * 100));
 
+  // Tiến độ liệu trình trả về từ GET /doses/today — hiển thị ngay trên trang chủ
+  const progressList = data?.lieu_trinh || [];
+  const overallCourseLabel = progressList.length > 0
+    ? `Bắt đầu từ ${progressList.reduce((min, p) => (p.ngay_bat_dau < min ? p.ngay_bat_dau : min), progressList[0].ngay_bat_dau)} · Đang theo dõi ${progressList.length} thuốc`
+    : "";
+
   const displayName = profile?.ho_ten?.trim() || "bạn";
   const initial = displayName.charAt(0).toUpperCase();
   const dateLabel = new Date().toLocaleDateString("vi-VN", {
@@ -270,6 +294,21 @@ export default function HomeScreen() {
       Alert.alert("Không thể xác nhận", error?.message || "Vui lòng thử lại.");
     } finally {
       setActing(false);
+    }
+  }
+
+  // Trả lời nhanh hỏi thăm sức khỏe ngay trên trang chủ rồi ẩn thẻ.
+  async function handleAnswerWellness(answer: HealthAnswer) {
+    if (!pendingWellness || wellnessBusy) return;
+    try {
+      setWellnessBusy(true);
+      await answerHealthLog(pendingWellness.id, { cau_tra_loi: answer });
+      setPendingWellness(null);
+      Alert.alert("Đã ghi nhận", `Tình trạng sức khỏe: ${WELLNESS_ANSWER_OPTIONS.find((o) => o.value === answer)?.label ?? answer}`);
+    } catch (e: any) {
+      Alert.alert("Không thể lưu", e?.message || "Vui lòng thử lại.");
+    } finally {
+      setWellnessBusy(false);
     }
   }
 
@@ -343,6 +382,79 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        {/* Hỏi thăm sức khỏe: hiện ngay trong app khi có câu hỏi sau khi uống thuốc đang chờ trả lời */}
+        {pendingWellness ? (
+          <View style={styles.wellnessCard}>
+            <View style={styles.wellnessHeader}>
+              <View style={styles.wellnessIcon}>
+                <Ionicons name="heart" size={20} color={colors.success} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.wellnessTitle}>Hỏi thăm sức khỏe</Text>
+                <Text style={styles.wellnessSubtitle}>
+                  {pendingWellness.ten_thuoc
+                    ? `Sau khi uống ${pendingWellness.ten_thuoc} · ${formatTime(pendingWellness.thoi_gian_xac_nhan || pendingWellness.thoi_gian_hoi, timezone)}`
+                    : formatTime(pendingWellness.thoi_gian_hoi, timezone)}
+                </Text>
+              </View>
+            </View>
+            <Text style={styles.wellnessQuestion}>{pendingWellness.cau_hoi}</Text>
+            <Text style={styles.wellnessHint}>Chọn tình trạng của bạn:</Text>
+            <View style={styles.wellnessOptions}>
+              {WELLNESS_ANSWER_OPTIONS.map((opt) => (
+                <Pressable
+                  key={opt.value}
+                  disabled={wellnessBusy}
+                  onPress={() => void handleAnswerWellness(opt.value)}
+                  style={({ pressed }) => [
+                    styles.wellnessOption,
+                    { backgroundColor: opt.bg, borderColor: opt.color },
+                    pressed && { opacity: 0.75 },
+                    wellnessBusy && { opacity: 0.6 },
+                  ]}
+                  accessibilityRole="button"
+                  accessibilityLabel={opt.label}
+                >
+                  <Text style={[styles.wellnessOptionText, { color: opt.color }]}>{opt.label}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <Pressable onPress={() => router.push("/nhat_ky_suc_khoe" as any)} style={styles.wellnessLink}>
+              <Text style={styles.wellnessLinkText}>Xem nhật ký sức khỏe</Text>
+              <Ionicons name="chevron-forward" size={16} color={colors.primary} />
+            </Pressable>
+          </View>
+        ) : null}
+
+        {/* Tiến độ liệu trình: xem nhanh đang dùng thuốc ngày thứ mấy / đã dùng bao lâu mà không cần vào lịch sử */}
+        {progressList.length > 0 ? (
+          <View style={styles.courseCard}>
+            <View style={styles.courseHeader}>
+              <View style={styles.courseIcon}>
+                <Ionicons name="medkit-outline" size={20} color={colors.primary} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.courseTitle}>Tiến độ liệu trình</Text>
+                <Text style={styles.courseSubtitle}>
+                  {overallCourseLabel}
+                </Text>
+              </View>
+            </View>
+            {progressList.slice(0, 4).map((item) => (
+              <View key={item.thuoc_id} style={styles.courseRow}>
+                <Text style={styles.courseMedName} numberOfLines={1}>{item.ten_thuoc}</Text>
+                <Text style={styles.courseBadge}>{item.nhan}</Text>
+                <Text style={styles.courseDays}>
+                  Đã dùng {item.so_ngay_da_dung} ngày{item.con_lai_ngay !== null ? ` · Còn ${item.con_lai_ngay} ngày` : ""}
+                </Text>
+              </View>
+            ))}
+            {progressList.length > 4 ? (
+              <Text style={styles.courseMore}>…và {progressList.length - 4} thuốc khác</Text>
+            ) : null}
+          </View>
+        ) : null}
+
         {isWeb && !pushEnabled ? (
           <View style={styles.pushCard}>
             <View style={styles.pushIcon}>
@@ -400,6 +512,9 @@ export default function HomeScreen() {
                   <View style={styles.medicineCopy}>
                     <Text style={styles.medicineName}>{next.ten_thuoc || "Thuốc"}</Text>
                     <Text style={styles.medicineDose}>{next.lieu_luong || "1 liều"}</Text>
+                    {next.lieu_trinh?.nhan ? (
+                      <Text style={styles.courseBadgeInline}>{next.lieu_trinh.nhan}</Text>
+                    ) : null}
                     {next.huong_dan ? (
                       <Text style={styles.medicineInstruction}>{next.huong_dan}</Text>
                     ) : null}
@@ -1084,4 +1199,83 @@ const styles = StyleSheet.create({
   },
   careNoteTitle: { color: colors.primaryDark, fontSize: 17, fontWeight: "900" },
   careNoteText: { color: colors.muted, fontSize: 15, lineHeight: 26, marginTop: 5 },
+
+  wellnessCard: {
+    backgroundColor: "#F3FBF7",
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "#CFE8D9",
+    padding: 16,
+    marginBottom: 16,
+  },
+  wellnessHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
+  wellnessIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.successSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  wellnessTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  wellnessSubtitle: { color: colors.muted, fontSize: 12, marginTop: 2 },
+  wellnessQuestion: { color: colors.text, fontSize: 14, lineHeight: 21, marginBottom: 10 },
+  wellnessHint: { color: colors.muted, fontSize: 12, fontWeight: "700", marginBottom: 8 },
+  wellnessOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  wellnessOption: {
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  wellnessOptionText: { fontSize: 13, fontWeight: "800" },
+  wellnessLink: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 12, alignSelf: "flex-start" },
+  wellnessLinkText: { color: colors.primary, fontSize: 13, fontWeight: "800" },
+
+  courseCard: {
+    backgroundColor: colors.surface,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 16,
+    marginBottom: 16,
+  },
+  courseHeader: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 10 },
+  courseIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.primarySoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  courseTitle: { color: colors.text, fontSize: 16, fontWeight: "900" },
+  courseSubtitle: { color: colors.muted, fontSize: 12, marginTop: 2 },
+  courseRow: {
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 8,
+  },
+  courseMedName: { color: colors.text, fontSize: 14, fontWeight: "800", flex: 1 },
+  courseBadge: {
+    color: colors.primary,
+    backgroundColor: colors.primarySoft,
+    borderRadius: 10,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    fontSize: 12,
+    fontWeight: "800",
+  },
+  courseBadgeInline: {
+    color: colors.primary,
+    fontSize: 12,
+    fontWeight: "800",
+    marginTop: 4,
+  },
+  courseDays: { color: colors.muted, fontSize: 12, width: "100%" },
+  courseMore: { color: colors.muted, fontSize: 12, marginTop: 6 },
 });

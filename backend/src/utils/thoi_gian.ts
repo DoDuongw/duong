@@ -1,7 +1,9 @@
+// H?m todayLocal: th?c hi?n nghi?p v? "todayLocal" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function todayLocal(tz: string): string {
   return localYmd(new Date(), tz);
 }
 
+// H?m isSameLocalDay: th?c hi?n nghi?p v? "isSameLocalDay" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function isSameLocalDay(a: Date, tz: string): boolean {
   return localYmd(new Date(), tz) === localYmd(a, tz);
 }
@@ -21,10 +23,12 @@ export function isSameLocalDayAs(a: Date, b: Date, tz: string): boolean {
   return localYmd(a, tz) === localYmd(b, tz);
 }
 
+// H?m addMinutes: th?c hi?n nghi?p v? "addMinutes" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function addMinutes(date: Date, minutes: number): Date {
   return new Date(date.getTime() + minutes * 60_000);
 }
 
+// H?m shiftYmd: th?c hi?n nghi?p v? "shiftYmd" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function shiftYmd(ymd: string, days: number): string {
   const [y, m, d] = ymd.split('-').map(Number);
   const shifted = new Date(Date.UTC(y, m - 1, d + days));

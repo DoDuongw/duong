@@ -10,6 +10,7 @@ const envSchema = z.object({
   FIREBASE_PRIVATE_KEY: z.string().optional(),
   /** Cách 2: đường dẫn file JSON service account (ưu tiên hơn 3 biến rời) */
   FIREBASE_SERVICE_ACCOUNT_PATH: z.string().optional(),
+  // Bật cron mặc định, chỉ tắt khi biến môi trường bằng đúng 'false'
   ENABLE_CRON: z
     .string()
     .transform((v) => v !== 'false')
@@ -24,6 +25,7 @@ const envSchema = z.object({
   // Email (Nodemailer) - dùng để gửi mail xác minh/đặt lại mật khẩu bằng mẫu HTML riêng.
   SMTP_HOST: z.string().optional(),
   SMTP_PORT: z.coerce.number().optional(),
+  // Chuyển chuỗi 'true' thành boolean bật TLS cho SMTP
   SMTP_SECURE: z
     .string()
     .transform((v) => v === 'true')

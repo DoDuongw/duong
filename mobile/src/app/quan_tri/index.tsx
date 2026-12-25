@@ -128,18 +128,21 @@ const NOTIFICATION_ERROR_LABEL: Record<string, string> = {
 /* Hàm tiện ích                                                        */
 /* ------------------------------------------------------------------ */
 
+// Component/H?m formatDateTime: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function formatDateTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
   return date.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
 }
 
+// Component/H?m formatTime: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function formatTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
   return date.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
 }
 
+// Component/H?m dayLabel: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function dayLabel(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "Không rõ ngày";
@@ -152,10 +155,12 @@ function dayLabel(iso: string): string {
   return date.toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit" });
 }
 
+// Component/H?m displayName: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function displayName(user: Pick<AdminUserItem, "ho_ten" | "so_dien_thoai" | "id">): string {
   return user.ho_ten?.trim() || user.so_dien_thoai || `Người dùng ${user.id.slice(-6)}`;
 }
 
+// Component/H?m initials: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "?";
@@ -164,20 +169,24 @@ function initials(name: string): string {
   return (first + last).toUpperCase();
 }
 
+// Component/H?m errorMessage: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function errorMessage(err: any): string {
   if (err?.status === 403) return "Tài khoản của bạn không có quyền thực hiện thao tác này.";
   return err?.message || "Không tải được dữ liệu. Kiểm tra kết nối mạng rồi thử lại.";
 }
 
+// Component/H?m ratio: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function ratio(part: number, total: number): number | null {
   return total > 0 ? Math.min(1, part / total) : null;
 }
 
+// Component/H?m percent: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function percent(value: number | null): string {
   return value === null ? "—" : `${Math.round(value * 100)}%`;
 }
 
 
+// Component/H?m toneColors: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function toneColors(tone: Tone) {
   switch (tone) {
     case "danger": return { border: "#fecaca", bg: "#fff5f5", value: "#b91c1c", solid: "#dc2626" };
@@ -192,6 +201,7 @@ function toneColors(tone: Tone) {
 /* Màn hình chính                                                      */
 /* ------------------------------------------------------------------ */
 
+// Component/H?m AdminScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function AdminScreen() {
   const navigation = useNavigation();
   const { width: screenWidth } = useWindowDimensions();
@@ -789,6 +799,7 @@ export default function AdminScreen() {
 /* Thành phần con                                                      */
 /* ------------------------------------------------------------------ */
 
+// Component/H?m Panel: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function Panel({ title, icon, iconFamily = "ionicons", right, children, style }: { title: string; icon?: any; iconFamily?: "ionicons" | "material"; right?: ReactNode; children: ReactNode; style?: any }) {
   const IconComp = iconFamily === "material" ? MaterialCommunityIcons : Ionicons;
   return (
@@ -803,6 +814,7 @@ function Panel({ title, icon, iconFamily = "ionicons", right, children, style }:
   );
 }
 
+// Component/H?m KpiLine: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function KpiLine({ icon, iconFamily = "ionicons", label, value, tone = "neutral", onPress }: { icon: any; iconFamily?: "ionicons" | "material"; label: string; value: number; tone?: Tone; onPress?: () => void }) {
   const t = toneColors(tone);
   const IconComp = iconFamily === "material" ? MaterialCommunityIcons : Ionicons;
@@ -823,6 +835,7 @@ function KpiLine({ icon, iconFamily = "ionicons", label, value, tone = "neutral"
   );
 }
 
+// Component/H?m ProgressBar: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function ProgressBar({ rate, height, forceTone }: { rate: number | null; height: number; forceTone?: Tone }) {
   const t = toneColors(forceTone ?? "neutral");
   return (
@@ -832,6 +845,7 @@ function ProgressBar({ rate, height, forceTone }: { rate: number | null; height:
   );
 }
 
+// Component/H?m Legend: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function Legend({ color, label }: { color: string; label: string }) {
   return (
     <View style={styles.legend}>
@@ -841,6 +855,7 @@ function Legend({ color, label }: { color: string; label: string }) {
   );
 }
 
+// Component/H?m Chip: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function Chip({ label, count, active, onPress, icon }: { label: string; count?: number; active: boolean; onPress: () => void; icon?: IconName }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: active }} style={[styles.chip, active && styles.chipActive]}>
@@ -851,6 +866,7 @@ function Chip({ label, count, active, onPress, icon }: { label: string; count?: 
   );
 }
 
+// Component/H?m Badge: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function Badge({ text, tone }: { text: string; tone: Tone }) {
   const t = toneColors(tone);
   return (
@@ -860,6 +876,7 @@ function Badge({ text, tone }: { text: string; tone: Tone }) {
   );
 }
 
+// Component/H?m EmptyBox: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function EmptyBox({ title, hint }: { title: string; hint?: string }) {
   return (
     <View style={styles.emptyBox}>
@@ -869,6 +886,7 @@ function EmptyBox({ title, hint }: { title: string; hint?: string }) {
   );
 }
 
+// Component/H?m AuditRow: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function AuditRow({ item, last }: { item: AdminAuditItem; last: boolean }) {
   const t = toneColors(ACTION_TONE[item.hanh_dong] ?? "primary");
   return (
@@ -891,6 +909,7 @@ function AuditRow({ item, last }: { item: AdminAuditItem; last: boolean }) {
   );
 }
 
+// Component/H?m DetailRow: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.detailRow}>
@@ -900,6 +919,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+// Component/H?m Metric: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function Metric({ label, value, width }: { label: string; value: number; width: string }) {
   return (
     <View style={[styles.metric, { width: width as any }]}>
@@ -909,6 +929,7 @@ function Metric({ label, value, width }: { label: string; value: number; width: 
   );
 }
 
+// Component/H?m UserCard: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function UserCard({
   u, width, metricWidth, isSelf, isAdmin, expanded, onToggle, onLock, onRole, onDelete,
 }: {
@@ -971,6 +992,7 @@ function UserCard({
   );
 }
 
+// Component/H?m SimpleModal: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function SimpleModal({ visible, title, onClose, children }: { visible: boolean; title: string; onClose: () => void; children: ReactNode }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>

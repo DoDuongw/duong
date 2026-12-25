@@ -10,14 +10,17 @@ const MINUTES = Array.from({ length: 60 }, (_, index) => String(index).padStart(
 const WHEEL_ITEM_HEIGHT = 44;
 const WHEEL_VISIBLE_ROWS = 5;
 
+// Component/H?m clamp: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
+// Component/H?m pad2: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function pad2(n: number) {
   return String(n).padStart(2, "0");
 }
 
+// Component/H?m normalizeTimeInput: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function normalizeTimeInput(value: string): string {
   const raw = (value || "").trim();
   if (!raw) return "";
@@ -28,6 +31,7 @@ function normalizeTimeInput(value: string): string {
   return pad2(hour) + ":" + pad2(minute);
 }
 
+// Component/H?m parseTime: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function parseTime(value: string): { hour: number; minute: number } {
   const normalized = normalizeTimeInput(value);
   const match = normalized.match(/^(\d{2}):(\d{2})$/);
@@ -42,6 +46,7 @@ type TimeWheelProps = {
   onSelect: (value: string) => void;
 };
 
+// Component/H?m TimeWheel: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function TimeWheel({ label, values, selected, onSelect }: TimeWheelProps) {
   const scrollRef = useRef<ScrollView>(null);
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -138,6 +143,7 @@ function TimeWheel({ label, values, selected, onSelect }: TimeWheelProps) {
   );
 }
 
+// Component/H?m TimeField: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function TimeField({
   label,
   value,

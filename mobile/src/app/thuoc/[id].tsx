@@ -13,8 +13,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import { Card, Button, DateField, Input, StateView, Text, TimeField } from '../../components';
+import { Card, Button, DateField, Input, PresetChips, StateView, Text, TimeField } from '../../components';
 import { colors, spacing, typography } from '../../theme';
+import { DURATION_PRESETS, TIME_PRESETS, durationPresetRange } from '../../utils/goi_y_lich_trinh';
 import {
   addSchedule,
   getMedication,
@@ -32,6 +33,7 @@ interface TimeEntry {
   time: string;
 }
 
+// Component/H?m MedicationDetailScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function MedicationDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const medId = typeof id === 'string' ? id : Array.isArray(id) ? id[0] : '';
@@ -117,6 +119,31 @@ export default function MedicationDetailScreen() {
 
   function updateTime(index: number, value: string) {
     setTimes((prev) => prev.map((t, i) => (i === index ? { ...t, time: value } : t)));
+  }
+
+  // applyDurationPreset: gợi ý 1 tuần / 2 tuần / 1 tháng / 3 tháng / không hạn → tự điền ngày bắt đầu – kết thúc.
+  function applyDurationPreset(index: number) {
+    const days = DURATION_PRESETS[index]?.days ?? null;
+    const range = durationPresetRange(days, startDate);
+    setStartDate(range.startDate);
+    setEndDate(range.endDate);
+    setErrors((prev) => ({ ...prev, startDate: '', endDate: '' }));
+  }
+
+  // applyTimePreset: gợi ý lịch khung giờ có sẵn; giữ lại id lịch cũ nếu giờ trùng để không tạo lại không cần thiết.
+  function applyTimePreset(index: number) {
+    const preset = TIME_PRESETS[index];
+    if (!preset) return;
+    newKeyRef.current += 1;
+    setTimes(
+      preset.times.map((time, i) => {
+        const existing = originalTimes.find((o) => o.time === time);
+        return existing
+          ? { key: existing.id, id: existing.id, time }
+          : { key: `new-${newKeyRef.current}-${i}`, time };
+      }),
+    );
+    setErrors((prev) => ({ ...prev, times: '' }));
   }
 
   function addTime() {
@@ -228,6 +255,15 @@ export default function MedicationDetailScreen() {
   if (error || !med) return <StateView state="error" message={error || 'Không tìm thấy thuốc'} onRetry={load} />;
 
   const isActive = med.trang_thai === 'active';
+  // Đánh dấu nút gợi ý đang khớp với lịch/ngày hiện tại.
+  const selectedTimeIndex = TIME_PRESETS.findIndex(
+    (p) =>
+      p.times.length === times.length &&
+      p.times.every((t, i) => times[i]?.time.trim() === t),
+  );
+  const selectedDurationIndex = DURATION_PRESETS.findIndex((p) =>
+    p.days === null ? !endDate.trim() : endDate.trim() === durationPresetRange(p.days, startDate).endDate,
+  );
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
@@ -321,6 +357,13 @@ export default function MedicationDetailScreen() {
                 <Text style={styles.sectionSubtitle}>Các giờ nhắc thuốc đã thiết lập</Text>
               </View>
             </View>
+            <PresetChips
+              label="Gợi ý khung giờ uống (chọn nhanh để set sẵn lịch)"
+              items={TIME_PRESETS}
+              selectedIndex={selectedTimeIndex}
+              onSelect={applyTimePreset}
+              disabled={!isActive}
+            />
             <View style={styles.timesHeader}>
               <Text style={styles.sectionTitle}>Giờ uống trong ngày</Text>
             </View>
@@ -360,6 +403,13 @@ export default function MedicationDetailScreen() {
                 <Text style={styles.sectionSubtitle}>Ngày bắt đầu và ngày kết thúc</Text>
               </View>
             </View>
+            <PresetChips
+              label="Gợi ý thời hạn liệu trình (tự điền ngày bắt đầu – kết thúc)"
+              items={DURATION_PRESETS}
+              selectedIndex={selectedDurationIndex}
+              onSelect={applyDurationPreset}
+              disabled={!isActive}
+            />
             <DateField
               label="Ngày bắt đầu *"
               value={startDate}

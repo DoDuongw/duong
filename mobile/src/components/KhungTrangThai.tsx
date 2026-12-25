@@ -11,6 +11,7 @@ interface StateViewProps {
   onRetry?: () => void;
 }
 
+// StateView: khung hiển thị trạng thái loading/error/empty theo các props state, message, hint, emptyIcon, onRetry.
 export function StateView({
   state,
   message,
@@ -18,6 +19,7 @@ export function StateView({
   emptyIcon,
   onRetry,
 }: StateViewProps) {
+  // Đang tải: hiển thị vòng xoay kèm lời nhắn chờ.
   if (state === 'loading') {
     return (
       <View style={styles.center}>
@@ -30,6 +32,7 @@ export function StateView({
     );
   }
 
+  // Có lỗi: hiện biểu tượng "!", message/hint và nút Thử tải lại nếu có onRetry.
   if (state === 'error') {
     return (
       <View style={styles.center}>
@@ -48,6 +51,7 @@ export function StateView({
     );
   }
 
+  // Không có dữ liệu: hiện icon (mặc định 🌿) và lời nhắn message/hint.
   if (state === 'empty') {
     return (
       <View style={styles.center}>
@@ -60,6 +64,7 @@ export function StateView({
     );
   }
 
+  // Trạng thái không khớp thì không render gì.
   return null;
 }
 

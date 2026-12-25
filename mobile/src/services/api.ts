@@ -33,6 +33,7 @@ http.interceptors.request.use(async (config) => {
   return config;
 });
 
+// H?m apiFetch: th?c hi?n "apiFetch" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function apiFetch<T>(path: string, options: { method?: AxiosRequestConfig["method"]; body?: unknown } = {}): Promise<T> {
   const { method = "GET", body } = options;
   try {

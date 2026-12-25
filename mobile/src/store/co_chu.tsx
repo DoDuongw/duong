@@ -13,6 +13,7 @@ const FontScaleContext = createContext<FontScaleContextValue>({
   setScale: async () => {},
 });
 
+// Component/H?m FontScaleProvider: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function FontScaleProvider({ children }: { children: React.ReactNode }) {
   const [scale, setScaleState] = useState<FontScale>('md');
 
@@ -33,6 +34,7 @@ export function FontScaleProvider({ children }: { children: React.ReactNode }) {
   return <FontScaleContext.Provider value={value}>{children}</FontScaleContext.Provider>;
 }
 
+// Component/H?m useFontScale: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function useFontScale() {
   return useContext(FontScaleContext);
 }

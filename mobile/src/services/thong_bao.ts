@@ -91,6 +91,7 @@ function isExpoGoClient(): boolean {
   return c?.appOwnership === 'expo' || !!c?.expoVersion || !!c?.expoGoConfig;
 }
 
+// H?m notificationsGranted: th?c hi?n "notificationsGranted" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function notificationsGranted(status: Notifications.NotificationPermissionsStatus): boolean {
   // Trên iOS, `status.status` có thể là "granted" nhưng quyền thật nằm ở `ios.status`.
   const iosStatus = status.ios?.status;
@@ -99,6 +100,7 @@ function notificationsGranted(status: Notifications.NotificationPermissionsStatu
   return Number(iosStatus) >= 2;
 }
 
+// H?m getPushTokenAsync: th?c hi?n "getPushTokenAsync" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 async function getPushTokenAsync(): Promise<TokenAttempt> {
   // `expo-notifications` không hỗ trợ web; dùng Firebase Web Push thay thế.
   if (Platform.OS === 'web') {
@@ -205,6 +207,7 @@ export async function enablePushNotifications(
   return { token, platform, message };
 }
 
+// H?m registerDevicePushToken: th?c hi?n "registerDevicePushToken" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export async function registerDevicePushToken(): Promise<void> {
   try {
     // Không tự bật hộp thoại quyền trên web; chỉ đăng ký nếu người dùng đã cấp quyền.

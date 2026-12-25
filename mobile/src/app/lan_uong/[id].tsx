@@ -11,6 +11,7 @@ import type { Dose, DoseWithMedication } from '../../types';
 import { formatDateTime } from '../../utils/ngay_gio';
 import { DOSE_STATUS_ICON, DOSE_STATUS_LABEL, isFinal } from '../../utils/trang_thai_lieu';
 
+// Component/H?m DoseDetailScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function DoseDetailScreen() {
   const { id, action, returnTo } = useLocalSearchParams<{ id: string; action?: string; returnTo?: string }>();
   const doseId = typeof id === 'string' ? id : Array.isArray(id) ? id[0] : '';
@@ -128,6 +129,11 @@ export default function DoseDetailScreen() {
             <View style={styles.heroMedicineCopy}>
               <Text style={styles.medName}>{dose.ten_thuoc ?? "(thuốc đã xóa)"}</Text>
               <Text style={styles.heroDoseText}>{dose.lieu_luong || "Liều dùng theo lịch"}</Text>
+              {dose.lieu_trinh?.nhan ? (
+                <Text style={styles.courseBadge}>
+                  {dose.lieu_trinh.nhan} · Đã dùng {dose.lieu_trinh.so_ngay_da_dung} ngày
+                </Text>
+              ) : null}
             </View>
           </View>
           <View style={styles.timeHero}>
@@ -276,6 +282,17 @@ const styles = StyleSheet.create({
   heroMedicineCopy: { flex: 1 },
   medName: { color: "#FFFFFF", fontSize: 26, lineHeight: 34, fontWeight: "900" },
   heroDoseText: { color: "#E6F1EA", fontSize: 16, lineHeight: 22, fontWeight: "700", marginTop: 6 },
+  courseBadge: {
+    alignSelf: "flex-start",
+    color: "#FFFFFF",
+    backgroundColor: "rgba(255,255,255,0.18)",
+    borderRadius: 10,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    fontSize: 12,
+    fontWeight: "800",
+    marginTop: 8,
+  },
   timeHero: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 20, padding: 15, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.11)" },
   timeHeroIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: "rgba(255,255,255,0.13)", alignItems: "center", justifyContent: "center" },
   timeHeroCopy: { flex: 1 },

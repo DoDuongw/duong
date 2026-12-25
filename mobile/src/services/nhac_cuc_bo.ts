@@ -21,12 +21,14 @@ const CHANNEL_ID = 'med-reminders';
 const WELLNESS_CHANNEL_ID = 'med-wellness-v2';
 const WELLNESS_PREFIX = 'local-wellness-v3:';
 
+// H?m isLocalReminderMode: th?c hi?n "isLocalReminderMode" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function isLocalReminderMode(): boolean {
   if (Platform.OS === 'web') return false;
   const c = Constants as any;
   return c?.appOwnership === 'expo' || !!c?.expoVersion || !!c?.expoGoConfig;
 }
 
+// H?m isGranted: th?c hi?n "isGranted" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isGranted(status: Notifications.NotificationPermissionsStatus): boolean {
   const iosStatus = status.ios?.status;
   if (iosStatus == null) return status.status === 'granted';
@@ -45,6 +47,7 @@ export async function ensureLocalNotificationPermission(): Promise<boolean> {
   return isGranted(requested);
 }
 
+// H?m reminderTimestamp: th?c hi?n "reminderTimestamp" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function reminderTimestamp(dose: DoseWithMedication): number | null {
   const raw = dose.trang_thai === 'snoozed' && dose.hoan_den ? dose.hoan_den : dose.thoi_gian_du_kien;
   if (!raw) return null;
@@ -52,6 +55,7 @@ function reminderTimestamp(dose: DoseWithMedication): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
+// H?m scheduleAt: th?c hi?n "scheduleAt" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 async function scheduleAt(opts: {
   identifier: string;
   date: Date;
@@ -85,6 +89,11 @@ async function scheduleAt(opts: {
   } catch {
     // Bỏ qua một mốc lỗi để không chặn các mốc còn lại.
   }
+}
+
+// progressSuffix: nhãn " • Ngày thứ X/Y" lấy từ GET /doses/today để thông báo cục bộ cũng có tiến độ liệu trình
+function progressSuffix(dose: DoseWithMedication): string {
+  return dose.lieu_trinh?.nhan ? ` • ${dose.lieu_trinh.nhan}` : '';
 }
 
 let lastSignature = '';
@@ -137,7 +146,7 @@ export async function scheduleDoseReminders(doses: DoseWithMedication[]): Promis
         identifier,
         date: new Date(when),
         title: '\u0110\u1ebfn gi\u1edd u\u1ed1ng thu\u1ed1c',
-        body: `${ten}${lieu}. M\u1edf \u1ee9ng d\u1ee5ng \u0111\u1ec3 x\u00e1c nh\u1eadn \u0111\u00e3 u\u1ed1ng thu\u1ed1c.`,
+        body: `${ten}${lieu}${progressSuffix(dose)}. M\u1edf \u1ee9ng d\u1ee5ng \u0111\u1ec3 x\u00e1c nh\u1eadn \u0111\u00e3 u\u1ed1ng thu\u1ed1c.`,
         data: { type: 'scheduled_reminder', doseId: dose.id, url: `/lan_uong/${dose.id}` },
       });
     }
@@ -169,18 +178,49 @@ export async function notifyRelativeAlertLocal(alert: {
   ten_thuoc: string;
   trang_thai: string;
   ly_do_khong_uong: string | null;
+  lieu_trinh?: string | null;
 }): Promise<boolean> {
   if (!isLocalReminderMode()) return false;
   const allowed = await ensureLocalNotificationPermission();
   if (!allowed) return false;
-  const cannotTake = alert.trang_thai === 'cannot_take';
-  const reason = cannotTake && alert.ly_do_khong_uong ? ` Lý do: ${alert.ly_do_khong_uong}.` : '';
+  // Phản ánh đúng trạng thái/lý do người dùng đã chọn, không gộp chung thành "không khỏe".
+  const reason = alert.ly_do_khong_uong?.trim() || '';
+  const progress = alert.lieu_trinh ? ` • ${alert.lieu_trinh}` : '';
+  let title: string;
+  let body: string;
+  switch (alert.trang_thai) {
+    case 'cannot_take':
+      title = 'Người thân không thể uống thuốc';
+      body = `${alert.ownerName} báo không thể uống ${alert.ten_thuoc}. Lý do: ${reason || 'Không nêu rõ'}${progress}`;
+      break;
+    case 'snoozed':
+      title = 'Người thân hẹn nhắc lại thuốc';
+      body = `${alert.ownerName} đã hẹn nhắc lại ${alert.ten_thuoc} nhưng chưa xác nhận đã uống.${progress}`;
+      break;
+    case 'overdue':
+      title = 'Người thân quá giờ uống thuốc';
+      body = `${alert.ownerName} chưa xác nhận đã uống ${alert.ten_thuoc} (đã quá giờ).${progress}`;
+      break;
+    case 'missed':
+      title = 'Người thân bỏ lỡ lần uống thuốc';
+      body = `${alert.ownerName} đã bỏ lỡ lần uống ${alert.ten_thuoc}.${progress}`;
+      break;
+    default:
+      title = 'Người thân chưa uống thuốc';
+      body = `${alert.ownerName} chưa uống thuốc ${alert.ten_thuoc}.${progress}`;
+  }
   await scheduleAt({
     identifier: `relative-alert:${alert.lan_uong_thuoc_id}:${alert.id}`,
     date: new Date(Date.now() + 1500),
-    title: cannotTake ? 'Ng\u01b0\u1eddi th\u00e2n kh\u00f4ng u\u1ed1ng \u0111\u01b0\u1ee3c thu\u1ed1c' : 'Ng\u01b0\u1eddi th\u00e2n ch\u01b0a u\u1ed1ng thu\u1ed1c',
-    body: `${alert.ownerName} - ${alert.ten_thuoc}.${reason}`,
-    data: { type: 'relative_alert', doseId: alert.lan_uong_thuoc_id, url: '/nguoi_than' },
+    title,
+    body,
+    data: {
+      type: 'relative_alert',
+      doseId: alert.lan_uong_thuoc_id,
+      trang_thai: alert.trang_thai,
+      ly_do_khong_uong: reason,
+      url: '/nguoi_than',
+    },
   });
   return true;
 }
@@ -219,7 +259,7 @@ export async function notifyDoseNowLocal(dose: DoseWithMedication): Promise<bool
     identifier: `${DOSE_PREFIX}now:${dose.id}`,
     date: new Date(Date.now() + 1000),
     title: '\u0110\u1ebfn gi\u1edd u\u1ed1ng thu\u1ed1c',
-    body: `${ten}${lieu}. H\u00e3y x\u00e1c nh\u1eadn \u0111\u00e3 u\u1ed1ng thu\u1ed1c.`,
+    body: `${ten}${lieu}${progressSuffix(dose)}. H\u00e3y x\u00e1c nh\u1eadn \u0111\u00e3 u\u1ed1ng thu\u1ed1c.`,
     data: { type: 'scheduled_reminder', doseId: dose.id, url: `/lan_uong/${dose.id}` },
   });
   return true;

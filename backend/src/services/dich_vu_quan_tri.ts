@@ -33,6 +33,7 @@ const MAX_PAGE_SIZE = 50;
 
 type UserWithTimestamps = UserDoc & { createdAt: Date; updatedAt: Date };
 
+// H?m escapeRegex: th?c hi?n nghi?p v? "escapeRegex" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function escapeRegex(input: string): string {
   return input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -236,6 +237,7 @@ export async function listAuditLogs(limit = 20): Promise<AdminAuditItem[]> {
   });
 }
 
+// H?m firebaseFailure: th?c hi?n nghi?p v? "firebaseFailure" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function firebaseFailure(action: string): never {
   throw serviceUnavailable(`Không kết nối được Firebase để ${action}. Kiểm tra FIREBASE_* trong backend/.env`);
 }

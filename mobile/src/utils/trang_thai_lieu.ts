@@ -28,10 +28,12 @@ export const COMMON_CANNOT_TAKE_REASONS = [
   'Bác sĩ yêu cầu tạm ngưng',
 ];
 
+// H?m isActionable: th?c hi?n "isActionable" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function isActionable(status: DoseStatus): boolean {
   return ACTIONABLE_STATUSES.includes(status);
 }
 
+// H?m isFinal: th?c hi?n "isFinal" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function isFinal(status: DoseStatus): boolean {
   return FINAL_STATUSES.includes(status);
 }
@@ -45,6 +47,7 @@ const UNCONFIRMED_BY_OWNER_STATUSES: DoseStatus[] = [
   'cannot_take',
 ];
 
+// H?m isUnconfirmedByOwner: th?c hi?n "isUnconfirmedByOwner" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function isUnconfirmedByOwner(status: DoseStatus): boolean {
   return UNCONFIRMED_BY_OWNER_STATUSES.includes(status);
 }
@@ -57,6 +60,7 @@ interface UnconfirmedFields {
   hoan_den?: string | null;
 }
 
+// H?m unconfirmedAlerts: th?c hi?n "unconfirmedAlerts" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function unconfirmedAlerts<T extends UnconfirmedFields>(
   doses: T[],
   now: Date = new Date(),
@@ -72,6 +76,7 @@ export function unconfirmedAlerts<T extends UnconfirmedFields>(
     .sort((a, b) => new Date(a.thoi_gian_du_kien).getTime() - new Date(b.thoi_gian_du_kien).getTime());
 }
 
+// H?m nextActionable: th?c hi?n "nextActionable" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function nextActionable<T extends { trang_thai: DoseStatus; thoi_gian_du_kien?: string }>(doses: T[] = []): T | null {
   const pending = doses.filter((d) => isActionable(d.trang_thai));
   if (pending.length === 0) return null;
@@ -89,6 +94,7 @@ interface DueFields {
   hoan_den?: string | null;
 }
 
+// H?m dueDoses: th?c hi?n "dueDoses" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function dueDoses<T extends DueFields>(doses: T[], now: Date = new Date()): T[] {
   const nowMs = now.getTime();
   return doses
@@ -102,6 +108,7 @@ function dueDoses<T extends DueFields>(doses: T[], now: Date = new Date()): T[] 
     .sort((a, b) => new Date(a.thoi_gian_du_kien).getTime() - new Date(b.thoi_gian_du_kien).getTime());
 }
 
+// H?m firstDueDose: th?c hi?n "firstDueDose" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function firstDueDose<T extends DueFields>(doses: T[], now: Date = new Date()): T | null {
   return dueDoses(doses, now)[0] ?? null;
 }

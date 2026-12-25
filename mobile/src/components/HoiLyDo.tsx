@@ -5,6 +5,7 @@ import { colors, spacing, typography, radius } from '../theme';
 import { COMMON_CANNOT_TAKE_REASONS } from '../utils/trang_thai_lieu';
 import { Button } from './Nut';
 
+// ReasonDialog: modal chọn/nhập lý do không uống thuốc, nhận title, visible, loading, error, onConfirm, onCancel.
 export function ReasonDialog({
   title,
   visible,
@@ -20,20 +21,42 @@ export function ReasonDialog({
   onConfirm: (reason: string) => void;
   onCancel: () => void;
 }) {
-  const [selected, setSelected] = useState<string>(COMMON_CANNOT_TAKE_REASONS[0]);
+  // Lý do chọn từ danh sách có sẵn, nội dung tự nhập và chế độ nhập lý do khác.
+  // Không chọn mặc định: bắt người dùng bấm đúng lý do thực tế để người thân nhận đúng thông tin.
+  const [selected, setSelected] = useState<string>('');
   const [custom, setCustom] = useState('');
   const [useCustom, setUseCustom] = useState(false);
+  // Lý do cuối cùng gửi lên: ưu tiên lý do tự nhập khi bật chế độ khác, rồi xóa khoảng trắng hai đầu.
   const reason = (useCustom ? custom : selected).trim();
 
+  // Xóa lựa chọn cũ khi đóng/xác nhận để lần mở sau luôn bắt người dùng chọn lại đúng lý do.
+  function reset() {
+    setSelected('');
+    setCustom('');
+    setUseCustom(false);
+  }
+  function handleCancel() {
+    reset();
+    onCancel();
+  }
+  function handleConfirm() {
+    const chosen = reason;
+    reset();
+    onConfirm(chosen);
+  }
+
+  // Không render gì khi modal đang ẩn.
   if (!visible) return null;
 
+  // Không cho đóng bằng nút Back khi đang gửi; danh sách radio + ô nhập tay + nút Hủy / Xác nhận.
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={loading ? undefined : onCancel}>
+    <Modal visible transparent animationType="fade" onRequestClose={loading ? undefined : handleCancel}>
       <View style={styles.overlay}>
         <View style={styles.panel}>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.label}>Chọn lý do</Text>
           <ScrollView style={{ maxHeight: 320 }}>
+            {/* Chọn một lý do có sẵn: tắt nhập tay và lưu lý do được chọn */}
             {COMMON_CANNOT_TAKE_REASONS.map((item) => {
               const checked = !useCustom && selected === item;
               return (
@@ -53,6 +76,7 @@ export function ReasonDialog({
                 </TouchableOpacity>
               );
             })}
+            {/* Chuyển sang chế độ tự nhập lý do */}
             <TouchableOpacity
               style={styles.option}
               onPress={() => setUseCustom(true)}
@@ -64,6 +88,7 @@ export function ReasonDialog({
               <Text style={styles.optionText}>Lý do khác</Text>
             </TouchableOpacity>
 
+            {/* Chỉ hiện ô nhập lý do tự do khi chọn "Lý do khác" */}
             {useCustom ? (
               <View style={{ marginTop: spacing.sm }}>
                 <Text style={styles.label}>Nhập lý do</Text>
@@ -80,13 +105,15 @@ export function ReasonDialog({
             ) : null}
           </ScrollView>
 
+          {/* Hiện lỗi gửi lý do nếu có */}
           {error ? <Text style={styles.error}>{error}</Text> : null}
 
+          {/* Xác nhận vô hiệu khi lý do rỗng hoặc đang gửi; bấm gọi onConfirm(reason) */}
           <View style={styles.actions}>
-            <Button variant="ghost" onPress={onCancel} disabled={loading} style={{ flex: 1 }}>
+            <Button variant="ghost" onPress={handleCancel} disabled={loading} style={{ flex: 1 }}>
               Hủy
             </Button>
-            <Button variant="danger" onPress={() => onConfirm(reason)} disabled={!reason || loading} loading={loading} style={{ flex: 1 }}>
+            <Button variant="danger" onPress={handleConfirm} disabled={!reason || loading} loading={loading} style={{ flex: 1 }}>
               Xác nhận
             </Button>
           </View>

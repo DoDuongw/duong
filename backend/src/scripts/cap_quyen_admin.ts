@@ -17,6 +17,7 @@ import { normalizePhone, phoneToInternalEmail } from '../utils/ho_so';
  */
 const ROLES: UserRole[] = ['user', 'manager', 'admin'];
 
+// H?m parseArgs: th?c hi?n nghi?p v? "parseArgs" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function parseArgs(args: string[]): { input: string; role: UserRole } | null {
   let input = '';
   let role: UserRole = 'admin';
@@ -40,6 +41,7 @@ function parseArgs(args: string[]): { input: string; role: UserRole } | null {
   return input ? { input, role } : null;
 }
 
+// H?m main: th?c hi?n nghi?p v? "main" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function main(): Promise<void> {
   const parsed = parseArgs(process.argv.slice(2));
   if (!parsed) {

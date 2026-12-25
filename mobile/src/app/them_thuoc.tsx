@@ -12,12 +12,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import { Card, Button, DateField, Input, Text, TimeField } from '../components';
+import { Card, Button, DateField, Input, PresetChips, Text, TimeField } from '../components';
 import { colors, spacing, typography } from '../theme';
 import { createMedication, uploadMedicationImage } from '../services/diem_cuoi';
 import { todayYmd } from '../utils/ngay_gio';
+import { DURATION_PRESETS, TIME_PRESETS, durationPresetRange } from '../utils/goi_y_lich_trinh';
 import { validateMedicationForm } from '../utils/xac_thuc_du_lieu';
 
+// MedicationNewScreen: form thêm thuốc mới (tên, liều, hướng dẫn, ảnh, ngày bắt đầu/kết thúc, nhiều giờ uống), validate rồi gọi POST /medications.
 export default function MedicationNewScreen() {
   const [name, setName] = useState('');
   const [imageUrl, setImageUrl] = useState('');
@@ -32,9 +34,11 @@ export default function MedicationNewScreen() {
   const [imageUploading, setImageUploading] = useState(false);
   const [imageError, setImageError] = useState('');
 
+  // pickAndUploadImage: xin quyền thư viện ảnh, chọn ảnh rồi tải lên POST /uploads/medication-image, lưu URL vào imageUrl; lỗi vào imageError.
   async function pickAndUploadImage() {
     setImageError('');
     try {
+      // Xin quyền truy cập thư viện ảnh; nếu bị từ chối thì báo lỗi và dừng.
       const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (!perm.granted) {
         setImageError('Cần quyền truy cập thư viện ảnh để chọn ảnh thuốc.');
@@ -49,6 +53,7 @@ export default function MedicationNewScreen() {
       if (result.canceled || !result.assets?.[0]?.uri) return;
       setImageUploading(true);
       const uri = result.assets[0].uri;
+      // Tải ảnh lên backend qua POST /uploads/medication-image và nhận URL công khai.
       const downloadUrl = await uploadMedicationImage(uri);
       setImageUrl(downloadUrl);
     } catch (e: any) {
@@ -58,20 +63,42 @@ export default function MedicationNewScreen() {
     }
   }
 
+  // updateTime: cập nhật giờ uống tại vị trí index trong mảng times.
   function updateTime(index: number, value: string) {
     setTimes((prev) => prev.map((t, i) => (i === index ? value : t)));
   }
 
+  // applyDurationPreset: chọn nhanh 1 tuần / 2 tuần / 1 tháng / 3 tháng / không hạn → tự điền ngày bắt đầu và kết thúc.
+  function applyDurationPreset(index: number) {
+    const days = DURATION_PRESETS[index]?.days ?? null;
+    const range = durationPresetRange(days, startDate);
+    setStartDate(range.startDate);
+    setEndDate(range.endDate);
+    setFieldErrors((prev) => ({ ...prev, startDate: '', endDate: '' }));
+  }
+
+  // applyTimePreset: chọn nhanh lịch mẫu (Sáng, Sáng–Tối, 3 lần/ngày...) → tự điền sẵn các giờ uống.
+  function applyTimePreset(index: number) {
+    const preset = TIME_PRESETS[index];
+    if (!preset) return;
+    setTimes([...preset.times]);
+    setFieldErrors((prev) => ({ ...prev, times: '' }));
+  }
+
+  // addTime: thêm một khung giờ uống mới mặc định '20:00'.
   function addTime() {
     setTimes((prev) => [...prev, '20:00']);
   }
 
+  // removeTime: xóa giờ uống tại index, luôn giữ lại ít nhất 1 giờ.
   function removeTime(index: number) {
     setTimes((prev) => (prev.length <= 1 ? prev : prev.filter((_, i) => i !== index)));
   }
 
+  // handleSave: chuẩn hóa giờ HH:mm, validate form (tên 1-200 ký tự, giờ hợp lệ/không trùng, ngày bắt đầu hợp lệ, ngày kết thúc >= bắt đầu), gọi POST /medications kèm lịch daily rồi dismissTo('/(tabs)/thuoc'); lỗi vào fieldErrors/error.
   async function handleSave() {
     setError('');
+    // Đệm số 0 cho giờ 1 chữ số để đúng định dạng HH:mm.
     const normalizedTimes = times.map((t) => {
       const v = t.trim();
       return /^\d{1}:\d{2}$/.test(v) ? `0${v}` : v;
@@ -83,10 +110,12 @@ export default function MedicationNewScreen() {
       endDate: endDate.trim() || undefined,
     });
     setFieldErrors(found);
+    // Dừng ngay nếu validate còn lỗi.
     if (Object.keys(found).length > 0) return;
 
     setSaving(true);
     try {
+      // Tạo thuốc và lịch lặp hằng ngày qua POST /medications.
       await createMedication({
         ten_thuoc: name.trim(),
         anh_url: imageUrl.trim() || undefined,
@@ -97,6 +126,7 @@ export default function MedicationNewScreen() {
         schedules: normalizedTimes.map((gio_uong) => ({ gio_uong, quy_tac_lap: 'daily' })),
       });
       // Tự động quay lại danh sách sau khi thêm thành công
+      // Quay về danh sách thuốc; trên web bổ sung window.alert báo đã thêm.
       if (Platform.OS === 'web' && typeof window !== 'undefined') {
         window.alert('Đã thêm thuốc mới.');
         router.dismissTo('/(tabs)/thuoc');
@@ -109,6 +139,14 @@ export default function MedicationNewScreen() {
       setSaving(false);
     }
   }
+
+  // Đánh dấu nút gợi ý đang khớp với giá trị người dùng đã chọn/điền tay.
+  const selectedDurationIndex = DURATION_PRESETS.findIndex((p) =>
+    p.days === null ? !endDate.trim() : endDate.trim() === durationPresetRange(p.days, startDate).endDate,
+  );
+  const selectedTimeIndex = TIME_PRESETS.findIndex(
+    (p) => p.times.length === times.length && p.times.every((t, i) => t === times[i]),
+  );
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
@@ -177,6 +215,12 @@ export default function MedicationNewScreen() {
             <Text style={[styles.label, { marginTop: spacing.xs }]}>Hoặc dán đường dẫn ảnh</Text>
             <Input value={imageUrl} onChangeText={setImageUrl} placeholder="https://…" autoCapitalize="none" />
 
+            <PresetChips
+              label="Gợi ý thời hạn liệu trình (tự điền ngày bắt đầu – kết thúc)"
+              items={DURATION_PRESETS}
+              selectedIndex={selectedDurationIndex}
+              onSelect={applyDurationPreset}
+            />
             <DateField
               label="Ngày bắt đầu *"
               value={startDate}
@@ -202,6 +246,12 @@ export default function MedicationNewScreen() {
                 <Text style={styles.cardHeadingSub}>Thiết lập một hoặc nhiều giờ uống trong ngày</Text>
               </View>
             </View>
+            <PresetChips
+              label="Gợi ý khung giờ uống (chọn nhanh để set sẵn lịch)"
+              items={TIME_PRESETS}
+              selectedIndex={selectedTimeIndex}
+              onSelect={applyTimePreset}
+            />
             <View style={styles.timesHeader}>
               <Text style={styles.sectionTitle}>Giờ uống</Text>
               <TouchableOpacity onPress={addTime} style={styles.addTimeBtn}>

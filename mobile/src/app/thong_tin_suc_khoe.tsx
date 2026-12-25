@@ -23,18 +23,21 @@ type IconName = keyof typeof Ionicons.glyphMap;
 type Tone = "ok" | "warn" | "danger" | "info";
 interface HealthAlert { tone: Tone; icon: IconName; title: string; message: string; }
 
+// Component/H?m parseOptionalNumber: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function parseOptionalNumber(raw: string): number | null {
   const normalized = raw.trim().replace(",", ".");
   if (!normalized) return null;
   const value = Number(normalized);
   return Number.isFinite(value) ? value : NaN;
 }
+// Component/H?m formatUpdatedAt: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function formatUpdatedAt(value?: string | null): string {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   return date.toLocaleString("vi-VN");
 }
+// Component/H?m calcAge: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function calcAge(ngaySinh?: string | null): number | null {
   if (!ngaySinh) return null;
   const d = new Date(ngaySinh);
@@ -45,11 +48,13 @@ function calcAge(ngaySinh?: string | null): number | null {
   if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
   return age >= 0 && age <= 120 ? age : null;
 }
+// Component/H?m getBmi: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function getBmi(weightKg: number, heightCm: number): number | null {
   if (weightKg < 1 || weightKg > 500 || heightCm < 30 || heightCm > 250) return null;
   const h = heightCm / 100;
   return Math.round((weightKg / (h * h)) * 10) / 10;
 }
+// Component/H?m getBmiInfo: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function getBmiInfo(bmi: number): { label: string; tone: Tone } {
   if (bmi < 18.5) return { label: "Thiếu cân", tone: "warn" };
   if (bmi < 23) return { label: "Bình thường", tone: "ok" };
@@ -57,11 +62,13 @@ function getBmiInfo(bmi: number): { label: string; tone: Tone } {
   if (bmi < 30) return { label: "Thừa cân / béo phì độ I", tone: "danger" };
   return { label: "Béo phì", tone: "danger" };
 }
+// Component/H?m parseBP: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function parseBP(raw: string): { sys: number; dia: number } | null {
   const m = raw.trim().match(/^(\d{2,3})\s*\/\s*(\d{2,3})$/);
   if (!m) return null;
   return { sys: Number(m[1]), dia: Number(m[2]) };
 }
+// Component/H?m buildAlerts: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function buildAlerts(input: { gender: GioiTinh | null; age: number | null; bmi: number | null; bp: { sys: number; dia: number } | null; heartRate: number | null; bloodSugar: number | null; }): HealthAlert[] {
   const alerts: HealthAlert[] = [];
   const { age, bmi, bp, heartRate, bloodSugar } = input;
@@ -98,6 +105,7 @@ function buildAlerts(input: { gender: GioiTinh | null; age: number | null; bmi: 
   return alerts;
 }
 
+// Component/H?m toneStyle: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function toneStyle(tone: Tone) {
   switch (tone) {
     case "danger": return { bg: "#FEF2F2", border: "#FECACA", color: "#B91C1C", soft: "#FEE2E2" };
@@ -107,6 +115,7 @@ function toneStyle(tone: Tone) {
   }
 }
 
+// Component/H?m SectionHeader: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function SectionHeader({ icon, title, subtitle }: { icon: IconName; title: string; subtitle: string }) {
   return (
     <View style={styles.sectionHeader}>
@@ -119,6 +128,7 @@ function SectionHeader({ icon, title, subtitle }: { icon: IconName; title: strin
   );
 }
 
+// Component/H?m Metric: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function Metric({ label, value, unit, emptyHint, hint, tone }: { label: string; value: string; unit: string; emptyHint: string; hint?: string; tone?: Tone }) {
   const hasValue = value.trim().length > 0;
   const t = tone ? toneStyle(tone) : null;
@@ -131,6 +141,7 @@ function Metric({ label, value, unit, emptyHint, hint, tone }: { label: string; 
   );
 }
 
+// Component/H?m HealthField: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function HealthField({ icon, label, unit, value, onChangeText, placeholder, keyboardType = "default", style }: { icon: IconName; label: string; unit: string; value: string; onChangeText: (value: string) => void; placeholder: string; keyboardType?: TextInputProps["keyboardType"]; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={style}>
@@ -149,6 +160,7 @@ const GENDER_OPTIONS: { value: GioiTinh; label: string; icon: IconName }[] = [
   { value: "khac", label: "Khác", icon: "person-outline" },
 ];
 
+// Component/H?m HealthInfoScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function HealthInfoScreen() {
   const { profile, refreshProfile } = useAuth();
   const [gender, setGender] = useState<GioiTinh | null>(null);

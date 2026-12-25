@@ -25,6 +25,7 @@ function buoiOfTime(time: string): Buoi {
   return 'toi';
 }
 
+// H?m formatTime: th?c hi?n "formatTime" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function formatTime(iso?: string | null, timeZone = 'Asia/Ho_Chi_Minh'): string {
   if (!iso) return '';
   try {
@@ -38,6 +39,7 @@ export function formatTime(iso?: string | null, timeZone = 'Asia/Ho_Chi_Minh'): 
   }
 }
 
+// H?m formatDate: th?c hi?n "formatDate" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function formatDate(iso: string, timeZone = 'Asia/Ho_Chi_Minh'): string {
   try {
     return new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone }).format(
@@ -48,11 +50,13 @@ export function formatDate(iso: string, timeZone = 'Asia/Ho_Chi_Minh'): string {
   }
 }
 
+// H?m formatDateTime: th?c hi?n "formatDateTime" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function formatDateTime(iso?: string | null, timeZone = 'Asia/Ho_Chi_Minh'): string {
   if (!iso) return '';
   return `${formatDate(iso, timeZone)} ${formatTime(iso, timeZone)}`;
 }
 
+// H?m buoiOfIso: th?c hi?n "buoiOfIso" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function buoiOfIso(iso?: string | null, timeZone = 'Asia/Ho_Chi_Minh'): Buoi {
   if (!iso) return 'sang';
   try {
@@ -81,6 +85,7 @@ export function formatDisplayDate(ymd: string): string {
   }
 }
 
+// H?m todayYmd: th?c hi?n "todayYmd" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function todayYmd(timeZone = 'Asia/Ho_Chi_Minh'): string {
   try {
     return new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date());
@@ -107,6 +112,7 @@ const TIMEZONE_NAME_VI: Record<string, string> = {
   UTC: 'Giờ quốc tế',
 };
 
+// H?m formatTimezoneLabel: th?c hi?n "formatTimezoneLabel" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function formatTimezoneLabel(timeZone: string): string {
   let label = TIMEZONE_NAME_VI[timeZone];
   if (!label) {
@@ -147,6 +153,7 @@ const FALLBACK_TIMEZONES = [
   'UTC',
 ];
 
+// H?m timezoneOptions: th?c hi?n "timezoneOptions" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function timezoneOptions(current?: string | null): string[] {
   let list: string[] = [];
   try {
@@ -160,6 +167,7 @@ export function timezoneOptions(current?: string | null): string[] {
   return cur && !list.includes(cur) ? [cur, ...list] : list;
 }
 
+// H?m shiftYmd: th?c hi?n "shiftYmd" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function shiftYmd(ymd: string, days: number): string {
   const [y, m, d] = ymd.split('-').map(Number);
   const date = new Date(Date.UTC(y, m - 1, d + days));

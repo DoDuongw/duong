@@ -1,3 +1,4 @@
+// H?m firebaseAuthMessage: th?c hi?n "firebaseAuthMessage" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function firebaseAuthMessage(e: unknown): string {
   const err = e as any;
   const code = err?.code || "";

@@ -14,7 +14,9 @@ interface SegmentedProps {
   options: Option[];
 }
 
+// Segmented: nhóm nút chọn một giá trị từ options, nhận label, value hiện tại và onChange.
 export function Segmented({ label, value, onChange, options }: SegmentedProps) {
+  // Tô sáng option khớp value; bấm vào option thì gọi onChange(opt.value).
   return (
     <View style={styles.container}>
       {label ? <Text style={styles.label}>{label}</Text> : null}

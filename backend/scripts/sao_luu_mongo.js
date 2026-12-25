@@ -10,10 +10,12 @@ const outDir = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.resolve(__dirname, '..', 'backups', `medreminder-${new Date().toISOString().replace(/[:.]/g, '-')}`);
 
+// H?m redact: th?c hi?n nghi?p v? "redact" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function redact(value) {
   return value.replace(/\/\/[^@]+@/, '//***:***@');
 }
 
+// H?m main: th?c hi?n nghi?p v? "main" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   await mongoose.connect(uri, { dbName });

@@ -197,6 +197,7 @@ export function HistoryPanel({ refreshKey = 0, ownerId }: HistoryPanelProps) {
   );
 }
 
+// Component/H?m HistoryCard: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function HistoryCard({ item, timeZone }: { item: HistoryItem; timeZone: string }) {
   const label = `${DOSE_STATUS_ICON[item.trang_thai] || ""} ${DOSE_STATUS_LABEL[item.trang_thai] || item.trang_thai}`.trim();
   return (

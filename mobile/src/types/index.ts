@@ -85,6 +85,23 @@ export interface Dose {
   so_lan_hoan: number;
 }
 
+/** Tiến độ liệu trình của một thuốc: ngày thứ mấy, đã dùng bao lâu, còn lại bao nhiêu ngày. */
+export interface TreatmentInfo {
+  ngay_thu: number;
+  tong_ngay: number | null;
+  so_ngay_da_dung: number;
+  con_lai_ngay: number | null;
+  nhan: string;
+}
+
+/** Một dòng tóm tắt liệu trình của từng thuốc đang dùng (do GET /doses/today trả về). */
+export interface TreatmentProgressItem extends TreatmentInfo {
+  thuoc_id: string;
+  ten_thuoc: string;
+  ngay_bat_dau: string;
+  ngay_ket_thuc: string | null;
+}
+
 export interface DoseWithMedication extends Dose {
   ten_thuoc: string | null;
   anh_url?: string | null;
@@ -92,11 +109,13 @@ export interface DoseWithMedication extends Dose {
   huong_dan?: string | null;
   canAct?: boolean;
   mui_gio?: string;
+  lieu_trinh?: TreatmentInfo | null;
 }
 
 export interface TodayDoses {
   date: string;
   doses: DoseWithMedication[];
+  lieu_trinh?: TreatmentProgressItem[];
   stats: { confirmed: number; remaining: number; total: number };
 }
 

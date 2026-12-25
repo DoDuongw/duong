@@ -7,6 +7,7 @@ import { ThietBi } from '../models/ThietBi';
 import { firebasePushSender } from '../services/dich_vu_thong_bao';
 import { ok } from '../middlewares/xu_ly_loi';
 import { currentUserId, currentTimezone, requireAuthMiddleware } from '../middlewares/xac_thuc';
+import { treatmentSuffix } from '../utils/lieu_trinh';
 
 const router = Router();
 router.use(requireAuthMiddleware);
@@ -60,21 +61,23 @@ function legacyToJson(
   const time = dose?.thoi_gian_du_kien ? formatTime(dose.thoi_gian_du_kien, timezone) : '';
   const dosage = medication?.lieu_luong ? ` — ${medication.lieu_luong}` : '';
   const instructions = medication?.huong_dan ? ` (${medication.huong_dan})` : '';
+  // progress: nhãn "Ngày thứ X/Y" để thông báo cũ cũng hiển thị tiến độ liệu trình
+  const progress = treatmentSuffix(medication, dose?.thoi_gian_du_kien ?? new Date(), timezone);
 
   let title = 'Thông báo';
   let body = '';
   switch (log.loai) {
     case 'scheduled_reminder':
       title = 'Đến giờ uống thuốc';
-      body = `${name}${time ? ` — ${time}` : ''}${dosage}${instructions}`;
+      body = `${name}${time ? ` — ${time}` : ''}${dosage}${instructions}${progress}`;
       break;
     case 'overdue':
       title = 'Quá giờ uống thuốc';
-      body = `Bạn chưa xác nhận đã uống ${name}.`;
+      body = `Bạn chưa xác nhận đã uống ${name}.${progress}`;
       break;
     case 'snooze':
       title = 'Nhắc lại: uống thuốc';
-      body = `Đến giờ uống lại ${name}.`;
+      body = `Đến giờ uống lại ${name}.${progress}`;
       break;
     case 'wellness_check':
       title = 'Hỏi thăm sức khỏe';
@@ -104,13 +107,17 @@ function legacyToJson(
  * không bị trống với dữ liệu phát sinh trước khi nâng cấp.
  * Query: `page`, `pageSize`.
  */
+// GET /api/v1/notifications: lịch sử thông báo push của chính người dùng (mới + legacy), phân trang; requireAuthMiddleware; quyền: chủ tài khoản
+// Endpoint GET /: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.get('/', async (req: Request, res: Response, next: NextFunction) => {
   try {
+    // Lấy userId/timezone từ token, giới hạn pageSize tối đa 50
     const userId = currentUserId(req);
     const timezone = currentTimezone(req);
     const page = Math.max(1, Number(req.query.page ?? 1));
     const pageSize = Math.min(50, Math.max(1, Number(req.query.pageSize ?? 20)));
 
+    // Truy vấn LichSuThongBao của chính userId và lập khóa (doseId:loai) để chống trùng với dữ liệu cũ
     // Không dùng lean(): lean trả tên field thật và bỏ qua alias/toJSON transform.
     const historyRows = await LichSuThongBao.find({ nguoi_dung_id: userId })
       // sort() không dịch alias → dùng tên field thật.
@@ -118,6 +125,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
     const historyItems = historyRows.map(historyToJson);
     const historyKeys = new Set(historyItems.map((item) => `${item.lan_uong_thuoc_id ?? 'null'}:${item.loai}`));
 
+    // Lấy lần uống + tên thuốc của người dùng để tái tạo nội dung thông báo legacy
     const doses = await LanUongThuoc.find({ nguoi_dung_id: userId }).select('_id thuoc_id thoi_gian_du_kien');
     const doseById = new Map(doses.map((d: any) => [String(d._id), d]));
     const doseIds = doses.map((d: any) => d._id);
@@ -125,6 +133,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
     const medications = await Thuoc.find({ _id: { $in: medicationIds } }).select('_id ten_thuoc lieu_luong huong_dan');
     const medicationById = new Map(medications.map((m: any) => [String(m._id), m]));
 
+    // Lấy tối đa 500 NhatKyThongBao cũ (không phải relative_alert) thuộc các lần uống trên
     const logs = doseIds.length
       ? await NhatKyThongBao.find({
           lan_uong_thuoc_id: { $in: doseIds },
@@ -134,6 +143,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
           .limit(500)
       : [];
 
+    // Bỏ qua log đã có trong bảng lịch sử mới hoặc trùng trong chính lô legacy
     const legacyItems: NotificationItem[] = [];
     const seenLegacyKeys = new Set<string>();
     for (const log of logs as any[]) {
@@ -142,10 +152,12 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
       const key = `${String(log.lan_uong_thuoc_id)}:${log.loai}`;
       if (historyKeys.has(key) || seenLegacyKeys.has(key)) continue;
       seenLegacyKeys.add(key);
+      // timezone dùng để định dạng giờ uống theo múi giờ người dùng
       const item = legacyToJson(log, dose, medicationById.get(String(dose.thuoc_id)), timezone);
       if (item) legacyItems.push(item);
     }
 
+    // Gộp, sắp xếp mới nhất trước rồi cắt trang
     const merged = [...historyItems, ...legacyItems].sort(
       (a, b) => new Date(b.gui_luc).getTime() - new Date(a.gui_luc).getTime(),
     );
@@ -162,15 +174,19 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
  * POST /notifications/test — gửi một push thử tới các thiết bị đang hoạt động
  * của chính người dùng. Dùng để kiểm tra quyền/token Web Push hoặc app native.
  */
+// POST /api/v1/notifications/test: gửi push thử tới mọi thiết bị đang hoạt động của chính người dùng; requireAuthMiddleware; quyền: chủ tài khoản
+// Endpoint POST /test: x? l? API n?y (middleware x?c th?c/quy?n ? tham s? gi?a, validate input v? logic x? l? ? b?n trong).
 router.post('/test', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = currentUserId(req);
+    // Chỉ lấy thiết bị active và đã bật thông báo của chính userId
     const devices = await ThietBi.find({
       nguoi_dung_id: userId,
       trang_thai: 'active',
       bat_thong_bao: true,
     });
 
+    // Không có thiết bị nào → trả về sớm với sent = 0
     if (!devices.length) {
       ok(res, {
         sent: 0,
@@ -181,9 +197,11 @@ router.post('/test', async (req: Request, res: Response, next: NextFunction) => 
       return;
     }
 
+    // tag = test-<timestamp> để gom/đè thông báo thử trên cùng thiết bị
     const tag = `test-${Date.now()}`;
     const title = 'Thông báo thử';
     const body = 'Nếu bạn thấy thông báo này, push đã hoạt động trên thiết bị này.';
+    // Gọi Firebase sender cho toàn bộ fcm_token; trả kết quả ok/invalid từng token
     const results = await firebasePushSender(
       devices.map((device) => device.fcm_token),
       {
@@ -194,11 +212,13 @@ router.post('/test', async (req: Request, res: Response, next: NextFunction) => 
       },
     );
 
+    // Đánh dấu token không còn hợp lệ thành 'invalid' để không gửi lại lần sau
     const invalidTokens = results.filter((result) => result.invalid).map((result) => result.token);
     if (invalidTokens.length) {
       await ThietBi.updateMany({ fcm_token: { $in: invalidTokens } }, { $set: { trang_thai: 'invalid' } });
     }
 
+    // Tổng hợp số gửi thành công/thất bại kèm lỗi rút gọn (chỉ 16 ký tự đầu của token)
     const sent = results.filter((result) => result.ok).length;
     const failed = results.length - sent;
     ok(res, {

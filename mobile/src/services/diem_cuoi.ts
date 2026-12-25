@@ -33,6 +33,7 @@ import type {
   UserRole,
 } from "../types";
 
+// H?m newClientRequestId: th?c hi?n "newClientRequestId" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function newClientRequestId(): string {
   if (typeof crypto !== "undefined" && typeof (crypto as any).randomUUID === "function") {
     return (crypto as any).randomUUID();
@@ -40,6 +41,7 @@ export function newClientRequestId(): string {
   return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
+// H?m query: th?c hi?n "query" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function query(params: Record<string, string | number | undefined | null>): string {
   const searchParams = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
@@ -49,10 +51,12 @@ function query(params: Record<string, string | number | undefined | null>): stri
   return qs ? `?${qs}` : "";
 }
 
+// H?m getProfile: th?c hi?n "getProfile" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getProfile(): Promise<UserProfile> {
   return apiFetch<UserProfile>("/users/me");
 }
 
+// H?m syncProfile: th?c hi?n "syncProfile" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function syncProfile(input?: {
   ho_ten?: string;
   so_dien_thoai?: string;
@@ -64,6 +68,7 @@ export function syncProfile(input?: {
   return apiFetch<UserProfile>("/users/me/sync", { method: "POST", body: input ?? {} });
 }
 
+// H?m updateProfile: th?c hi?n "updateProfile" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function updateProfile(input: {
   ho_ten?: string;
   so_dien_thoai?: string | null;
@@ -75,6 +80,7 @@ export function updateProfile(input: {
   return apiFetch<UserProfile>("/users/me", { method: "PATCH", body: input });
 }
 
+// H?m requestVerificationEmail: th?c hi?n "requestVerificationEmail" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function requestVerificationEmail(): Promise<{ sent: boolean; reason?: string }> {
   return apiFetch<{ sent: boolean; reason?: string }>("/users/me/send-verification-email", {
     method: "POST",
@@ -82,6 +88,7 @@ export function requestVerificationEmail(): Promise<{ sent: boolean; reason?: st
   });
 }
 
+// H?m updateNotificationSettings: th?c hi?n "updateNotificationSettings" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function updateNotificationSettings(input: {
   snoozeMinutes?: number;
   snoozeMax?: number;
@@ -89,14 +96,17 @@ export function updateNotificationSettings(input: {
   return apiFetch("/users/me/notification-settings", { method: "PATCH", body: input });
 }
 
+// H?m listMedications: th?c hi?n "listMedications" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function listMedications(status: MedicationStatus, ownerId?: string): Promise<Medication[]> {
   return apiFetch<Medication[]>(`/medications${query({ status, ownerId })}`);
 }
 
+// H?m getMedication: th?c hi?n "getMedication" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getMedication(id: string): Promise<Medication> {
   return apiFetch<Medication>(`/medications/${id}`);
 }
 
+// H?m createMedication: th?c hi?n "createMedication" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function createMedication(input: MedicationInput): Promise<Medication> {
   return apiFetch<Medication>("/medications", { method: "POST", body: input });
 }
@@ -110,10 +120,12 @@ export interface MedicationUpdate {
   ngay_ket_thuc?: string | null;
 }
 
+// H?m updateMedication: th?c hi?n "updateMedication" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function updateMedication(id: string, input: MedicationUpdate): Promise<Medication> {
   return apiFetch<Medication>(`/medications/${id}`, { method: "PATCH", body: input });
 }
 
+// H?m discontinueMedication: th?c hi?n "discontinueMedication" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function discontinueMedication(
   id: string,
   reason?: string,
@@ -124,6 +136,7 @@ export function discontinueMedication(
   });
 }
 
+// H?m addSchedule: th?c hi?n "addSchedule" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function addSchedule(
   medicationId: string,
   input: { gio_uong: string; quy_tac_lap?: string; hieu_luc_tu?: string; hieu_luc_den?: string | null },
@@ -134,10 +147,12 @@ export function addSchedule(
   });
 }
 
+// H?m removeSchedule: th?c hi?n "removeSchedule" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function removeSchedule(scheduleId: string): Promise<{ id: string; trang_thai: string; removedFutureDoses: number }> {
   return apiFetch(`/medications/schedules/${scheduleId}`, { method: "DELETE" });
 }
 
+// H?m updateSchedule: th?c hi?n "updateSchedule" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function updateSchedule(
   scheduleId: string,
   input: { gio_uong: string; quy_tac_lap?: string; hieu_luc_tu: string; hieu_luc_den?: string | null },
@@ -145,34 +160,42 @@ export function updateSchedule(
   return apiFetch(`/medications/schedules/${scheduleId}`, { method: "PUT", body: input });
 }
 
+// H?m getTodayDoses: th?c hi?n "getTodayDoses" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getTodayDoses(): Promise<TodayDoses> {
   return apiFetch<TodayDoses>("/doses/today");
 }
 
+// H?m getDosesByDate: th?c hi?n "getDosesByDate" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getDosesByDate(date: string, ownerId?: string): Promise<DayDoses> {
   return apiFetch<DayDoses>(`/doses${query({ date, ownerId })}`);
 }
 
+// H?m getDoseRange: th?c hi?n "getDoseRange" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getDoseRange(from: string, to: string, ownerId?: string): Promise<DoseRange> {
   return apiFetch<DoseRange>(`/doses/range${query({ from, to, ownerId })}`);
 }
 
+// H?m getDose: th?c hi?n "getDose" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getDose(id: string): Promise<DoseWithMedication> {
   return apiFetch<DoseWithMedication>(`/doses/${id}`);
 }
 
+// H?m confirmDose: th?c hi?n "confirmDose" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function confirmDose(id: string, clientRequestId: string): Promise<Dose> {
   return apiFetch<Dose>(`/doses/${id}/confirm`, { method: "POST", body: { client_request_id: clientRequestId } });
 }
 
+// H?m snoozeDose: th?c hi?n "snoozeDose" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function snoozeDose(id: string): Promise<Dose> {
   return apiFetch<Dose>(`/doses/${id}/snooze`, { method: "POST", body: {} });
 }
 
+// H?m cannotTakeDose: th?c hi?n "cannotTakeDose" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function cannotTakeDose(id: string, reason: string): Promise<Dose> {
   return apiFetch<Dose>(`/doses/${id}/cannot-take`, { method: "POST", body: { ly_do_khong_uong: reason } });
 }
 
+// H?m registerDevice: th?c hi?n "registerDevice" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function registerDevice(input: {
   fcm_token: string;
   nen_tang: "android" | "ios" | "web";
@@ -181,12 +204,14 @@ export function registerDevice(input: {
   return apiFetch("/users/devices/register", { method: "POST", body: input });
 }
 
+// H?m unregisterDevice: th?c hi?n "unregisterDevice" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function unregisterDevice(fcmToken: string): Promise<{ removed: boolean }> {
   return apiFetch("/users/devices/unregister", { method: "DELETE", body: { fcm_token: fcmToken } });
 }
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
+// H?m imageMimeFromName: th?c hi?n "imageMimeFromName" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function imageMimeFromName(name: string): string {
   const ext = (name.split(".").pop() || "jpg").toLowerCase();
   if (ext === "png") return "image/png";
@@ -247,6 +272,7 @@ export interface HistoryQuery {
   pageSize?: number;
 }
 
+// H?m getHistory: th?c hi?n "getHistory" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getHistory(params: HistoryQuery): Promise<HistoryPage> {
   return apiFetch<HistoryPage>(`/history${query({ ...params })}`);
 }
@@ -258,10 +284,12 @@ export interface HealthLogQuery {
   pageSize?: number;
 }
 
+// H?m getHealthLogs: th?c hi?n "getHealthLogs" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getHealthLogs(params: HealthLogQuery = {}): Promise<HealthLogPage> {
   return apiFetch<HealthLogPage>(`/health-logs${query({ ...params })}`);
 }
 
+// H?m answerHealthLog: th?c hi?n "answerHealthLog" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function answerHealthLog(
   id: string,
   input: { cau_tra_loi: HealthAnswer; ghi_chu_tra_loi?: string | null },
@@ -269,12 +297,14 @@ export function answerHealthLog(
   return apiFetch<HealthLogItem>(`/health-logs/${id}`, { method: "PATCH", body: input });
 }
 
+// H?m getNotificationHistory: th?c hi?n "getNotificationHistory" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getNotificationHistory(
   params: { page?: number; pageSize?: number } = {},
 ): Promise<NotificationHistoryPage> {
   return apiFetch<NotificationHistoryPage>(`/notifications${query({ ...params })}`);
 }
 
+// H?m sendTestPush: th?c hi?n "sendTestPush" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function sendTestPush(): Promise<{
   sent: number;
   failed: number;
@@ -286,10 +316,12 @@ export function sendTestPush(): Promise<{
   return apiFetch("/notifications/test", { method: "POST", body: {} });
 }
 
+// H?m createFamilyInvite: th?c hi?n "createFamilyInvite" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function createFamilyInvite(): Promise<FamilyInviteCreated> {
   return apiFetch<FamilyInviteCreated>("/family/invites", { method: "POST", body: {} });
 }
 
+// H?m acceptFamilyInvite: th?c hi?n "acceptFamilyInvite" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function acceptFamilyInvite(
   code: string,
 ): Promise<{
@@ -306,6 +338,7 @@ export function acceptFamilyInvite(
   }>(`/family/invites/${code}/accept`, { method: "POST", body: {} });
 }
 
+// H?m listFamilyConnections: th?c hi?n "listFamilyConnections" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function listFamilyConnections(): Promise<FamilyConnectionItem[]> {
   return apiFetch<FamilyConnectionItem[]>("/family/connections");
 }
@@ -315,6 +348,7 @@ export function getFamilyAlerts(): Promise<FamilyAlertItem[]> {
   return apiFetch<FamilyAlertItem[]>("/family/alerts");
 }
 
+// H?m updateFamilyPermissions: th?c hi?n "updateFamilyPermissions" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function updateFamilyPermissions(
   connectionId: string,
   permissions: { xem_lich?: boolean; quan_ly_thuoc?: boolean; canh_bao_nguoi_than?: boolean },
@@ -322,38 +356,47 @@ export function updateFamilyPermissions(
   return apiFetch(`/family/connections/${connectionId}/permissions`, { method: "PATCH", body: permissions });
 }
 
+// H?m revokeFamilyConnection: th?c hi?n "revokeFamilyConnection" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function revokeFamilyConnection(connectionId: string): Promise<{ id: string; trang_thai: string }> {
   return apiFetch(`/family/connections/${connectionId}`, { method: "DELETE" });
 }
 
+// H?m getAdminSummary: th?c hi?n "getAdminSummary" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getAdminSummary(): Promise<AdminSummary> {
   return apiFetch<AdminSummary>("/admin/summary");
 }
 
+// H?m getAdminUsers: th?c hi?n "getAdminUsers" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getAdminUsers(params: { q?: string; page?: number; pageSize?: number }): Promise<AdminUserPage> {
   return apiFetch<AdminUserPage>(`/admin/users${query(params)}`);
 }
 
+// H?m setAdminUserDisabled: th?c hi?n "setAdminUserDisabled" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function setAdminUserDisabled(id: string, disabled: boolean): Promise<{ id: string; disabled: boolean }> {
   return apiFetch(`/admin/users/${id}/status`, { method: "PATCH", body: { disabled } });
 }
 
+// H?m setAdminUserRole: th?c hi?n "setAdminUserRole" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function setAdminUserRole(id: string, role: UserRole): Promise<{ id: string; vai_tro: UserRole }> {
   return apiFetch(`/admin/users/${id}/role`, { method: "PATCH", body: { vai_tro: role } });
 }
 
+// H?m deleteAdminUser: th?c hi?n "deleteAdminUser" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function deleteAdminUser(id: string): Promise<{ id: string; deleted: true }> {
   return apiFetch(`/admin/users/${id}`, { method: "DELETE" });
 }
 
+// H?m getAdminNotifications: th?c hi?n "getAdminNotifications" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getAdminNotifications(limit = 20): Promise<AdminFailedNotification[]> {
   return apiFetch<AdminFailedNotification[]>(`/admin/notifications${query({ limit })}`);
 }
 
+// H?m getAdminAuditLogs: th?c hi?n "getAdminAuditLogs" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getAdminAuditLogs(limit = 20): Promise<AdminAuditItem[]> {
   return apiFetch<AdminAuditItem[]>(`/admin/audit-logs${query({ limit })}`);
 }
 
+// H?m getAdminDevices: th?c hi?n "getAdminDevices" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 export function getAdminDevices(limit = 30): Promise<AdminDeviceItem[]> {
   return apiFetch<AdminDeviceItem[]>(`/admin/devices${query({ limit })}`);
 }

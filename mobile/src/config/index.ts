@@ -14,6 +14,7 @@ const envConfig: Record<string, string | undefined> = {
   FIREBASE_VAPID_KEY: process.env.EXPO_PUBLIC_FIREBASE_VAPID_KEY,
 };
 
+// H?m readConfig: th?c hi?n "readConfig" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function readConfig(key: string): string {
   // Env thắng extra để build web/APK có thể trỏ tới backend public mà không
   // phải sửa app.json. Nếu không có env thì mới dùng giá trị trong app.json.
@@ -37,6 +38,7 @@ function webDevApiBase(): string | null {
   return `http://${host}:3000/api/v1`;
 }
 
+// H?m devLanApiBase: th?c hi?n "devLanApiBase" (xem tham s?, gi? tr? tr? v? v? t?c d?ng ph? trong th?n h?m).
 function devLanApiBase(): string | null {
   if (process.env.NODE_ENV === "production") return null;
   try {

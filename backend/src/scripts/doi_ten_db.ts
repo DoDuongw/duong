@@ -34,6 +34,7 @@ const NESTED_OWNERS: NestedOwner[] = [
   },
 ];
 
+// H?m stagesFor: th?c hi?n nghi?p v? "stagesFor" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 function stagesFor(collectionKey: string): RenameStage[] {
   const stages: RenameStage[] = [];
 
@@ -66,6 +67,7 @@ function stagesFor(collectionKey: string): RenameStage[] {
   return stages.filter((stage) => Object.keys(stage.renames).length > 0);
 }
 
+// H?m main: th?c hi?n nghi?p v? "main" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 async function main(): Promise<void> {
   await connectDb();
   const db = mongoose.connection.db;

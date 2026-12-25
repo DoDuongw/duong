@@ -8,14 +8,17 @@ import { Button } from "./Nut";
 const WHEEL_ITEM_HEIGHT = 48;
 const MONTHS = Array.from({ length: 12 }, (_, index) => String(index + 1).padStart(2, "0"));
 
+// Component/H?m clamp: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
 
+// Component/H?m pad2: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function pad2(n: number) {
   return String(n).padStart(2, "0");
 }
 
+// Component/H?m isValidYmd: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function isValidYmd(ymd: string): boolean {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((ymd || "").trim());
   if (!match) return false;
@@ -28,6 +31,7 @@ export function isValidYmd(ymd: string): boolean {
     && date.getUTCDate() === day;
 }
 
+// Component/H?m parseYmd: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function parseYmd(value: string | undefined | null): { year: number; month: number; day: number } {
   const current = new Date();
   const fallback = { year: Math.max(1900, current.getFullYear() - 30), month: 1, day: 1 };
@@ -37,14 +41,17 @@ function parseYmd(value: string | undefined | null): { year: number; month: numb
   return { year: Number(match[1]), month: Number(match[2]), day: Number(match[3]) };
 }
 
+// Component/H?m daysInMonth: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function daysInMonth(year: number, month: number) {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
+// Component/H?m ymd: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function ymd(year: number, month: number, day: number) {
   return year + "-" + pad2(month) + "-" + pad2(day);
 }
 
+// Component/H?m displayYmd: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function displayYmd(value: string) {
   if (!isValidYmd(value)) return value;
   const parts = value.split("-");
@@ -59,6 +66,7 @@ type WheelColumnProps = {
   formatValue?: (value: string) => string;
 };
 
+// Component/H?m WheelColumn: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelColumnProps) {
   const scrollRef = useRef<ScrollView>(null);
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -158,6 +166,7 @@ function WheelColumn({ label, values, selected, onSelect, formatValue }: WheelCo
   );
 }
 
+// Component/H?m DateField: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export function DateField({
   label,
   value,

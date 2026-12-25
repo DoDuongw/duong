@@ -8,18 +8,12 @@ import { answerHealthLog, getHealthLogs } from "../services/diem_cuoi";
 import type { HealthAnswer, HealthLogItem } from "../types";
 import { formatDateTime } from "../utils/ngay_gio";
 import { useAuth } from "../hooks/useXacThuc";
-import { isHealthAnswer, WELLNESS_ANSWER_LABELS } from "../utils/suc_khoe";
+import { isHealthAnswer, WELLNESS_ANSWER_LABELS, WELLNESS_ANSWER_OPTIONS } from "../utils/suc_khoe";
 
 const PAGE_SIZE = 20;
+const ANSWER_OPTIONS = WELLNESS_ANSWER_OPTIONS;
 
-const ANSWER_OPTIONS: { value: HealthAnswer; label: string; color: string; bg: string }[] = [
-  { value: "good", label: "😊 Bình thường", color: colors.success, bg: colors.successSoft },
-  { value: "tired", label: "😴 Hơi mệt", color: colors.warning, bg: colors.warningSoft },
-  { value: "dizzy", label: "😵 Chóng mặt", color: colors.warning, bg: colors.warningSoft },
-  { value: "unwell", label: "🤢 Khó chịu", color: colors.danger, bg: colors.dangerSoft },
-  { value: "other", label: "📝 Khác", color: colors.muted, bg: colors.surface2 },
-];
-
+// Component/H?m HealthJournalScreen: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 export default function HealthJournalScreen() {
   const { timezone, user, initializing } = useAuth();
   const { width } = useWindowDimensions();
@@ -202,6 +196,7 @@ export default function HealthJournalScreen() {
   );
 }
 
+// Component/H?m HealthLogCard: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function HealthLogCard({
   item,
   timezone,

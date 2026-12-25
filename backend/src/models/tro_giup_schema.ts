@@ -12,6 +12,7 @@ type ObjectIdOpts = {
   alias?: string;
 };
 
+// H?m objectId: th?c hi?n nghi?p v? "objectId" (xem tham s?, gi? tr? tr? v? v? c?c b??c x? l? b?n trong).
 export function objectId(opts: ObjectIdOpts = {}): any {
   return { type: Schema.Types.ObjectId, ...opts };
 }
