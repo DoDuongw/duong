@@ -16,7 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { colors } from '../theme';
 import { useAuth } from '../hooks/useXacThuc';
 import { isValidAddress, isValidPhone, looksLikePhone } from '../utils/dien_thoai';
@@ -626,22 +626,24 @@ export default function WelcomeScreen() {
                 </View>
               </View>
 
-              {/* QR tải APK: lấy từ ảnh "Ma QR Download APK app.png" trong folder ảnh mã nguồn, đặt gọn dưới mục Liên hệ; bấm mở thẳng link build */}
-              <TouchableOpacity
-                style={styles.qrRow}
-                activeOpacity={0.8}
-                onPress={() => Linking.openURL(CONTACT.apkDownloadUrl).catch(() => {})}
-                accessibilityRole="link"
-                accessibilityLabel="Mở link tải APK Android"
-              >
-                <View style={styles.qrImageWrap}>
-                  <Image source={require('../../assets/qr-download-apk.png')} style={styles.qrImage} resizeMode="contain" />
-                </View>
-                <View style={styles.qrCopy}>
-                  <Text style={styles.footerInfoLabel}>Tải ứng dụng</Text>
-                  <Text style={styles.qrText}>Quét mã QR hoặc bấm để tải APK</Text>
-                </View>
-              </TouchableOpacity>
+              {/* QR tải APK: lấy từ ảnh "Ma QR Download APK app.png" trong folder ảnh mã nguồn, đặt gọn dưới mục Liên hệ.
+                  Dùng Link của Expo Router để web render thẻ <a href> thật (tránh bị chặn bởi Linking.openURL), còn native mở bằng trình duyệt hệ thống. */}
+              <Link href={CONTACT.apkDownloadUrl} asChild>
+                <TouchableOpacity
+                  style={styles.qrRow}
+                  activeOpacity={0.8}
+                  accessibilityRole="link"
+                  accessibilityLabel="Mở link tải APK Android"
+                >
+                  <View style={styles.qrImageWrap}>
+                    <Image source={require('../../assets/qr-download-apk.png')} style={styles.qrImage} resizeMode="contain" />
+                  </View>
+                  <View style={styles.qrCopy}>
+                    <Text style={styles.footerInfoLabel}>Tải ứng dụng</Text>
+                    <Text style={styles.qrText}>Quét mã QR hoặc bấm để tải APK</Text>
+                  </View>
+                </TouchableOpacity>
+              </Link>
             </View>
           </View>
 
