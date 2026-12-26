@@ -624,6 +624,17 @@ export default function WelcomeScreen() {
                   <Text style={styles.footerInfoValue}>{CONTACT.address}</Text>
                 </View>
               </View>
+
+              {/* QR tải APK: lấy từ ảnh "Ma QR Download APK app.png" trong folder ảnh mã nguồn, đặt gọn dưới mục Liên hệ */}
+              <View style={styles.qrRow}>
+                <View style={styles.qrImageWrap}>
+                  <Image source={require('../../assets/qr-download-apk.png')} style={styles.qrImage} resizeMode="contain" />
+                </View>
+                <View style={styles.qrCopy}>
+                  <Text style={styles.footerInfoLabel}>Tải ứng dụng</Text>
+                  <Text style={styles.qrText}>Quét mã QR để tải APK</Text>
+                </View>
+              </View>
             </View>
           </View>
 
@@ -1152,6 +1163,26 @@ const styles = StyleSheet.create({
   footerInfoCopy: { flex: 1, minWidth: 0 },
   footerInfoLabel: { color: "#9FCBB8", fontSize: 11, fontWeight: "700", marginBottom: 2 },
   footerInfoValue: { color: "#ECF7F2", fontSize: 13, lineHeight: 19, fontWeight: "600" },
+  qrRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginTop: 6,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: "rgba(191,227,211,0.18)",
+  },
+  qrImageWrap: {
+    padding: 4,
+    borderRadius: 8,
+    backgroundColor: "#FFFFFF",
+  },
+  qrImage: {
+    width: 64,
+    height: 64,
+  },
+  qrCopy: { flex: 1 },
+  qrText: { color: "#ECF7F2", fontSize: 12, lineHeight: 17, fontWeight: "600" },
   footerInfoLink: { textDecorationLine: "underline", textDecorationColor: "rgba(236,247,242,0.35)" },
   footerDivider: {
     height: 1,
