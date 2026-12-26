@@ -113,6 +113,7 @@ const CONTACT = {
   email: 'atgdotungduong@gmail.com',
   phone: '0375526086',
   address: 'TP. Hà Nội, Việt Nam',
+  apkDownloadUrl: 'https://expo.dev/accounts/doduongw/projects/mobile/builds/c0a807af-a5a6-4313-96c1-4881cd871e9c',
 };
 // Component/H?m SectionHeading: m? t? vai tr? v? c?ch ho?t ??ng (xem props/tham s? v? logic b?n trong).
 function SectionHeading({
@@ -625,16 +626,22 @@ export default function WelcomeScreen() {
                 </View>
               </View>
 
-              {/* QR tải APK: lấy từ ảnh "Ma QR Download APK app.png" trong folder ảnh mã nguồn, đặt gọn dưới mục Liên hệ */}
-              <View style={styles.qrRow}>
+              {/* QR tải APK: lấy từ ảnh "Ma QR Download APK app.png" trong folder ảnh mã nguồn, đặt gọn dưới mục Liên hệ; bấm mở thẳng link build */}
+              <TouchableOpacity
+                style={styles.qrRow}
+                activeOpacity={0.8}
+                onPress={() => Linking.openURL(CONTACT.apkDownloadUrl).catch(() => {})}
+                accessibilityRole="link"
+                accessibilityLabel="Mở link tải APK Android"
+              >
                 <View style={styles.qrImageWrap}>
                   <Image source={require('../../assets/qr-download-apk.png')} style={styles.qrImage} resizeMode="contain" />
                 </View>
                 <View style={styles.qrCopy}>
                   <Text style={styles.footerInfoLabel}>Tải ứng dụng</Text>
-                  <Text style={styles.qrText}>Quét mã QR để tải APK</Text>
+                  <Text style={styles.qrText}>Quét mã QR hoặc bấm để tải APK</Text>
                 </View>
-              </View>
+              </TouchableOpacity>
             </View>
           </View>
 

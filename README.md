@@ -8,15 +8,18 @@
 | Giảng viên hướng dẫn | ThS. Phạm Thị Thanh Trà |
 | Bản chạy thử (web) | https://duong-mobile.vercel.app |
 | API demo | https://medreminder-api-demo.onrender.com/api/v1 |
+| Tải APK Android | [Bản build EAS](https://expo.dev/accounts/doduongw/projects/mobile/builds/c0a807af-a5a6-4313-96c1-4881cd871e9c) |
 
 MediRemind giúp người cao tuổi nhớ uống thuốc đúng giờ, ghi lại từng lần uống, và cho người thân ở xa theo dõi, nhận cảnh báo khi bỏ lỡ liều. Ứng dụng chỉ hỗ trợ nhắc nhở và theo dõi, không chẩn đoán hay tư vấn điều trị.
 
 ## Chức năng chính
 
-- **Tạo lịch uống thuốc:** thêm thuốc, liều dùng, ảnh vỉ thuốc, nhiều giờ uống mỗi ngày. Hệ thống tự sinh trước các lần uống cho 7 ngày tới, lưu phiên bản mỗi khi sửa lịch.
-- **Thông báo đẩy nhắc uống:** đến giờ, máy chủ tự gửi thông báo. Người dùng bấm "Đã uống", "Nhắc lại sau" (10 phút, tối đa 3 lần) hoặc "Không thể uống". Quá 15 phút chưa xác nhận thì thành quá giờ, quá 30 phút thì thành bỏ lỡ.
-- **Người thân kết nối và theo dõi:** chủ hồ sơ tạo mã mời 6 số (hiệu lực 15 phút), người thân nhập mã để kết nối, xem lịch theo quyền được cấp và nhận cảnh báo khi bỏ lỡ thuốc.
-- Ngoài ra: đăng nhập email/số điện thoại, tài khoản khách, nhật ký sức khỏe, trang quản trị.
+- **Tạo lịch uống thuốc:** thêm thuốc, liều dùng, ảnh vỉ thuốc, nhiều giờ uống mỗi ngày; có sẵn gợi ý thời hạn liệu trình (1 tuần / 2 tuần / 1 tháng / 3 tháng / không hạn) và khung giờ mẫu để set lịch nhanh. Hệ thống tự sinh trước các lần uống cho 7 ngày tới, lưu phiên bản mỗi khi sửa lịch.
+- **Theo dõi tiến độ liệu trình:** trên trang chủ, lịch uống, chi tiết liều và nội dung thông báo đều hiển thị «ngày thứ mấy / tổng số ngày» kèm tên thuốc, số ngày đã dùng và số ngày còn lại — không cần vào lịch sử để tìm.
+- **Thông báo đẩy nhắc uống:** đến giờ, máy chủ tự gửi thông báo. Người dùng bấm "Đã uống", "Nhắc lại sau" (10 phút, tối đa 3 lần) hoặc "Không thể uống" (chọn rõ lý do). Quá 15 phút chưa xác nhận thì thành quá giờ, quá 30 phút thì thành bỏ lỡ.
+- **Hỏi thăm sức khỏe sau khi uống:** 10 phút sau khi xác nhận đã uống, app gửi push và cũng hiển thị thẻ chọn tình trạng ngay trên trang chủ (Bình thường / Hơi mệt / Chóng mặt / Khó chịu / Khác), có thể xem lại trong nhật ký sức khỏe.
+- **Người thân kết nối và theo dõi:** chủ hồ sơ tạo mã mời 6 số (hiệu lực 15 phút), người thân nhập mã để kết nối, xem lịch theo quyền được cấp và nhận cảnh báo phản ánh đúng trạng thái/lý do người dùng vừa chọn.
+- Ngoài ra: đăng nhập email/số điện thoại, tài khoản khách, trang chào mừng có mã QR tải APK ở mục Liên hệ, trang quản trị.
 
 ## Công nghệ sử dụng
 
@@ -41,6 +44,7 @@ duong/
 │   └── .env.example    Mẫu biến môi trường
 ├── mobile/             Ứng dụng React Native + Expo (Android, iOS, web)
 │   ├── src/app/        Các màn hình (Expo Router)
+│   ├── assets/         Ảnh bundle (gồm qr-download-apk.png dùng trong màn chào mừng)
 │   ├── app.json        Cấu hình Expo, cấu hình Firebase phía client
 │   └── .env.example
 ├── databackup/         Dữ liệu mẫu MongoDB (định dạng mongodump)
@@ -206,11 +210,21 @@ Vai trò hợp lệ: `user`, `manager`, `admin`.
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Cấu hình gửi email | trống |
 | `APP_PUBLIC_URL` | Địa chỉ web dùng trong liên kết email | `https://duong-mobile.vercel.app` |
 
+## Tải ứng dụng Android (APK)
+
+Quét mã QR hoặc bấm trực tiếp vào link bản build APK (EAS preview):
+
+![Mã QR tải APK MediRemind](mobile/assets/qr-download-apk.png)
+
+🔗 **Link tải APK:** https://expo.dev/accounts/doduongw/projects/mobile/builds/c0a807af-a5a6-4313-96c1-4881cd871e9c
+
+> Mã QR cũng được đặt gọn ở cuối mục **Liên hệ** trong màn hình chào mừng của ứng dụng (`mobile/src/app/chao_mung.tsx`; ảnh nguồn: `ảnh ma nguồn/Ma QR Download APK app.png`, bản bundle: `mobile/assets/qr-download-apk.png`).
+
 ## Triển khai
 
 - **API lên Render:** kết nối repo với Render, Render đọc `render.yaml` (thư mục gốc `backend`, build `npm ci --include=dev && npm run build`, chạy `npm start`). Điền `MONGODB_URI`, các biến Firebase và `CORS_ORIGIN` trong phần Environment. Gói miễn phí sẽ ngủ khi không dùng, lần gọi đầu có thể chậm khoảng một phút.
 - **Web lên Vercel:** chọn thư mục gốc `mobile`, Vercel đọc `vercel.json` (`npx expo export --platform web`, thư mục `dist`). Đặt `EXPO_PUBLIC_API_BASE_URL` trỏ tới API trên Render.
-- **File APK Android:** trong `mobile/`, chạy `npx eas build -p android --profile preview` (cần tài khoản Expo).
+- **File APK Android:** trong `mobile/`, chạy `npx eas build -p android --profile preview` (cần tài khoản Expo). Bản build hiện tại: [link tải APK ở trên](#tải-ứng-dụng-android-apk).
 
 ## Lỗi thường gặp
 
