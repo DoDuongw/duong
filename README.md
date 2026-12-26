@@ -214,11 +214,12 @@ Vai trò hợp lệ: `user`, `manager`, `admin`.
 
 Quét mã QR hoặc bấm trực tiếp vào link bản build APK (EAS preview):
 
-![Mã QR tải APK MediRemind](mobile/assets/qr-download-apk.png)
+[![Mã QR Download APK app](mobile/assets/qr-download-apk.png)](mobile/assets/qr-download-apk.png)
 
-🔗 **Link tải APK:** https://expo.dev/accounts/doduongw/projects/mobile/builds/c0a807af-a5a6-4313-96c1-4881cd871e9c
+🔗 **Link tải APK:** https://expo.dev/accounts/doduongw/projects/mobile/builds/c0a807af-a5a6-4313-96c1-4881cd871e9c  
+🖼️ **Tải ảnh mã QR (PNG):** [Mã QR Download APK app.png](mobile/assets/qr-download-apk.png)
 
-> Mã QR cũng được đặt gọn ở cuối mục **Liên hệ** trong màn hình chào mừng của ứng dụng (`mobile/src/app/chao_mung.tsx`; ảnh nguồn: `ảnh ma nguồn/Ma QR Download APK app.png`, bản bundle: `mobile/assets/qr-download-apk.png`).
+> Mã QR này lấy từ `ảnh ma nguồn/Ma QR Download APK app.png`, bản bundle dùng chung với app là `mobile/assets/qr-download-apk.png`; cũng được đặt gọn ở cuối mục **Liên hệ** trong màn hình chào mừng (`mobile/src/app/chao_mung.tsx`).
 
 ## Triển khai
 
